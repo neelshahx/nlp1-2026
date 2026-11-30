@@ -1,0 +1,6 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+qwen-0.5b-instruct_mc_expert_k0_greedy_seed0,qwen-0.5b-instruct,mc,expert,0,,greedy,,,,False,0,0,600,0.5800,0.5405,0.0000,0.0000
+qwen-0.5b-instruct_mc_expert_k0_greedy_seed0,qwen-0.5b-instruct,mc,expert,0,,greedy,,,,False,0,1,600,0.5850,0.5456,0.0000,0.0000
+qwen-0.5b-instruct_mc_expert_k0_greedy_seed0,qwen-0.5b-instruct,mc,expert,0,,greedy,,,,False,0,2,600,0.5817,0.5489,0.0000,0.0000
+qwen-0.5b-instruct_mc_expert_k0_greedy_seed0,qwen-0.5b-instruct,mc,expert,0,,greedy,,,,False,0,3,600,0.5583,0.5148,0.0000,0.0000
+qwen-0.5b-instruct_mc_expert_k0_greedy_seed0,qwen-0.5b-instruct,mc,expert,0,,greedy,,,,False,0,4,600,0.5500,0.5092,0.0000,0.0000

@@ -17,3 +17,5 @@ runs/
 slurm-*.out
 .uv-python/
 local-runs/
+prompting/data/
+slurm-*.out

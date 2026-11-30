@@ -1,0 +1,6 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+qwen-0.5b-instruct_yesno_expert_k0_sample-t0.3-p1.0-n1_seed0,qwen-0.5b-instruct,yesno,expert,0,,sample,0.3,1.0,1,False,0,0,600,0.7567,0.7608,0.0000,0.0000
+qwen-0.5b-instruct_yesno_expert_k0_sample-t0.3-p1.0-n1_seed0,qwen-0.5b-instruct,yesno,expert,0,,sample,0.3,1.0,1,False,0,1,600,0.7617,0.7651,0.0000,0.0000
+qwen-0.5b-instruct_yesno_expert_k0_sample-t0.3-p1.0-n1_seed0,qwen-0.5b-instruct,yesno,expert,0,,sample,0.3,1.0,1,False,0,2,600,0.7533,0.7578,0.0000,0.0000
+qwen-0.5b-instruct_yesno_expert_k0_sample-t0.3-p1.0-n1_seed0,qwen-0.5b-instruct,yesno,expert,0,,sample,0.3,1.0,1,False,0,3,600,0.7650,0.7677,0.0000,0.0000
+qwen-0.5b-instruct_yesno_expert_k0_sample-t0.3-p1.0-n1_seed0,qwen-0.5b-instruct,yesno,expert,0,,sample,0.3,1.0,1,False,0,4,600,0.7617,0.7646,0.0000,0.0000
