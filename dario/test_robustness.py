@@ -100,3 +100,60 @@ def test_prompting_pickle_roundtrip(tmp_path):
     rb.to_prompting_pickle(testset, tmp_path / "t.pkl")
     sets = pickle.loads((tmp_path / "t.pkl").read_bytes())[0]
     assert sets[0]["validation"] == [(("P", "H"), 1)] and sets[0]["training"] == []
+
+
+def scored(top: list[float], right: list[bool], system: str = "llm", testset: str = "snli-dev") -> pd.DataFrame:
+    """Rows whose top Label probability is ``top[i]`` on the predicted Label; ``right[i]`` says if that is gold."""
+    rows = []
+    for i, (p, ok) in enumerate(zip(top, right)):
+        label, pred = i % 3, i % 3 if ok else (i + 1) % 3
+        probs = [(1 - p) / 2] * 3
+        probs[pred] = p
+        rows.append({"system": system, "replicate": 0, "testset": testset, "id": f"{testset}-{i}", "label": label,
+                     "pred": pred, **dict(zip(["p_entailment", "p_neutral", "p_contradiction"], probs))})
+    return pd.DataFrame(rows)
+
+
+def test_abstention_off_gives_plain_accuracy():
+    df = scored([0.9, 0.8, 0.5, 0.4], [True, True, False, True])
+    out = rb.selective_summary(df).iloc[0]
+    assert out["coverage"] == 1.0 and out["accuracy"] == pytest.approx(0.75)
+
+
+def test_abstention_threshold_extremes_and_middle():
+    df = scored([0.9, 0.8, 0.5, 0.4], [True, True, False, True])
+    zero = rb.selective_summary(df, threshold=0.0).iloc[0]
+    assert zero["coverage"] == 1.0 and zero["accuracy"] == pytest.approx(0.75)
+    above = rb.selective_summary(df, threshold=0.95).iloc[0]
+    assert above["coverage"] == 0.0 and np.isnan(above["accuracy"])
+    mid = rb.selective_summary(df, threshold=0.6).iloc[0]  # answers the 0.9 and 0.8 Pairs, both right
+    assert mid["coverage"] == pytest.approx(0.5) and mid["accuracy"] == pytest.approx(1.0)
+
+
+def test_systems_without_label_probabilities_do_not_support_abstention():
+    greedy = table("greedy", "snli-dev", 4, 2)  # no Label probabilities
+    df = pd.concat([scored([0.9, 0.8, 0.5, 0.4], [True, True, False, True]), greedy])
+    on = rb.selective_summary(df, threshold=0.6).set_index("system")
+    assert on.loc["llm", "supports_abstention"] and not on.loc["greedy", "supports_abstention"]
+    assert np.isnan(on.loc["greedy", "coverage"]) and np.isnan(on.loc["greedy", "accuracy"])
+    off = rb.selective_summary(df).set_index("system")
+    assert off.loc["greedy", "accuracy"] == pytest.approx(0.5) and off.loc["greedy", "coverage"] == 1.0
+
+
+def test_coverage_curve_falls_as_threshold_rises():
+    df = scored([0.9, 0.8, 0.5, 0.4], [True, True, False, True])
+    curve = rb.coverage_curve(df, [0.0, 0.45, 0.6, 0.95])
+    assert curve["coverage"].tolist() == pytest.approx([1.0, 0.75, 0.5, 0.0])
+    assert curve["accuracy"].tolist()[:3] == pytest.approx([0.75, 2 / 3, 1.0])
+
+
+def test_samples_reader_gives_one_replicate_per_sample(tmp_path):
+    for fold, probs in [(0, [0.7, 0.2, 0.1]), (1, [0.1, 0.3, 0.6])]:
+        records = [{"premise": "P", "hypothesis": "H", "label": 0, "pred": int(np.argmax(probs)),
+                    "label_probs": probs}]
+        (tmp_path / f"fold-{fold}.json").write_text(json.dumps({"records": records}))
+    out = rb.read_llm_samples(tmp_path, "qwen")
+    assert out["testset"].unique().tolist() == ["samples"]
+    assert out["replicate"].tolist() == [0, 1] and out["id"].nunique() == 2
+    assert out["p_contradiction"].tolist() == pytest.approx([0.1, 0.6])
+    assert rb.selective_summary(out, threshold=0.65)["coverage"].item() == pytest.approx(0.5)

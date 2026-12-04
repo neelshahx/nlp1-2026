@@ -117,6 +117,22 @@ def read_llm_run(run_dir: Path | str, testset: pd.DataFrame, system: str) -> pd.
     return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
 
 
+def read_llm_samples(run_dir: Path | str, system: str, testset: str = "samples") -> pd.DataFrame:
+    """A prompting run on the Samples (``fold-k.json`` = Sample k) as long rows; Pair ids are Sample and position."""
+    frames = []
+    for path in sorted(Path(run_dir).glob("fold-*.json")):
+        fold = int(path.stem.split("-")[1])
+        df = pd.DataFrame(json.loads(path.read_text())["records"])
+        df = df.assign(system=system, replicate=fold, testset=testset, id=[f"s{fold}-{i}" for i in range(len(df))])
+        if df["label_probs"].notna().all():
+            df[PROB_COLUMNS] = pd.DataFrame(df["label_probs"].tolist(), index=df.index)
+        frames.append(df)
+    if not frames:
+        raise FileNotFoundError(f"no fold-*.json in {run_dir}")
+    out = pd.concat(frames, ignore_index=True)
+    return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
+
+
 def read_p2_final(root: Path | str, eid: str, split: str, testset: pd.DataFrame, system: str) -> pd.DataFrame:
     """A P2 model's final (full-train refit) predictions on ``split`` as long rows, one replicate per model seed.
 
@@ -255,3 +271,44 @@ def consistency(predictions: pd.DataFrame, paraphrases: pd.DataFrame, testset: s
     return same.groupby(level="system").agg(["mean", "std", "size"]).rename(
         columns={"mean": "consistency", "std": "replicate_sd", "size": "replicates"}
     ).reset_index()
+
+
+# --- abstention -----------------------------------------------------------------------------------------------------
+
+
+def supports_abstention(df: pd.DataFrame) -> bool:
+    """True when every row carries Label probabilities (Constrained-decoder runs, P2 classifiers)."""
+    return all(c in df for c in PROB_COLUMNS) and bool(df[PROB_COLUMNS].notna().all().all())
+
+
+def selective_summary(predictions: pd.DataFrame, threshold: float | None = None) -> pd.DataFrame:
+    """Per (system, test set): Coverage and accuracy on answered Pairs; ``threshold=None`` turns Abstention off.
+
+    A Pair is answered when its top Label probability is >= ``threshold``. Both are averaged over replicates
+    (``accuracy_sd`` is their spread); Systems without Label probabilities get NaN when Abstention is on.
+    """
+    rows = []
+    for (system, testset), df in predictions.groupby(["system", "testset"]):
+        supported = supports_abstention(df)
+        covs, accs = [], []
+        if threshold is None or supported:
+            for _, rep in df.groupby("replicate"):
+                answered = np.ones(len(rep), dtype=bool)
+                if threshold is not None:
+                    answered = rep[PROB_COLUMNS].to_numpy().max(axis=1) >= threshold
+                right = (rep["pred"] == rep["label"]).to_numpy()
+                covs.append(answered.mean())
+                accs.append(right[answered].mean() if answered.any() else np.nan)
+        accs = np.array(accs, dtype=float)
+        rows.append({
+            "system": system, "testset": testset, "threshold": threshold, "supports_abstention": supported,
+            "coverage": np.mean(covs) if covs else np.nan,
+            "accuracy": np.nanmean(accs) if np.isfinite(accs).any() else np.nan,
+            "accuracy_sd": np.nanstd(accs, ddof=1) if np.isfinite(accs).sum() > 1 else np.nan,
+        })
+    return pd.DataFrame(rows)
+
+
+def coverage_curve(predictions: pd.DataFrame, thresholds) -> pd.DataFrame:
+    """``selective_summary`` at every threshold, stacked: the accuracy-vs-Coverage curve per System and Test set."""
+    return pd.concat([selective_summary(predictions, t) for t in thresholds], ignore_index=True)
