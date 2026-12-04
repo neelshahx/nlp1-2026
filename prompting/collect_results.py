@@ -1,13 +1,4 @@
-"""Merge every run's summary.csv into one table, plus a per-run average.
-
-Usage (from the folder containing this file):
-    python collect_results.py                      # reads predictions/snli/*/summary.csv
-    python collect_results.py --path predictions/snli
-
-Writes:
-    <path>/all_results.csv   one row per run per fold (for the Bayesian comparison)
-    <path>/by_run.csv        one row per run: mean and std across folds
-"""
+"""Merge every run's summary.csv into one table, plus a per-run average."""
 import argparse
 import csv
 import glob

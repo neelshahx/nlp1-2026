@@ -1,28 +1,4 @@
-"""Zero-/few-shot prompting experiments on SNLI.
-
-Self-contained: needs only nli_prompts.py in the same folder (no course files).
-Generation logic follows the course's generate.py (left padding, batched greedy
-and sampled decoding) with fixes and additions described in NLIGeneration.
-
-Every design choice is a command-line option, so one script covers the whole sweep:
-    --model_name   qwen-0.5b-instruct | llama-3b-instruct | any Hugging Face model id
-    --framing      mc (A/B/C) | yesno (Yes/Maybe/No)
-    --instruction  minimal | defined | expert
-    --k            demonstrations per class (0 = zero-shot; 1 = 3 demos, 2 = 6 demos, ...)
-    --order        interleaved | grouped | shuffled
-    --decoding     greedy | sample | score
-    --cot          chain of thought (generate reasoning, then 'Answer: X')
-    --num_samples  >1 with --decoding sample = self-consistency (majority vote)
-    --seed         also changes WHICH demonstrations are chosen
-
-Example (from the folder containing this file):
-    python generate_nli.py --framing mc --instruction defined --k 1
-
-Outputs, in --output_path/<run name>/:
-    fold-<i>.json   every prediction, raw model output, settings, demos and one full prompt
-    summary.csv     one row per fold (accuracy, macro-F1, invalid rate)
-Merge all runs into one table with:  python collect_results.py
-"""
+"""Zero-/few-shot prompting experiments on SNLI."""
 import argparse
 import csv
 import json
@@ -47,22 +23,15 @@ SUMMARY_COLUMNS = ["run", "model", "framing", "instruction", "k", "order", "deco
 
 MODEL_IDS = {
     "qwen-0.5b-instruct": "Qwen/Qwen2.5-0.5B-Instruct",
+    "llama-1b-instruct": "meta-llama/Llama-3.2-1B-Instruct",
     "llama-3b-instruct": "meta-llama/Llama-3.2-3B-Instruct",
 }
 
 
 class NLIGeneration:
-    """Loads an instruction-tuned LLM and turns chat prompts into answers.
+    """Loads an instruction-tuned LLM and turns chat prompts into answers."""
 
-    Compared with the course's Generation class:
-    1. A prompt is a full list of chat messages (system, demo turns, test pair),
-       so demonstrations are real user/assistant turns.
-    2. Any Hugging Face model id is accepted, to try other model families.
-    3. score_batch(): instead of generating text, compare the probability the
-       model gives to each answer token. It never yields an invalid answer.
-    """
-
-    def __init__(self, model_name, device="cuda", max_new_tokens=8, use_bf16=True):
+    def __init__(self, model_name, device="cuda", max_new_tokens=8, use_bf16=True, adapter_path=None):
         self.device = device
         self.max_new_tokens = max_new_tokens
         mid = MODEL_IDS.get(model_name, model_name)
@@ -71,16 +40,17 @@ class NLIGeneration:
             kwargs["torch_dtype"] = torch.bfloat16
         self.tokenizer = AutoTokenizer.from_pretrained(mid)
         self.model = AutoModelForCausalLM.from_pretrained(mid, **kwargs).to(device).eval()
+        if adapter_path:
+            # A LoRA adapter from finetune_nli.py; merged into the weights so inference is as fast as the base model
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, adapter_path).merge_and_unload().eval()
         # Left padding is required for batched generation with decoder-only models
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         self.tokenizer.padding_side = "left"
 
     def _prompt_ids(self, messages):
-        # Render the chat template to text, then tokenize it. Going through text works
-        # in every transformers version (tokenize=True returns a list in older versions
-        # and a BatchEncoding in newer ones). The template already contains the special
-        # tokens (e.g. <|im_start|>, <|begin_of_text|>), so none are added again.
+        # Render the chat template to text, then tokenize (works across transformers versions)
         text = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
         return self.tokenizer(text, add_special_tokens=False)["input_ids"]
 
@@ -135,7 +105,7 @@ class NLIGeneration:
 
 
 def run_name(a):
-    name = f"{a.model_name.replace('/', '_')}_{a.framing}_{a.instruction}_k{a.k}"
+    name = f"{a.model_name.replace('/', '_')}{'-' + a.tag if a.tag else ''}_{a.framing}_{a.instruction}_k{a.k}"
     if a.k > 0:
         name += f"-{a.order}"
     name += f"_{a.decoding}"
@@ -169,6 +139,8 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--input_path", default="data/snli_cv_sets.pkl")
     ap.add_argument("--output_path", default="predictions/snli")
+    ap.add_argument("--adapter_path", default=None, help="LoRA adapter directory from finetune_nli.py")
+    ap.add_argument("--tag", default=None, help="added to the run name, e.g. the adapter's name")
     a = ap.parse_args()
 
     if a.cot and a.decoding == "score":
@@ -189,7 +161,7 @@ def main():
         os.remove(os.path.join(run_dir, "summary.csv"))
     print(f"Run: {name}")
 
-    gen = NLIGeneration(a.model_name, device=a.device, max_new_tokens=max_new)
+    gen = NLIGeneration(a.model_name, device=a.device, max_new_tokens=max_new, adapter_path=a.adapter_path)
     token_groups = gen.answer_token_ids(a.framing) if a.decoding == "score" else None
 
     for fold in folds:
@@ -256,7 +228,6 @@ def main():
                        "records": records}, f, indent=2)
 
         # One summary file per run, so parallel Slurm jobs never write to the same file.
-        # collect_results.py merges them into one table.
         summary = os.path.join(run_dir, "summary.csv")
         new = not os.path.exists(summary)
         with open(summary, "a", newline="") as f:

@@ -23,6 +23,12 @@ Glossary
 - Result (store.py): output of an experiment, such as scores and metrics
 - Ensemble (ensemble.py): set of fitted models scored on dev set according to some Combiner, e.g. majority
 - Comparison (compare.py): compare models within class between folds
+- Prompt: instruction + framing (label words or letters) + optional demonstrations, sent to a frozen or adapted LLM
+- Adapter: low-rank (LoRA) weights trained on top of a frozen LLM; the LLM plus adapter is one system
+- Decoder: turns next-token distributions into a label. Constrained = only the three label words allowed; selective = may abstain when confidence is below a threshold
+- Abstention: a selective decoder declining to label an item; reported as coverage, not as an error
+- Test set: fixed items every system is scored on (in-domain, domain-shifted, or perturbed)
+- Perturbation: label-preserving edit of a hypothesis (paraphrase, appended tautology) yielding a derived test set
 
 Sample experiment config
 

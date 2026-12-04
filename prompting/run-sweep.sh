@@ -1,13 +1,5 @@
 #!/bin/bash
 # Submits the experiments in three stages. Run from the folder containing generate_nli.py.
-#
-#   bash run-sweep.sh 1                          # framing x instruction (6 jobs)
-#   bash run-sweep.sh 2 <framing> <instruction>  # everything else, on the best prompt (21 jobs)
-#   bash run-sweep.sh 3 <options...>             # best configuration on Llama 3.2 3B (1 job)
-#
-# Examples:
-#   bash run-sweep.sh 2 mc defined
-#   bash run-sweep.sh 3 --framing mc --instruction defined --k 2
 
 S="sbatch generate-nli.sh"
 STAGE=$1

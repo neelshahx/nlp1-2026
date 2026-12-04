@@ -1,16 +1,10 @@
-"""Prompt templates, demonstration selection, answer parsing and metrics for SNLI.
-
-Pure Python (no torch), so it can be tested and imported anywhere.
-SNLI label ids: 0 = entailment, 1 = neutral, 2 = contradiction.
-"""
+"""Prompt templates, demonstration selection, answer parsing and metrics for SNLI."""
 import re
 from collections import Counter
 
 LABELS = ["entailment", "neutral", "contradiction"]
 
 # ---- Framings: how the label is expressed in the model's answer ----
-# "mc":    multiple choice with letters, like the course's AG News prompt
-# "yesno": everyday words (Yes = entailment, Maybe = neutral, No = contradiction)
 FRAMINGS = {
     "mc": {
         "answers": ["A", "B", "C"],
@@ -87,11 +81,7 @@ def user_turn(premise, hypothesis, framing, cot=False):
 
 
 def build_messages(premise, hypothesis, framing, instruction, demos=(), cot=False):
-    """Chat messages for one test pair.
-
-    Demonstrations become real user/assistant turns rather than text pasted into
-    the system prompt, which is the format instruction-tuned models were trained on.
-    """
+    """Chat messages for one test pair."""
     messages = [{"role": "system", "content": system_prompt(framing, instruction, cot)}]
     for (p, h), y in demos:
         messages.append({"role": "user", "content": user_turn(p, h, framing)})
@@ -102,12 +92,7 @@ def build_messages(premise, hypothesis, framing, instruction, demos=(), cot=Fals
 
 # ---- Demonstrations ----
 def select_demos(training, k_per_class, order, rng):
-    """Pick k examples per class from the training fold (never the evaluation fold).
-
-    order: "interleaved" (E, N, C, E, N, C, ...), "grouped" (all E, then all N,
-    then all C, so the last demos are always contradictions: tests recency bias),
-    or "shuffled" (random order).
-    """
+    """Pick k examples per class from the training fold (never the evaluation fold)."""
     if k_per_class == 0:
         return []
     by_label = {0: [], 1: [], 2: []}
@@ -135,12 +120,7 @@ def _from_label_words(text):
 
 
 def parse_answer(text, framing):
-    """Map model output to 0/1/2, or -1 if it can't be read unambiguously.
-
-    The course's parse_generated_string checks `"A" in text`, which matches any
-    capital A anywhere ("A man is...", "Answer: B" -> A). This version looks for
-    an explicit final answer first, then a bare answer at the start of the text.
-    """
+    """Map model output to 0/1/2, or -1 if it can't be read unambiguously."""
     t = text.strip()
     if framing == "mc":
         # 1. "Answer: B", "answer is (C)" ... take the last one (chain of thought ends with it)
@@ -180,11 +160,7 @@ def majority_vote(preds):
 
 # ---- Metrics (no sklearn needed) ----
 def compute_metrics(gold, pred):
-    """Accuracy, macro-F1, invalid rate and a confusion matrix.
-
-    Invalid outputs (-1) count as wrong. Confusion rows are gold labels;
-    columns are predicted entailment, neutral, contradiction, invalid.
-    """
+    """Accuracy, macro-F1, invalid rate and a confusion matrix."""
     n = len(gold)
     acc = sum(g == p for g, p in zip(gold, pred)) / n
     f1s = []

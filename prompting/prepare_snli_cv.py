@@ -1,17 +1,4 @@
-"""Build cross-validation sets for SNLI prompting experiments.
-
-Same pickle layout as the course's cross_validation_sets.pkl:
-    [ {fold: {"training": [((premise, hypothesis), label), ...],
-              "validation": [((premise, hypothesis), label), ...]}} ]
-
-Running an LLM on all 550k SNLI pairs is far too slow, so each fold gets:
-  - validation: a class-balanced sample of the fold (default 200 per class = 600 pairs)
-  - training:   a class-balanced pool from the other folds, used only to pick
-                few-shot demonstrations (default 2,000 per class)
-
-Usage:
-    python prepare_snli_cv.py
-"""
+"""Build cross-validation sets for SNLI prompting experiments."""
 import argparse
 import os
 import pickle
