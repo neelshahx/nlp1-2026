@@ -105,6 +105,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--eval_path", default="data/snli_cv_sets.pkl")
     ap.add_argument("--output_dir", default="lora")
+    ap.add_argument("--wandb_project", default="nlp1-p3", help="'' to disable Weights & Biases logging")
     ap.add_argument("--print_name", action="store_true", help="print '<model_name> <run name>' and exit (for sbatch)")
     a = ap.parse_args()
     if a.print_name:
@@ -135,12 +136,15 @@ def main():
     print(f"train {len(train_ds)} pairs ({tokens:,} tokens), held out {len(heldout_ds)}, "
           f"excluded {n_excluded} evaluation pairs")
 
+    if a.wandb_project:
+        os.environ["WANDB_PROJECT"] = a.wandb_project
     args = TrainingArguments(
+        run_name=name,
         output_dir=os.path.join(out, "checkpoints"), num_train_epochs=a.epochs, max_steps=a.max_steps,
         per_device_train_batch_size=a.batch_size, per_device_eval_batch_size=a.batch_size, learning_rate=a.lr,
         lr_scheduler_type="linear", warmup_steps=0.03, bf16=torch.cuda.is_available(),
         logging_steps=10, eval_strategy="steps", eval_steps=a.eval_every, save_strategy="no",
-        report_to="none", remove_unused_columns=False, seed=a.seed, disable_tqdm=True)
+        report_to="wandb" if a.wandb_project else "none", remove_unused_columns=False, seed=a.seed, disable_tqdm=True)
     trainer = Trainer(model=model, args=args, train_dataset=train_ds, eval_dataset=heldout_ds,
                       data_collator=collate(tokenizer.pad_token_id))
 
@@ -167,6 +171,11 @@ def main():
     with open(os.path.join(out, "meta.json"), "w") as f:
         json.dump(meta, f, indent=2)
     print(json.dumps({k: v for k, v in meta.items() if k != "settings"}, indent=2))
+    if a.wandb_project:
+        import wandb
+        if wandb.run:
+            wandb.run.summary.update({k: v for k, v in meta.items() if k != "settings"})
+            wandb.finish()
 
 
 if __name__ == "__main__":
