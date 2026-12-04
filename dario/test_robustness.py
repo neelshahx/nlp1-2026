@@ -102,6 +102,43 @@ def test_prompting_pickle_roundtrip(tmp_path):
     assert sets[0]["validation"] == [(("P", "H"), 1)] and sets[0]["training"] == []
 
 
+def write_adapter(root, model="qwen-0.5b-instruct", r=16, targets="all", n_train=1000, seed=0, max_steps=-1,
+                  **meta):
+    """A hand-made ``finetune_nli.py`` output directory; returns its run name."""
+    run = f"{model}_r{r}_a{2 * r}_{targets}_n{n_train}_lr0.0002_e1.0_seed{seed}"
+    settings = {"model_name": model, "r": r, "targets": targets, "n_train": n_train, "seed": seed,
+                "max_steps": max_steps}
+    (root / run).mkdir(parents=True)
+    (root / run / "meta.json").write_text(json.dumps({"settings": settings, "run": run} | meta))
+    return run
+
+
+def write_adapter_predictions(root, run, folds, model="qwen-0.5b-instruct"):
+    """A hand-made ``generate_nli.py --adapter_path`` run: ``folds`` maps Sample -> records."""
+    out = root / f"{model}-lora-{run.removeprefix(model + '_')}_yesno_expert_k0_score_seed0"
+    out.mkdir(parents=True)
+    for fold, records in folds.items():
+        settings = {"model_name": model, "adapter_path": f"lora/{run}/adapter", "tag": "x", "seed": 0}
+        (out / f"fold-{fold}.json").write_text(json.dumps({"settings": settings, "records": records}))
+    return out
+
+
+def test_adapter_reader_names_system_and_makes_seeds_replicates(tmp_path):
+    lora = tmp_path / "lora"
+    rec = lambda y, pred: {"premise": "P", "hypothesis": "H", "label": y, "pred": pred,  # noqa: E731
+                           "label_probs": [0.2, 0.2, 0.6]}
+    folds = {0: [rec(0, 0), rec(1, 0)], 1: [rec(2, 2)]}
+    for seed in (0, 1):
+        run = write_adapter(lora, r=4, targets="attn", n_train=10000, seed=seed)
+        pred_dir = write_adapter_predictions(tmp_path / "pred", run, folds)
+        out = rb.read_adapter_run(pred_dir, lora)
+        assert set(out["system"]) == {"qwen-0.5b-instruct-lora-r4-attn-n10000"}
+        assert set(out["testset"]) == {rb.SAMPLES} and out["replicate"].nunique() == 2  # one per Sample
+        if seed == 0:
+            first = out
+    assert set(first["replicate"]).isdisjoint(out["replicate"])  # seeds become extra replicates
+
+
 def scored(top: list[float], right: list[bool], system: str = "llm", testset: str = "snli-dev") -> pd.DataFrame:
     """Rows whose top Label probability is ``top[i]`` on the predicted Label; ``right[i]`` says if that is gold."""
     rows = []

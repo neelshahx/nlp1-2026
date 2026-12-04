@@ -23,6 +23,7 @@ from nli.store import PROB_COLUMNS, read_final_predictions
 TESTSET_COLUMNS = ["id", "premise", "hypothesis", "label", "testset"]
 PREDICTION_COLUMNS = ["system", "replicate", "testset", "id", "label", "pred"]
 REFERENCE = "snli-dev"
+SAMPLES = "samples"  # the 5 SNLI-train Samples prompts and Adapters are scored on, pooled as one Test set
 INVALID = -1  # an LLM answer that could not be parsed into a label; counts as wrong
 
 
@@ -117,7 +118,7 @@ def read_llm_run(run_dir: Path | str, testset: pd.DataFrame, system: str) -> pd.
     return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
 
 
-def read_llm_samples(run_dir: Path | str, system: str, testset: str = "samples") -> pd.DataFrame:
+def read_llm_samples(run_dir: Path | str, system: str, testset: str = SAMPLES) -> pd.DataFrame:
     """A prompting run on the Samples (``fold-k.json`` = Sample k) as long rows; Pair ids are Sample and position."""
     frames = []
     for path in sorted(Path(run_dir).glob("fold-*.json")):
@@ -131,6 +132,21 @@ def read_llm_samples(run_dir: Path | str, system: str, testset: str = "samples")
         raise FileNotFoundError(f"no fold-*.json in {run_dir}")
     out = pd.concat(frames, ignore_index=True)
     return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
+
+
+def adapter_system(settings: dict) -> str:
+    """System name of an Adapter from its ``finetune_nli.py`` settings (the seed is a replicate, not in the name)."""
+    name = f"{settings['model_name']}-lora-r{settings['r']}-{settings['targets']}-n{settings['n_train']}"
+    return name + (f"-steps{settings['max_steps']}" if settings.get("max_steps", -1) > 0 else "")
+
+
+def read_adapter_run(run_dir: Path | str, lora_root: Path | str, testset: pd.DataFrame | None = None) -> pd.DataFrame:
+    """An Adapter run as long rows (on the Samples unless ``testset`` given); replicate = 100 * seed + fold."""
+    first = json.loads(next(Path(run_dir).glob("fold-*.json")).read_text())["settings"]
+    meta = json.loads((Path(lora_root) / Path(first["adapter_path"]).parent.name / "meta.json").read_text())
+    system = adapter_system(meta["settings"])
+    out = read_llm_samples(run_dir, system) if testset is None else read_llm_run(run_dir, testset, system)
+    return out.assign(replicate=100 * meta["settings"]["seed"] + out["replicate"])
 
 
 def read_p2_final(root: Path | str, eid: str, split: str, testset: pd.DataFrame, system: str) -> pd.DataFrame:
