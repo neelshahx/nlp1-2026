@@ -1,0 +1,601 @@
+id,premise,hypothesis,label,testset
+mnli-dev-2640,if it had rained any more in the last two weeks instead of planting Saint Augustine grass in the front yard i think i would have plowed everything under and had a rice field,It's beed super dry.,2,mnli-telephone
+mnli-dev-5463,i've yeah i've done it before and when i was in high in high school and college and thoroughly enjoyed it and and it's really a a blast my wife hates it but that's the way life is i guess,I've done it in the past and really liked it. ,0,mnli-telephone
+mnli-dev-7794,i tell you what i would not i would not buy a car that had the seat belt where it was hooked under the door,I used to own a car with the seat belts there.,1,mnli-telephone
+mnli-dev-5290,i spent a number of years in the service as an intelligence analyst,I was only briefly in the service as a driver.,2,mnli-telephone
+mnli-dev-7612,uh-huh how about any matching programs,Why is there no matching program? ,1,mnli-telephone
+mnli-dev-8959,they eat a lot of it you know you can take your vitamins and she was telling me to take zinc so anyway i've been taking enough zinc you know  to kill a horse probably  i hope it doesn't hurt me but anyway  i did read one chapter of that,I considered but decided against taking zinc.,2,mnli-telephone
+mnli-dev-5689,it's like but the time we went to Florida and needed to rent a car you know he believed in it,We have never been to Florida.,2,mnli-telephone
+mnli-dev-3177,not only that but they don't pay the money either,They've paid out their life savings.,2,mnli-telephone
+mnli-dev-8725,uh it's in Georgia it's yeah it's right outside of Macon and and it's just a i like the way that i like the way that idea of the south is,It's in Georgia but it's a very long distance from Macon.,2,mnli-telephone
+mnli-dev-4296,not only that but they don't pay the money either,They also do not contribute financially.,0,mnli-telephone
+mnli-dev-91,you sound like this girl that i talked to about books and we got into movies one night,I found out about so many movies I had never heard of.,1,mnli-telephone
+mnli-dev-8066,yes uh i bought a uh Bristol thirty five five for my wife,"My wife absolutely has a Bristol 355, just not from me. ",2,mnli-telephone
+mnli-dev-4558,i'm not exactly sure,I'm not sure.,0,mnli-telephone
+mnli-dev-7809,yeah i'm i'm sort of an acting process engineer but not officially but that's pretty much what i do yeah,I'm sort of an acting process scientists but officially I handle the mail for the week.,1,mnli-telephone
+mnli-dev-1106,it's just it's the morals of the people which i mean i guess we everybody's responsible for the society but if i had a child that that did things so bad it's not they don't care about anybody these people they're stealing from they're just the big bad rich guy,"If my kid stole from others, it would be because he thinks they are too rich.",0,mnli-telephone
+mnli-dev-7926,yeah well the jury that originally sentenced him sentenced him to death,The jury acquitted him on those charges.,2,mnli-telephone
+mnli-dev-4411,yes everybody in the country is preapproved i think,Nobody in this country will be approved,2,mnli-telephone
+mnli-dev-2290,if it had rained any more in the last two weeks instead of planting Saint Augustine grass in the front yard i think i would have plowed everything under and had a rice field,It has rained enough to flood everything here and make rice pattys.,0,mnli-telephone
+mnli-dev-1320,i was trying to think about some of my favorite people that i liked in music and they're none of them are recent right,I enjoy older music. ,0,mnli-telephone
+mnli-dev-3723,i wonder how they kept up with them though it seemed like the buffaloes were moving so fast i guess they graze though that wouldn't have been a problem,The buffaloes didn't stop to graze for a long time.,1,mnli-telephone
+mnli-dev-2737,well i hear my kids are needing me again so i'll go see what they need  and we'll maybe talk to you again,My kids are independent and do not need me at all.,2,mnli-telephone
+mnli-dev-7910,and and so you know like every other day or or so they have like movies for a dollar Sometimes they're even free i think uh they showed uh Chima Para Diso free,Tickets to see Chima Para Diso cost money.,2,mnli-telephone
+mnli-dev-7963,that's cool kind of like Pink Floyd or something uh yeah basketball's cool but football kind of after a while,"Yeah, I love basketball and football.",1,mnli-telephone
+mnli-dev-3806,guess it didn't last too long at the box office but i thought it was pretty good,"Apparently it was not in the box office for very long, but I believe it was fairly decent.",0,mnli-telephone
+mnli-dev-8495,oh i'll bet they did,I'm sure they didn't.,2,mnli-telephone
+mnli-dev-1086,go up to state parks with six shelters and little screened in areas and then travel trailers and all the way up to conference center type campings that have uh you know air conditioning like hotels with uh,The state parks have six shelters on their grounds.,0,mnli-telephone
+mnli-dev-5091,oh older ones too i know a few of those,I know a few older ones from when I lived there.,1,mnli-telephone
+mnli-dev-864,guess it didn't last too long at the box office but i thought it was pretty good,"Wow, it lasted in the box office for so long, I'm surprised.",2,mnli-telephone
+mnli-dev-8589,away from the children,Close to the kids,2,mnli-telephone
+mnli-dev-2334,uh and i think even Electric Light Orchestra had some some real um influences by classical music and i'm still still my favorite in fact most of my CDs that i got are classical music,"I have some CDs of barney songs, but those aren't most of my CDs. ",2,mnli-telephone
+mnli-dev-7343,oh like if they say i i we just type it in like that,The typing is the easy part.,1,mnli-telephone
+mnli-dev-8040,i can't do any jumping up and down because it makes it hurt,There is no pain from jumping.,2,mnli-telephone
+mnli-dev-6490,well that's not why i got it right  how do you like your tread mill,I got it because it was on sale.,1,mnli-telephone
+mnli-dev-6567,but we're taking our time we're going uh try to make our decision by July,We are in no rush to make a decision.,0,mnli-telephone
+mnli-dev-6482,and see the thing is you know he go out and he'll spend it when he wants you know and uh uh i'm afraid to i'm afraid to use that credit card,I'm scared to use the credit card.,0,mnli-telephone
+mnli-dev-5328,what do you think about uh about our new governor since she happens to be a female,"What do you think about our governor, regardless of the fact that she's female.",2,mnli-telephone
+mnli-dev-1076,oh  that's accommodating,That's convenient.,0,mnli-telephone
+mnli-dev-2289,yeah it's just a matter of education i think,I think how successful someone is just depends on education.,1,mnli-telephone
+mnli-dev-7869,and you back in you know and or just pull into your spot and uh some you can rent by the year some you can rent daily or nightly or by the week or whatever,"Some of them can be rented weekly, for example, this one's $300 per week.",1,mnli-telephone
+mnli-dev-2071,and take it easy now good night,"Goodnight, and take care.",0,mnli-telephone
+mnli-dev-2482,kind of kind of nothing i won't have anything to do with,I think it is an awful waste of time and space.,1,mnli-telephone
+mnli-dev-352,well Dana it's been really interesting and i appreciate talking with you,"Thanks for calling me, Dana.",1,mnli-telephone
+mnli-dev-170,and uh you know once you start up at the top and try to get those dollars on down to the hands that need them you know there's a lot of places the money stops and disappears along the way,There needs to be a more transparent distribution of money.,1,mnli-telephone
+mnli-dev-4104,because then they'll or you have a prescription,You would have a prescription.,0,mnli-telephone
+mnli-dev-3580,and you fry them with garlic and a little bit of couple dashes of hot pepper,Putting some garlic in it and a little bit of hot pepper to make it taste better.,1,mnli-telephone
+mnli-dev-2874,well it's a pleasure talking with you,It's lovely speaking with you. ,0,mnli-telephone
+mnli-dev-7441,i'm on i'm in the Plano school system and living in Richardson and there is a real dichotomy in terms of educational and economic background of the kids that are going to be attending this school,There is a huge amount of poor students and very few wealthy.,1,mnli-telephone
+mnli-dev-1624,now you know the ball'll go straight and i go  i never broke a club or anything but you know i'd get upset about it sometimes and now i guess you know being in my forties i just kind of mellowed out a little bit i don't get upset any more so,"I used to get upset about it, but not anymore.",0,mnli-telephone
+mnli-dev-737,but there's no uh inscriptions or or dates or anything else,"The date is right there, it says May 9th.",2,mnli-telephone
+mnli-dev-1678,um-hum yeah i saw that for the first time yesterday in the evening,I was very impressed when I saw that yesterday.,1,mnli-telephone
+mnli-dev-6327,no not it not no it's a it's not something,It's not something,0,mnli-telephone
+mnli-dev-3109,for one twelve dollar check,We did not cash the twelve dollar check.  ,1,mnli-telephone
+mnli-dev-6093,oh yes yeah yeah yeah that's true too that's true,It is true,0,mnli-telephone
+mnli-dev-4402,and going to school is also always very prohibitive now unless your parents are wealthy,School is expensive without wealthy parents.,0,mnli-telephone
+mnli-dev-1104,right well the preseason really doesn't mean anything either,"It is alright that they don't play well in the preseason, since it doesn't matter.",1,mnli-telephone
+mnli-dev-3973,apparently apparently the appraisers likes it because our taxes sure is high  isn't it it really is,We wished the taxes were lower.,1,mnli-telephone
+mnli-dev-6815,no no but you know i was just thinking of getting one those for the yard because they they are really nice and um up here we have uh we have quite a few mosquitoes at nighttime,The mosquitoes are rough at night.,1,mnli-telephone
+mnli-dev-9347,that doesn't seem fair does it,That doesn't seem fair. ,0,mnli-telephone
+mnli-dev-1421,um-hum yeah i saw that for the first time yesterday in the evening,I have seen that many times before.,2,mnli-telephone
+mnli-dev-3367,oh i enjoyed it i mean it was just more for my money,I didn't like it and it was too expensive.,2,mnli-telephone
+mnli-dev-4274,and they have a bar also which is always crowded as can be  but it's it's an specially fine restaurant and when you consider they take no plastic or checks,"They have a bar, which is always empty.",2,mnli-telephone
+mnli-dev-9165,i was trying to think about some of my favorite people that i liked in music and they're none of them are recent right,None of the musicians I like are recent. ,0,mnli-telephone
+mnli-dev-8880,yeah uh yeah absolutely and the credit union has nine percent interest so yeah so that's,High interest rates increase the debt of the average individual.,1,mnli-telephone
+mnli-dev-8253,so that's that's one of your priorities there's got to be air has to be an automatic,Do not get a car if it has a broken air-conditioning system.,1,mnli-telephone
+mnli-dev-9326,isn't it i can remember i've only been here eight years but i can remember coming to work from i used to live in Wylie and i could see downtown Dallas,I have only been here for two years.,2,mnli-telephone
+mnli-dev-9748,right well the warmth that developed between them and again it i think was a picture of relationships,Their relationship was cold and meaningless.,2,mnli-telephone
+mnli-dev-3459,the only thing that they had a great abundance of was uh you know human beings,They had few other resources.,1,mnli-telephone
+mnli-dev-4156,i've been getting a kick out of those lately,I guess they just don't like me. ,2,mnli-telephone
+mnli-dev-1201,the only problem is it's not large enough it only holds about i think they squeezed when Ryan struck out his five thousandth player they they squeezed about forty thousand people in there,"It holds 70,000 people.",2,mnli-telephone
+mnli-dev-8893,to uh working a steady eight hour job as it were i had been working for a camp and had relatively real long hours sixteen years old and could handle getting up at five and not getting to bed until ten or eleven and,I had been working all day long for a camp.,0,mnli-telephone
+mnli-dev-5400,did oh they're they are everywhere they,They spread out.,1,mnli-telephone
+mnli-dev-141,But those that are manufactured for sale in in Europe and so forth are quite the other way around,The ones that are made to sell in Europe are different.,0,mnli-telephone
+mnli-dev-3788,i've been getting a kick out of those lately,I've gotten kicked out of those recently. ,0,mnli-telephone
+mnli-dev-6709,and to have children and just get a day care or someone to take care of it and not really have the bonding process that takes place with babies and stuff you know,The children should not go to day car.,2,mnli-telephone
+mnli-dev-134,i think it's real good anyway it's it's been it was nice meeting you,It was nice meeting you,0,mnli-telephone
+mnli-dev-8768,and i'll go there for you know two months straight we won't go anyplace else,I'll go there for two months straight because the attention is amazing.,1,mnli-telephone
+mnli-dev-3350,yeah i was in Peru Peru but um i there weren't as i recall or at least i wasn't aware of that many Americans there except for a very heavy concentration of Peace Corps volunteers this was when the Peace Corps first are started and it was one of the big targets,I knew every American I came into contact with there.,1,mnli-telephone
+mnli-dev-8493,so i have to find a way to supplement that,That should be enough by itself.,2,mnli-telephone
+mnli-dev-8716,yeah it's true it is in in fact i have a friend of mine that moved to North Carolina she's um an emergency room nurse she does the operating room,I have no friends who work in the medical field.,2,mnli-telephone
+mnli-dev-4410,okay movies i've i haven't seen too many lately i have kids and we went and saw The Rescuers Down Under over the the break do do you have kids you take to movies or,I've never seen a movie.,2,mnli-telephone
+mnli-dev-6009,oh i did and i laughed real hard when i took it in for the two thousand mile checkup and uh,I got really angry when I took it for the two thousand mile checkup.,2,mnli-telephone
+mnli-dev-3812,was it bad,Was it spoiled?,1,mnli-telephone
+mnli-dev-2833,well what station plays uh that type of music,Which radio station plays that kind of music?,0,mnli-telephone
+mnli-dev-4438,yep see we have cable here,"No, we don't have cable here.",2,mnli-telephone
+mnli-dev-6552,did you use a textured paint or,Textured paint is always better in this case.,1,mnli-telephone
+mnli-dev-3508,they ought to take all them little misdemeanor people let them go let them go,they should let go the people in jail for misdemeanors,0,mnli-telephone
+mnli-dev-7421,they take the football serious,Football is important to them.,0,mnli-telephone
+mnli-dev-9450,well do you know you have a ten limit a ten minute time limit well that's okay and then they come on and tell you and they tell you got five seconds to say good-bye,"You get a ten minute time limit, but sometimes you'll be told to end early.",0,mnli-telephone
+mnli-dev-9769,i don't know um do you do a lot of camping,Do you camp alot?,0,mnli-telephone
+mnli-dev-1850,you know some of the really the really emotional ones have you followed the Dallas elections on zoning,Dallas has been having elections on zoning; have you heard about this?,0,mnli-telephone
+mnli-dev-3343,well um i uh exercise regularly i work at a university and i swim almost everyday,I am a lazy unfit person.,2,mnli-telephone
+mnli-dev-9473,and once we came here it was like gosh i just miss that because it really is exciting to be around people of different,This place does not surprise me anymore.  ,2,mnli-telephone
+mnli-dev-8882,i don't know what kind of a summer we're expecting this year i imagine it's going to be hot again,"I work in the weather station, so I know all about the predictions for the weather this summer.",2,mnli-telephone
+mnli-dev-5731,yeah um gosh i think it was only like three and a half pounds and for me that's big that's why i'm saying i love to go fishing because i've never caught anything really really big um so because it's always been you know in the on a lake and uh i know they have bigger fish than that but you know three and a half pounds and that was huge for me,It was just a few pounds but I ate it all.,1,mnli-telephone
+mnli-dev-2092,huh-uh the the yeah see the Taurus Show has the spoiler kit and the and the big engine and the and stuff like that,The Taurus show was missing spoiler kits.,2,mnli-telephone
+mnli-dev-3000,But those that are manufactured for sale in in Europe and so forth are quite the other way around,Products are made with differently designed machines in Europe.,1,mnli-telephone
+mnli-dev-9653,and uh i know what nothing is when i moved out there,I found out what plenty was when I moved there.,2,mnli-telephone
+mnli-dev-1794,i think that yeah i think and i i think that's real important,"""I truly believe that that's really important.""",0,mnli-telephone
+mnli-dev-9755,okay  i guess i'll get back to my laundry,I will go complete my weekly handwash load which is 80 percent done already. ,1,mnli-telephone
+mnli-dev-4834,yes it is kind it is family and it's fun it's a fun thing and kids enjoy that and,"It involves the family, it is fun, and kids love that.",0,mnli-telephone
+mnli-dev-6758,and uh oh i guess an hour into my somewhat sleep a guy woke me up and uh said you'd better get out of the the tent they're they're liable to come down several of the others had already come down blown down they hadn't blown away but they had flattened,A guy told me to get out because the tents were being flattened.,0,mnli-telephone
+mnli-dev-6092,that's true i didn't think about that,You've changed my mind with a new perspective.,1,mnli-telephone
+mnli-dev-6277,and they're fairly close to the water aren't they i mean they're right on the late,They're a distance from the water aren't they.,2,mnli-telephone
+mnli-dev-6067,oh that sounds interesting too,That sounds as intriguing as the premise of this book.,1,mnli-telephone
+mnli-dev-9026,yeah i've always threatened to take lessons but i've never gotten around to it,I have never gotten around to taking lessons.,0,mnli-telephone
+mnli-dev-155,at least i'm going to give it a try cause you can see i mean the oil filters i mean you can touch it it's right there,It seems like it's worth trying to get the oil filter out.,0,mnli-telephone
+mnli-dev-5788,well i meant when when you were when you were growing up i mean like Galveston,You grew up in Tulsa.,2,mnli-telephone
+mnli-dev-5691,yeah and then about every five years you have to dig them up and throw them away and start over again they don't last forever,they last forever.,2,mnli-telephone
+mnli-dev-7419,and then you can add cocoa powder to it to make chocolate or after it's thickened i cook it for a good once it starts boiling i just i cook it for a good seven minutes,I never bring it to a boil when I make cocoa.,2,mnli-telephone
+mnli-dev-237,it would probably be a lot more work and probably not turn out as good,"Oh that way sounds great, it could turn out even better",2,mnli-telephone
+mnli-dev-6080,and uh you know it's like they they consider that but it would be the same way here you know it's like if if you had to do it you know you have a big sign i'm sorry i don't get paid you know,If I were somewhere else I would be getting paid. ,1,mnli-telephone
+mnli-dev-5702,all they you know thinking that they're going to have money and jobs and success and everything and then they then there is no jobs and they end up homeless and not knowing anybody and no money and it's terrible,They don't contribute anything to society. ,1,mnli-telephone
+mnli-dev-8318,you know your children are going you know you've got five children in school instead of somebody that only has one or none and so you they're paying more income tax to pay for your children to go to school it just you know doesn't make sense,The income tax laws need to be changed to make them fair.,1,mnli-telephone
+mnli-dev-6357,okay  i guess i'll get back to my laundry,I think I will go finish up my laundry. ,0,mnli-telephone
+mnli-dev-1380,yeah okay yeah those games are fun to watch you you you watch those games,Those games are really boring.,2,mnli-telephone
+mnli-dev-294,oh for heaven sakes for the drugs yeah uh-huh,For drugs.,0,mnli-telephone
+mnli-dev-8330,i don't even know how they figure it really i'm glad i don't work in a store,I'm glad I don't work in a department store.,1,mnli-telephone
+mnli-dev-5451,yeah i think i'll probably just have to go with one of those splint braces or something,I don't need a splint brace. ,2,mnli-telephone
+mnli-dev-7087,yeah i it just totally ridiculous i mean the Israeli's could have fixed the whole problem years ago if they just sent sent their guys in there and killed Saddam,They Israelis didn't do it because they knew they could save money getting the States to do it.,1,mnli-telephone
+mnli-dev-6387,yeah well i'm a hot weather person i'm i can take the heat but i don't like the cold,I do not like warm weather at all.  ,2,mnli-telephone
+mnli-dev-5133,yeah it's definitely a way out of the way where  where as,Yes. There is definitely a way out.,0,mnli-telephone
+mnli-dev-4278,so you know it's something we we have tried to help but yeah,"We didn't make too much of a difference, but we still played our part.",1,mnli-telephone
+mnli-dev-5988,yeah yeah and i took a five year note out on my car when i right when i got out of college and uh i'll never do that again i still got a couple of years on it to go and i'm,"I took a five year note out on my car when I got out of college, and I'll never do that again.",0,mnli-telephone
+mnli-dev-7729,oh wow no i just started about well five years ago i think,It had started five years ago.,0,mnli-telephone
+mnli-dev-2502,okay what types of music do you like to listen to,Do you like classical music?,1,mnli-telephone
+mnli-dev-9508,did you see it,It is right in front of you.,1,mnli-telephone
+mnli-dev-3911,But those that are manufactured for sale in in Europe and so forth are quite the other way around,The ones made in Europe are exactly the same as the ones here.,2,mnli-telephone
+mnli-dev-7427,um-hum you mean when the reporter sticks the the microphone in the person says the face and says how do you feel that you house has burned to the ground,"Nah, everyone reporter I've known has always treated victims with respect.",2,mnli-telephone
+mnli-dev-2385,yeah um gosh i think it was only like three and a half pounds and for me that's big that's why i'm saying i love to go fishing because i've never caught anything really really big um so because it's always been you know in the on a lake and uh i know they have bigger fish than that but you know three and a half pounds and that was huge for me,It was almost fifty pounds.,2,mnli-telephone
+mnli-dev-8834,and the other thing is the cost it's almost prohibitive to bring it to a dealer,It's cheap to bring it to a dealer.,2,mnli-telephone
+mnli-dev-5496,i quit i quit drinking at oh a long time ago quit drinking i didn't smoke i don't smoke i gave everything up so i guess i don't know what just old age i guess is why i,I quit drinking and smoking an felt better but I guess it is just old age.,1,mnli-telephone
+mnli-dev-391,but but it is peaceful i mean it is relaxing to do once you find the time to do it,The time it takes is not very much.,1,mnli-telephone
+mnli-dev-1128,no uh i have a friend who works for TI and uh i work for a a tire service here in i'm from Dallas,I was born and raised in Alaska and am unemployed.,2,mnli-telephone
+mnli-dev-7119,defiantly if you live in an apartment right,Unless you live in a house.,1,mnli-telephone
+mnli-dev-7463,because like Tech is known to be a good engineering school and A and M maybe is known more for computers,"Tech has a good reputation for engineering, while A am M is better for computer science than engineering.",0,mnli-telephone
+mnli-dev-9737,yeah and crawl through it,I will not be crawling through anything.,2,mnli-telephone
+mnli-dev-7036,and i use a one of those black soaker hoses that actually oozes water every where so i lace it up and down there a couple of times and i only have to water about two hours a week,"I only have to water about two hours a week, except on rainy weeks.",1,mnli-telephone
+mnli-dev-9795,yep see we have cable here,"Yes, we have cable here and we love it.",1,mnli-telephone
+mnli-dev-5957,it was difficult,It was challenging to fight him.,1,mnli-telephone
+mnli-dev-342,yeah well that's not really immigration,That is the focus of immigration.,2,mnli-telephone
+mnli-dev-2259,that would be good what'd you say,I am interested in what you'd say.,0,mnli-telephone
+mnli-dev-4,i don't know um do you do a lot of camping,I know exactly.,2,mnli-telephone
+mnli-dev-3496,plus i like to dance you know,I like to dance.,0,mnli-telephone
+mnli-dev-1631,football and baseball and,Football and baseball were both popular.,1,mnli-telephone
+mnli-dev-5086,substitute my my yeah my kid'll do uh four or five hours this week for me no problem,I won't be substituting anything in this case.,2,mnli-telephone
+mnli-dev-3187,they're almost five hundred a month for a one bedroom place,There aren't any one bedroom apartments.,2,mnli-telephone
+mnli-dev-6555,which they probably Mexican people don't even know what a taco salad is but i think it's now it's moving up too because uh just a change you know just something different,"Taco salad isn't a traditional Mexican dish, but it's becoming one because of cultural movement.",0,mnli-telephone
+mnli-dev-8113,um i know that i had heard that uh McDonald's has gotten so much flack about sending their hot foods out in the Styrofoam that they are going to work on something,Styrofoam is not a safe thing to have near food.,1,mnli-telephone
+mnli-dev-4643,well so okay you need to get married and have kids and then when they're big enough you can have them go do the yard  and you can do what you want to do,Children are never too young to do yardwork.,2,mnli-telephone
+mnli-dev-2739,have that well and it doesn't seem like very many people uh are really i mean there's a lot of people that are on death row but there's not very many people that actually um do get killed,Most people on death row end up living out their lives awaiting execution.,0,mnli-telephone
+mnli-dev-1533,i know because i think i've been reading i read this ten years ago that they were having these big uh um rallies and people would be in the streets flashing signs statehood yes and other people would statehood down the statehood it's it down there if you're um familiar with their politics they uh it's very uh i i don't know it's called Latino there they have loudspeakers on their cars and they run down the neighborhood saying vote for you know Pierre he's or uh Pedro uh Pedro he's the best it's it's really kind of comical,"Ten years ago, they rallies on streets with flashing signs and loudspeakers advertising voting candidates.",0,mnli-telephone
+mnli-dev-8142,so i guess my experience is is just with what we did and and so they didn't really go through the child care route they were able to be home together,It was a good thing that they didn't go the child care route as they were able to be home with their child more often.,1,mnli-telephone
+mnli-dev-8260,yeah so it's easy to do i'm actually interested in getting one of those kind of my wife has been talking about this in the past couple of years one of those kind of campers that pop-up so it's about uh maybe eight foot square and but only about two feet tall and when you get to where you're going it raises up and there's tenting material,I don't want a camper like that.,2,mnli-telephone
+mnli-dev-7424,what does um is Robby Robin Williams does he have a funny part in the movie or is,Is Robin Williams in the movie?,1,mnli-telephone
+mnli-dev-7591,there's certain times of the year of course that uh that it probably wouldn't do very well because of the temperature and stuff but but uh the right time of year it works pretty good,It works pretty good at the right time of year.,0,mnli-telephone
+mnli-dev-3491,i don't know i i do i can think of all the uh the biblical things about it too where what did they say to uh i can't think of the scripture Render unto Caesar's what is Caesar's so,I know this because I own a bible.,1,mnli-telephone
+mnli-dev-8018,no that's true and and and Lord knows with that legislature up there they probably did all kinds of things while he wasn't looking,The Legislature must be watched.,1,mnli-telephone
+mnli-dev-6853,someone else noticed it and i said well i guess that's true and it was somewhat melodio us in other words it wasn't just you know it was really funny,Someone else paid attention to it and it was really funny. ,0,mnli-telephone
+mnli-dev-7446,and uh you know it's like they they consider that but it would be the same way here you know it's like if if you had to do it you know you have a big sign i'm sorry i don't get paid you know,I don't receive payment because it's the same way here.,0,mnli-telephone
+mnli-dev-4967,and maybe we'll run across each other again,Perhaps we will cross paths in the future.,0,mnli-telephone
+mnli-dev-6991,but i think that's probably a good idea,I believe that is potentially a great idea.,0,mnli-telephone
+mnli-dev-4779,you know it's it's not easy to do but,It can be challenging.,0,mnli-telephone
+mnli-dev-9286,upwards of a mile but Washington is one of my favorite places to visit uh my daughter lives in Arlington and when i go to visit her  i love to get out on that bike trail and either ride the bike oh gosh you can ride a bike  practically all the way to southern Virginia,I enjoy biking at least 10 miles when I visit my daughter.,1,mnli-telephone
+mnli-dev-6402,yeah but uh do you have small kids,Do you have young children?,0,mnli-telephone
+mnli-dev-6804,football and baseball and,Neither football nor baseball.,2,mnli-telephone
+mnli-dev-8047,and i'll go there for you know two months straight we won't go anyplace else,I won't go there ever again.,2,mnli-telephone
+mnli-dev-4959,and he's an engineer so he even came over and set it up for me and had it running for like two hundred dollars so i thought that,It took me hours to figure out how to set it up myself.,2,mnli-telephone
+mnli-dev-8593,oh that's not really important the the other stuff is just you know window dressing because we we've never ordered anything fact the the van that we've got we bought uh from an estate it was an estate trade uh it was almost brand new the the gentlemen who owned it had died,We were very lucky to get the van given how new it was.,1,mnli-telephone
+mnli-dev-1720,uh-huh oh yeah i hadn't heard that one let's see i can't oh gosh that that probably wipes out my whole inventory of TV shows other than um PBS i,The whole inventory of TV shows was wiped out.,2,mnli-telephone
+mnli-dev-14,um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that  you know we don't really loan money to to countries we loan money to governments and it's the,We don't loan a lot of money.,1,mnli-telephone
+mnli-dev-971,go up to state parks with six shelters and little screened in areas and then travel trailers and all the way up to conference center type campings that have uh you know air conditioning like hotels with uh,The state parks are almost always kept in good condition.,1,mnli-telephone
+mnli-dev-5879,yeah most mine generally stay in the windows they're they're,i never put mine in the windows,2,mnli-telephone
+mnli-dev-5056,it depends a lot of uh a lot of things were thought that uh as you know the farmers thought okay we got chemicals we're putting chemicals on the field well the ground will naturally filter out the,"Even if farmers put chemicals in the ground, the ground eventually filters them out.",0,mnli-telephone
+mnli-dev-3495,uh-huh oh yeah i hadn't heard that one let's see i can't oh gosh that that probably wipes out my whole inventory of TV shows other than um PBS i,Some TV shows will be available.,1,mnli-telephone
+mnli-dev-9311,they don't allow they don't do that,"Yes, it's allowed and they do it often.",2,mnli-telephone
+mnli-dev-6506,uh we've gotten a little Atari computer uh husband describes it as a a computer with training wheels,"We can play certain games on the Atari, which we enjoy. ",1,mnli-telephone
+mnli-dev-5234,right after the war,The war was too long.,1,mnli-telephone
+mnli-dev-1821,but West Texas now was a hundred and ten and i didn't mind that at all you know because it was so dry,It was freezing in West Texas and raining.  ,2,mnli-telephone
+mnli-dev-2102,you'd be crazy if you trust them but anyway call it what is it McCarthyism no  i'm not like that i just got enough common sense that nope to you come repent make a world apology for all the wrongs that you've done and yeah we've done wrongs but we've not done near the atrocities they've done and we need to maybe do that also you know,I am glad we have opened up our borders and are offering help to our neighbors in need.,2,mnli-telephone
+mnli-dev-608,yep same here,I agree.,0,mnli-telephone
+mnli-dev-7120,kind of like for the same reasons as you i just the care that goes into them and you know if i you know decide to take off for a week or so,"Just like you , I'm invested in what goes into them even if you are not there for the next week or even the next year. ",1,mnli-telephone
+mnli-dev-5942,paid back down it uh,The debt was left to accumulate.,2,mnli-telephone
+mnli-dev-8744,that's true i didn't think about that,That's not true.,2,mnli-telephone
+mnli-dev-4390,i think that the people that are um have um a lower income which you automatically equate with lower education,I think because you have lower income you are less educated.,1,mnli-telephone
+mnli-dev-3656,from from personal parties or from these uh phone answering phone uh commercial things,Is it from public parties or the doorbell answering things?,2,mnli-telephone
+mnli-dev-9457,pretty good newspaper uh-huh,The newspaper is horrible.,2,mnli-telephone
+mnli-dev-8985,because uh i know people who eat tons of that kind of stuff and they're just as healthy as can be,Some people who eat unhealthy foods are not sick.,0,mnli-telephone
+mnli-dev-8006,that's uh only way to do it,It's a good way to get it done.,1,mnli-telephone
+mnli-dev-441,and those are the people that you know can you rehabilitate them the some of the ones that are you know perpetual,You wonder if it's possible to rehabilitate those types of people.,1,mnli-telephone
+mnli-dev-3869,yeah yeah yeah well because that's the way they they might seem outwardly but boy there's a lots going on in there,There is another layer to the surface.,0,mnli-telephone
+mnli-dev-45,but uh these guys were actually on the road uh two thousand miles from from home when they had to file their uh their final exams and send them in,These men filed their midterm exams from home. ,2,mnli-telephone
+mnli-dev-5935,um-hum yeah i know what that's like uh-huh,I am familiar with what that is like.,0,mnli-telephone
+mnli-dev-669,exercise is not supposed to do that to you,Exercise isn't supposed to make you that sore.,1,mnli-telephone
+mnli-dev-700,so you know well a lot of the stuff you hear coming from South Africa now and from West Africa that's considered world music because it's not particularly using certain types of folk styles,They consider the West African music to be worldly since they do not rely on folk styles.,0,mnli-telephone
+mnli-dev-7406,the only thing that they had a great abundance of was uh you know human beings,The only thing they had that was plentiful was people.,0,mnli-telephone
+mnli-dev-4826,uh well i figured if i had it done in the garage at the Toyota dealer i would be looking at probably three or four hundred dollars,The dealer would have charged a few hundred dollars.,0,mnli-telephone
+mnli-dev-4164,but uh TV is something that we try to not um deliberately try not to get hung up on it like you say,We think that other hobbies are more important than watching TV.,1,mnli-telephone
+mnli-dev-2341,yes i've had a German Shepherd that did that one time,I have never had a pet dog in my entire life.,2,mnli-telephone
+mnli-dev-4224,or yeah exactly and that's what i say you'll you'll be you'll be so much better off for it as you get older because you know a lot of kids resent things that parents tell them and and stuff but it's because you've been there,Children want more freedom than parents' ideas provide. ,1,mnli-telephone
+mnli-dev-5963,yeah well that's not really immigration,That is not even remotely related.,1,mnli-telephone
+mnli-dev-9802,and you know if i know that they're gonna be there you know you you i try to really watch it and like you say you know really dress up and if i know they're not you know i i've been doing a lot of reorganization you know the last couple of months the same way you are you know and it's just so it's just impossible to crawl down on the floor and dig through boxes in a dress you know it is so,I try to watch it.,0,mnli-telephone
+mnli-dev-9607,so i like music i like listening to music so i don't usually listen to KCBI and then there's another one called Journey that's somewhere in between the two of those it's in between ninety and ninety four,"KCBI plays my kind of music, so I always listen to it.",2,mnli-telephone
+mnli-dev-8646,but we're taking our time we're going uh try to make our decision by July,We need to think more before making the decision.,1,mnli-telephone
+mnli-dev-9254,and the like a guy does it and he has his own pigs,The guy is a pig farmer in Iowa.,1,mnli-telephone
+mnli-dev-2425,yeah maybe the maybe they'll bring their good schools with them  you know if the industry comes,"Maybe if the industry comes, they will build good schools here.",0,mnli-telephone
+mnli-dev-4399,i also use my PC to emulate a mainframe terminal for our IBM mainframe and also to emulate a deck terminal for our deck machine,My PC is never used to emulate anything.,2,mnli-telephone
+mnli-dev-1711,paid back down it uh,I paid off the balance.,1,mnli-telephone
+mnli-dev-7737,but uh these guys were actually on the road uh two thousand miles from from home when they had to file their uh their final exams and send them in,These men were driving in a blue Cadillac when they filed their final exams.,1,mnli-telephone
+mnli-dev-7290,you know maybe it just wasn't possible at all in the first place you know like the no new taxes thing you know that's uh with the economy going the way it is and everything that was nearly ridiculous thing to,it's possible to have no new taxes with the way the economy is right now.,2,mnli-telephone
+mnli-dev-8021,trying to keep grass alive during a summer on a piece of ground that big was expensive,There was no cost in keeping the grass alive in the summer time.,2,mnli-telephone
+mnli-dev-4072,you know it's easy to say well yeah let's let's put these old folks in a home but when i think i don't want to do that you know i don't want to be have my little home i always threaten my daughters i say well,They say to put them in homes for older folks home but I do not want to do that.,0,mnli-telephone
+mnli-dev-3430,pretty good newspaper uh-huh,I think this is a decent newspaper.,0,mnli-telephone
+mnli-dev-6606,i'm not sure what the overnight low was,"I don't know how cold it got last night, but it was definitely freezing.",1,mnli-telephone
+mnli-dev-5231,no it didn't,It did not.,0,mnli-telephone
+mnli-dev-1214,yeah well are you you with TI,TI is the tourism international society.,1,mnli-telephone
+mnli-dev-4010,um we tried that but we really weren't happy with it so he does that all himself now,"We tried valiantly, but because one of us wasn't happy with it, he decided to do it all himself. ",1,mnli-telephone
+mnli-dev-6534,oh yeah all all mine are uh purebreds so i keep them in,none of mine are mutts,0,mnli-telephone
+mnli-dev-1865,exactly and when i'm sitting here on the sofa cross-stitching and all of a sudden somebody a man's got their hand on my door knob it's like uh like oh no and so i don't i don't like that and i guess the only way to prevent it would be just to pass a city ordinance to prevent that or,I don't ever sit on my sofa and do cross-stitch. ,2,mnli-telephone
+mnli-dev-7768,and if it's above six hundred you're going to have to do it and i got one thirty one,"If it's is over six hundred you are required to do it, but I got one thirty one. ",0,mnli-telephone
+mnli-dev-8032,i know that i didn't much uh-huh oh,I did it a lot.,2,mnli-telephone
+mnli-dev-7914,or yeah exactly and that's what i say you'll you'll be you'll be so much better off for it as you get older because you know a lot of kids resent things that parents tell them and and stuff but it's because you've been there,Children are immediately obedient to parental information their entire lives.,2,mnli-telephone
+mnli-dev-8366,Detroit Pistons they're not as good as they were last year,"The Detroit Pistons are not as good as they were last year, most of their good players left",1,mnli-telephone
+mnli-dev-221,well that's uh i agree with you there i mean he didn't have the surrounding cast that Montana had there's no doubt about that,I don't agree when you say that he didn't have as much support as Montana.,2,mnli-telephone
+mnli-dev-4647,he was he's of course uh i guess he's trained in this uh martial arts of some sort but the plot was bland the acting was bland It was just mostly centered upon his abilities to,The plot was boring because he was a bad actor.  ,1,mnli-telephone
+mnli-dev-4999,you did you see that,I saw that!,1,mnli-telephone
+mnli-dev-4301,and the like a guy does it and he has his own pigs,He doesn't have any pigs so he borrows them.,2,mnli-telephone
+mnli-dev-462,right yeah that's it's always handy to have that that credit card for whatever it is that you might need it for,It is not necessary to have a credit card.,2,mnli-telephone
+mnli-dev-8754,exercise is not supposed to do that to you,Exercise is supposed to do that.,2,mnli-telephone
+mnli-dev-7937,we were lucky in that in one respect in that after she had her stroke she wasn't really you know really much aware of what was going on,She wasn't aware what was going on after her stroke.,0,mnli-telephone
+mnli-dev-8230,oh i don't know either the other growing up all i knew was,When I was 7 the only thing I knew was,1,mnli-telephone
+mnli-dev-6050,um-hum they have socialized socialized health care,They have socialized health care.,0,mnli-telephone
+mnli-dev-1095,yep that's what he's worried about the trees or a bush because lilac bushes they they grow fast some people uh would really like to have them and then the people that do have them they spread and they sprout all over their their lawn,He's not worried about the trees. Lilac bushes take a long time to grow.,2,mnli-telephone
+mnli-dev-2393,any bad stuff so uh i think TI we spend of of of all the major semiconductor firms we probably put safety and environmental on the utmost foremost uh uh first thing we always look at and we probably put more money into the systems and engineering behind the systems than any other firm i know of we eat and sleep the stuff everything we do over here and uh,"Compared to other firms, we spend much more on systems and engineering behind the systems",0,mnli-telephone
+mnli-dev-3706,and then i got into it and then back out of it and it it just seems like every couple of years i get back in there,I have been into it consistently for the past years.,2,mnli-telephone
+mnli-dev-4767,and uh well if you if you got got him a power mower it'd probably take him a lot less time to do it but i enjoy doing it i feel good doing it uh i i feel a lot better doing it with a power mower with that with a  with a pull tractor on it so i don't have to push so hard,"Keeping the old push mower is the best idea, since it gets the job done as fast as a power mower.",2,mnli-telephone
+mnli-dev-8168,it sure will well good to talk to,That is unlikely and this conversation has gotten us nowhere.,2,mnli-telephone
+mnli-dev-2793,well the first thing for me is i wonder i see a couple of different ways of talking about what privacy is um if privacy is something that disturbs your private state i mean an invasion of privacy is something that disturbs your private state that's one thing and if privacy is something that comes into your private state and extracts information from it in other words finds something out about you that's another and the first kind of invasion of the first type of privacy seems invaded to me in very much everyday in this country but in the second type at least overtly uh where someone comes in and uh finds out information about you that should be private uh does not seem uh um obviously everyday,"Privacy is very simple, I can explain it to you in a few words, without long and hard to understand sentences.",2,mnli-telephone
+mnli-dev-5298,yeah the the i mean people like that are crazy i did a study on it though when i was in high school it was one of these things we had to pick a topic to to investigate and at that time i don't think it's like that any more but at that time uh it was very unfair capital punishment was a lot more  common and if you tended and it tended to be that if you were ignorant or if you were a foreigner or if you were black or any minority for that matter the chances your chances of of uh getting the death penalty were you know like hundreds of times greater than if you could just communicate well i mean you didn't have to be um you didn't even necessarily have to be white but if you could just communicate and you could come across in the court room with some kind of um,"I never attended school, mom wouldn't let me.",2,mnli-telephone
+mnli-dev-1520,and i and i may have been the only one that did both because the mentality in Dallas was that you couldn't like both you had to like one and hate the other,"I did not follow the mentality in Dallas, of liking only one team.",0,mnli-telephone
+mnli-dev-6055,that's really true a lot of it is um the color certain colors seem to be more acceptable,Blue is more acceptable.,1,mnli-telephone
+mnli-dev-4881,so that's that's one of your priorities there's got to be air has to be an automatic,One of your priorities should be automatic air.,0,mnli-telephone
+mnli-dev-3166,yeah i i think my favorite restaurant is always been the one closest  you know the closest as long as it's it meets the minimum criteria you know of good food,As long as a restaurant is close to me then it will be my favorite as long as the minimum criteria is met. ,0,mnli-telephone
+mnli-dev-5315,yeah i do remember that and uh i remember as a kid my parents watching the Ed Sullivan Show that was really the big deal in our household was the Ed Sullivan Show yeah i guess i guess it was a Saturday night and i went to see the movie The Doors a couple of days ago and they had this scene,I remember watching the Ed Sullivan Show when I was a kid.,0,mnli-telephone
+mnli-dev-8491,okay and and i think we just hang up i don't think we have to do anything else,"We don't have to do anything else but put the phone down, I think. ",0,mnli-telephone
+mnli-dev-5078,oh uh-huh well no they wouldn't would they no,"No, they wouldn't.",0,mnli-telephone
+mnli-dev-3674,okay i guess we're on,"Alright, I guess it's a go.",0,mnli-telephone
+mnli-dev-8080,apparently apparently the appraisers likes it because our taxes sure is high  isn't it it really is,The appraisers liked the item because our taxes are high.,0,mnli-telephone
+mnli-dev-7878,yeah yeah you know we're kind of that way too i try to i'm the same way you are i kind of try to judge from day to day i know you know where i am we work a lot with the customers and we have a lot of government folks come in all the time and,Most of our customers are female for some reason.,1,mnli-telephone
+mnli-dev-4840,if it had rained any more in the last two weeks instead of planting Saint Augustine grass in the front yard i think i would have plowed everything under and had a rice field,It's rained enough to make a rice patty.,0,mnli-telephone
+mnli-dev-3639,hm oh is oh that's great uh-huh do you get the full benefits,"That's great for you, but not for anyone else. ",1,mnli-telephone
+mnli-dev-3529,we're thinking about putting one of those in,We are considering setting up one of those inside.,0,mnli-telephone
+mnli-dev-742,no no not at all it,Not all of the animals,1,mnli-telephone
+mnli-dev-9506,see too much crime on TV and they think it's way to go i don't know what do you think,They watch too much television.,1,mnli-telephone
+mnli-dev-7955,and they just put instructors out there and you you sign up for instruction and they just give you an arm band and if you see an instructor who's not doing anything you just tap him on the shoulder and ask him questions and they'll show you things,"The instructors are really good at helping, and are always available. ",1,mnli-telephone
+mnli-dev-733,no no not at all it,All of them,2,mnli-telephone
+mnli-dev-1816,and so i have really enjoyed that but but there are i do have friends that watch programs like they want to see a particular program and they are either home watching it or definitely recording it they have some programs that they won't miss,Do you have any programs you watch with your friends?,1,mnli-telephone
+mnli-dev-7754,i agree with you but did you see the map they drew up on uh on how they were gonna divide up the districts,They drew a map on how they were gonna divide up the districts.,0,mnli-telephone
+mnli-dev-8885,of course you could annex Cuba but they wouldn't like that a bit,"We could annex Cuba, but they wouldn't like that.",0,mnli-telephone
+mnli-dev-3073,uh but you could fill a whole bunch of uh holes with these things i used to i used to advertise buying wheat pennies um i'd give a dollar a roll which two cents a piece which is basically overpriced,I have no clue what a wheat penny is supposed to be.,2,mnli-telephone
+mnli-dev-3223,and the same is true of the drug hangover you know if you,It's just like a drug hangover but worse.,1,mnli-telephone
+mnli-dev-6501,and that you're very much right but the jury may or may not see it that way so you get a little anticipate you know anxious there and go well you know,Jury's operate without the benefit of an education in law.,1,mnli-telephone
+mnli-dev-9070,what does um is Robby Robin Williams does he have a funny part in the movie or is,How much screen time does Robin Williams get in the movie?,1,mnli-telephone
+mnli-dev-3715,yeah i'm trying to find out how long we're supposed talk,We have to talk for exactly two minutes.,1,mnli-telephone
+mnli-dev-8340,there and they uh they in fact they had this was in uh the late twenties and they in fact used some of the equipment that had been left over and uh he turned them down it it's interesting that that most people don't realize how small the canal is have you ever been there,This was in 1928,1,mnli-telephone
+mnli-dev-4285,that's cool kind of like Pink Floyd or something uh yeah basketball's cool but football kind of after a while,"That's neat, sort of like Pink Floyd, or something similar.",0,mnli-telephone
+mnli-dev-1210,i think they prey on people's um inherent politeness on the phone even with a machine i find people being kind of polite and waiting for it to finish what it has to say and then they feel an obligation to respond even though there's not even a person there,People will listen to recorded messages on the telephone because they are polite. ,0,mnli-telephone
+mnli-dev-4608,sometimes well there's definitely a lot more hitting,The man says that there's a lot more hitting.,1,mnli-telephone
+mnli-dev-1391,oh wow no i just started about well five years ago i think,The first year was rough.,1,mnli-telephone
+mnli-dev-5021,yeah plus uh you know look at the you know the besides the pollution the the aspect of invasion of privacy there's a big pollution aspect too i find i throw out a lot of those flyers and i have no interest in,I don't think that flyers are a big deal.,2,mnli-telephone
+mnli-dev-3413,yeah i'm trying to find out how long we're supposed talk,I'm not sure how long we're supposed to talk for.,0,mnli-telephone
+mnli-dev-233,the the Iranian borders are still open uh from what i understand understand um,From what I know the borders of Iran are still open.,0,mnli-telephone
+mnli-dev-4632,they eat a lot of it you know you can take your vitamins and she was telling me to take zinc so anyway i've been taking enough zinc you know  to kill a horse probably  i hope it doesn't hurt me but anyway  i did read one chapter of that,I was told to take zinc.,0,mnli-telephone
+mnli-dev-6339,well the first thing for me is i wonder i see a couple of different ways of talking about what privacy is um if privacy is something that disturbs your private state i mean an invasion of privacy is something that disturbs your private state that's one thing and if privacy is something that comes into your private state and extracts information from it in other words finds something out about you that's another and the first kind of invasion of the first type of privacy seems invaded to me in very much everyday in this country but in the second type at least overtly uh where someone comes in and uh finds out information about you that should be private uh does not seem uh um obviously everyday,"Talking about privacy is a complicated topic, there are a couple different ways of talking about it, for example privacy is something that disturbs your private state...",0,mnli-telephone
+mnli-dev-7655,yeah well Rochester's like right on the shores isn't it,Rochester is far from the water.,2,mnli-telephone
+mnli-dev-4793,yeah they're still laying off like over in Fort Worth and a lot of other companies too just here and there,No one has been laid off in Fort Worth.,2,mnli-telephone
+mnli-dev-761,so uh listen i'll call Triple A uh auto club any time,Triple A covers my car out of state as well.,1,mnli-telephone
+mnli-dev-6691,uh we've gotten a little Atari computer uh husband describes it as a a computer with training wheels,"Erm, we have acquired a small Atari computer. ",0,mnli-telephone
+mnli-dev-5565,so it's sociology,So it's social science ,0,mnli-telephone
+mnli-dev-2059,you know they can't really defend themselves like somebody grown uh say my age you know yeah,They can defend themselves easily.,2,mnli-telephone
+mnli-dev-4895,yeah well i i started uh studying mathematics basically because i was really good at that in high school,I was also a straight-A student.,1,mnli-telephone
+mnli-dev-4294,and if it's above six hundred you're going to have to do it and i got one thirty one,If it is under two hundred you don't have to do anything at all. ,1,mnli-telephone
+mnli-dev-2521,i don't know if you have a place there called uh or you probably have something similar we call it Service Merchandise,It is called Service Merchandise here.,0,mnli-telephone
+mnli-dev-6681,and uh you know once you start up at the top and try to get those dollars on down to the hands that need them you know there's a lot of places the money stops and disappears along the way,"Once you start distributing the money, some of it vanishes along the way.",0,mnli-telephone
+mnli-dev-778,um-hum what is your worst then,What is your best? ,2,mnli-telephone
+mnli-dev-6108,ooh it's kind of tough to think of some of the others although i do watch some of some of those frivolous things uh like on Thursday nights at nine o'clock when i get home from aerobics i will watch uh Knots Landing,I take an aerobics class at nine o'clock.,2,mnli-telephone
+mnli-dev-7683,what was the problem,Was the problem easy to fix?,1,mnli-telephone
+mnli-dev-9798,oh really it wouldn't matter if we plant them when it was starting to get warmer,It is better to plant when it is colder.,2,mnli-telephone
+mnli-dev-434,well uh normally i like to to go out fishing in a boat and uh rather than like bank fishing and just like you try and catch anything that's swimming because i've had such problems of trying to catch any type of fish that uh i just really enjoy doing the boat type fishing,I fish in the boat and try catching any fish because I have trouble catching certain types.,0,mnli-telephone
+mnli-dev-9640,that's right you can work yourself to death well i'm sorry to hear your color didn't come out so good over the weekend,I'm sorry it didn't turn out as planned. ,0,mnli-telephone
+mnli-dev-5135,more than anything else in this day and age that's got to be a big factor in your decision's just the the cost of how much you're gonna pay,"In your decisions age is a big factor, and I agree with you thoughts",1,mnli-telephone
+mnli-dev-5807,yeah no i don't know if there's any any series that i pay attention to i try to watch Cheers once in a while,"I don't like television much, I do like Cheers though.",0,mnli-telephone
+mnli-dev-6603,oh boy it the i think it's like one or the other isn't it i mean you either,I think it's one or the other kind of shirt.,1,mnli-telephone
+mnli-dev-3124,because i i mean i don't know it's just something i think something we need,"I think we could do without it, but it would change our quality of life greatly.",2,mnli-telephone
+mnli-dev-7552,well we bought this with credit too  well we found it with a clearance uh down in Memphis i guess and uh,We bought a clearance item in Memphis on credit.,0,mnli-telephone
+mnli-dev-9746,have you read Tom Clancy,He personally liked Tom Clancy.,1,mnli-telephone
+mnli-dev-1121,during the whole war he never put out like a conservation a conservation effort for oil,The Iraq war battlefield often contained many oil fields.,1,mnli-telephone
+mnli-dev-2867,and uh oh i guess an hour into my somewhat sleep a guy woke me up and uh said you'd better get out of the the tent they're they're liable to come down several of the others had already come down blown down they hadn't blown away but they had flattened,No one warned me about the tents being flattened.,2,mnli-telephone
+mnli-dev-7605,it's so bad wanted to mow today i was off and i wanted to mow the yard but just walking across it it's still so mushy if i took a mower out there i'd tear the sod up so bad,The best time to mow the lawn is when it's wet and mushy. ,2,mnli-telephone
+mnli-dev-9406,i mean that's a real attractive option if you have the the technology for it all it was was you know i mean she just used a phone modem and she was like she was sitting in the office,The phone modem was easy to set up and use. ,1,mnli-telephone
+mnli-dev-5299,yeah i've always threatened to take lessons but i've never gotten around to it,I threaten my wife to take lessons on how to cook so that she can't cook anymore. ,1,mnli-telephone
+mnli-dev-2561,no it didn't,Yes it did.,2,mnli-telephone
+mnli-dev-6239,yeah yeah i think well i know it's true you see a lot of that you know rally behind the female she may lose but by golly we're going to make a statement here,"It says something if people rally behind a female candidate, even if she loses.",0,mnli-telephone
+mnli-dev-3049,have that well and it doesn't seem like very many people uh are really i mean there's a lot of people that are on death row but there's not very many people that actually um do get killed,"There are a lot of people on death row, but not that many actually are executed.",0,mnli-telephone
+mnli-dev-1143,um yeah that sounds kind of neat uh is location at all important to you like you know how far it is from your house or whatever,That sounds really stupid. ,2,mnli-telephone
+mnli-dev-6634,and it just depends on how bad that person is,"It depends on the condition of the person, what kind of nursing home they go to.",1,mnli-telephone
+mnli-dev-6812,yeah yeah uh-huh yeah we we saw that one uh we find that uh that uh if you can get into those dollar movies you know they're uh they're a dollar and a half what is it dollar and a quarter dollar and a half now,I don't think you can get it anywhere.,2,mnli-telephone
+mnli-dev-3860,and the same is true of the drug hangover you know if you,It's nothing like a drug hangover.,2,mnli-telephone
+mnli-dev-6986,so who so if you go out and you're talking like a ten or fifteen thousand dollar vehicle and you add that sales tax on that's a that's a big chunk of change you have to come up with,The sales tax would really drive the price of the car up.,0,mnli-telephone
+mnli-dev-8095,um-hum  right do where are you at what state,How many miles did you run?,2,mnli-telephone
+mnli-dev-1413,finding the latest thing out from my friends is usually the most uh time effective,It works best to find things out from my friends because then I don't pay for the paper.,1,mnli-telephone
+mnli-dev-894,and not only is it you know trouble to have to drive but it takes time away from your home and your family when you're out driving,Driving is a fast experience with no downfalls.,2,mnli-telephone
+mnli-dev-3506,no not it not no it's a it's not something,It is something,2,mnli-telephone
+mnli-dev-9261,i've even heard of some people being sexually abused,Some people are mentally abused.,1,mnli-telephone
+mnli-dev-5249,now that's a good idea,The idea is a good one.,0,mnli-telephone
+mnli-dev-4600,but i've lived up here all my life and i'm fifty eight years old so i i could,I have lived in this place for fifty eight years.,0,mnli-telephone
+mnli-dev-6984,in each square,Inside every square.,0,mnli-telephone
+mnli-dev-6809,that's right you can work yourself to death well i'm sorry to hear your color didn't come out so good over the weekend,I'm glad it didn't go as planned. ,2,mnli-telephone
+mnli-dev-2629,so uh listen i'll call Triple A uh auto club any time,I can only call Triple A during daytime.,2,mnli-telephone
+mnli-dev-9663,i bet it was that they do that you know they they have kittens out there in the garage or out in the barn and the first time you try to get around the kittens you know it's you'd have to catch them with a uh a fish net or something because they scamper away so quick,"If you have a fish net, you can catch your prey more quickly before your prey scampers away too quickly.",0,mnli-telephone
+mnli-dev-3979,um-hum yeah i saw that for the first time yesterday in the evening,Yesterday was the first time I had ever seen that.,0,mnli-telephone
+mnli-dev-6439,yeah uh-huh oh yeah petting zoos and things,Nothing related to petting zoos.,2,mnli-telephone
+mnli-dev-3576,and the other thing is the cost it's almost prohibitive to bring it to a dealer,The cost of fixing it makes it hard to bring it to a dealer.,0,mnli-telephone
+mnli-dev-9691,yep same here,I experienced something similar.,0,mnli-telephone
+mnli-dev-6957,and uh you know once you start up at the top and try to get those dollars on down to the hands that need them you know there's a lot of places the money stops and disappears along the way,All the money always gets into the hands of those who need it.,2,mnli-telephone
+mnli-dev-1277,and that you're very much right but the jury may or may not see it that way so you get a little anticipate you know anxious there and go well you know,"Even if you're correct, I think the jury would pick up on that.",2,mnli-telephone
+mnli-dev-1841,oh thank God i've never been to Midland,I go to Midland every other weekend. ,2,mnli-telephone
+mnli-dev-9090,yeah i think they get bogged down in a lot of small issues that people you know special interest groups can blow up,"They have no issues, big or small, to address.",2,mnli-telephone
+mnli-dev-927,huh-uh i don't even want to go anywhere yeah that's about it,There is nowhere I want to go.,0,mnli-telephone
+mnli-dev-4029,right and that was back in nineteen fifty nine,It was in the month of August.,1,mnli-telephone
+mnli-dev-296,yeah because being a student i'm doing it for the money,"I'm no longer a student, so I don't need the money anymore.",2,mnli-telephone
+mnli-dev-4763,kind of like for the same reasons as you i just the care that goes into them and you know if i you know decide to take off for a week or so,I don't care what goes into them. ,2,mnli-telephone
+mnli-dev-9799,other side that's a good idea,Doing the other side is a terrible idea.,2,mnli-telephone
+mnli-dev-196,so Eric what do you think um,"How do you feel about it, Eric?",0,mnli-telephone
+mnli-dev-6689,away from the children,Far from the kids,0,mnli-telephone
+mnli-dev-1081,he's not a starter,He does not open.,0,mnli-telephone
+mnli-dev-9103,yeah well i was surprised at the the way they drafted last year they didn't really didn't go for the uh big offensive lineman or the defensive lineman they're going for the skilled positions so quarterbacks they really,The way they drafted last year was a surprise to me.,0,mnli-telephone
+mnli-dev-1308,uh there's uh some very nice places like the bass which is a uh sort of a huge monolithic rocks that you can you can walk up the beach and into these uh enormous caverns that are partially submerged and you can wade in the pools and so forth very popular tourist spot,The rocks at the beach aren't really worth a visit. ,2,mnli-telephone
+mnli-dev-3233,are you originally from uh Texas,You're not from Texas?,2,mnli-telephone
+mnli-dev-2831,they don't call them immigrants anymore that was back during my granddaddy's day,Now they call them tourists.,1,mnli-telephone
+mnli-dev-5075,you know things like that But i don't follow any team i check the scores the next morning and i know how everybody's doing and that suffices me But,I don't usually watch the games that are screened at night.,1,mnli-telephone
+mnli-dev-8292,sort of a building season season yeah,The time for major construction projects.,1,mnli-telephone
+mnli-dev-7571,uh-huh and is it true i mean is it um,It's true.,0,mnli-telephone
+mnli-dev-8507,well that would be a help i wish they would do that here we have got so little landfill space left that we're going to run out before the end of this decade and it's really going to be,We're going to run out of land space soon.,0,mnli-telephone
+mnli-dev-4299,yeah right right yeah i know i uh i remember my college days  and having to do that too,I didn't have to do that once I left college.,1,mnli-telephone
+mnli-dev-3488,my parents uh were sailing uh this last year down off uh Costa Rica and they took about two weeks and went into i don't even know the name of the river there but they went white water rafting and Mom said it was absolutely just a wonderful experience she said it was truly incredible,I was surprised to hear from my mom that she had gone white water rafting.,1,mnli-telephone
+mnli-dev-7067,well the floor was uneven you know,the floor was perfectly smooth and flat,2,mnli-telephone
+mnli-dev-7426,uh-huh you can't do that in a skirt  poor thing,You need to wear something else.,0,mnli-telephone
+mnli-dev-8924,oh does it sure,"oh, does it really cost that much? sure it does",1,mnli-telephone
+mnli-dev-960,i don't know no i don't,"I used to know, now I don't.",1,mnli-telephone
+mnli-dev-3349,yeah i know and i did that all through college and it worked too,I did that all through college and graduate school and it worked well,1,mnli-telephone
+mnli-dev-6782,it doesn't have to do i mean the thing is is that you know it's like you might be standing somewhere right and like let's say you're you you go you know you're driving out and you're driving back home and it's late at night and you stop by one of these you know twenty four hour you know gas stations joints,There are no gas stations open 24 hours a day.,2,mnli-telephone
+mnli-dev-624,cook and then the next time it would be my turn and i'd try to outdo him and then he'd try to outdo me and  we we was really a lot of fun and,I would cook and then the next turn would be his and we would try to outdo each other. ,0,mnli-telephone
+mnli-dev-7307,uh yeah they were uh they were very good i was impressed,"Anyone could do what they did, I was bored.",2,mnli-telephone
+mnli-dev-9168,oh that sounds interesting too,That is not very attention grabbing. ,2,mnli-telephone
+mnli-dev-4910,oh  that's accommodating,That is disruptive.,2,mnli-telephone
+mnli-dev-6823,i don't even know how they figure it really i'm glad i don't work in a store,I'm happy that I don't work in a store.,0,mnli-telephone
+mnli-dev-9731,well in a way you can travel light,You have to travel heavy. ,2,mnli-telephone
+mnli-dev-451,yeah i mean this this Escort even when the head gasket went i mean it would start first time every time,The Ford Escort worked even with a blown head gasket.,0,mnli-telephone
+mnli-dev-4354,more of a football powerhouse up there i guess,He could be more of a football powerhouse at his new home.,1,mnli-telephone
+mnli-dev-2281,did oh they're they are everywhere they,They are only in one area.,2,mnli-telephone
+mnli-dev-1116,i wonder how they kept up with them though it seemed like the buffaloes were moving so fast i guess they graze though that wouldn't have been a problem,I've never thought about how they kept up.,2,mnli-telephone
+mnli-dev-1435,yeah it's a U S territory and it's just we own it or,"We own the land, but it's not a U.S. territory.",2,mnli-telephone
+mnli-dev-6699,really oh i thought it was great yeah,That was horrible,2,mnli-telephone
+mnli-dev-845,well do you know you have a ten limit a ten minute time limit well that's okay and then they come on and tell you and they tell you got five seconds to say good-bye,"Usually there's a 10 minute time limit, but they'll say you have a few seconds to go!",0,mnli-telephone
+mnli-dev-8394,i guess it's just you know and when i think about that lady this this particular lady who wrote me a check for twelve dollars and it bounced and i sent it through you know sent it through the check through the bank once and she incurred at least a fifteen dollar fee,A lady wrote me a check for 12 dollars and it went through with no issue.,2,mnli-telephone
+mnli-dev-20,you want to punch the button and go,"You don't want to push the button lightly, but rather punch it hard.",1,mnli-telephone
+mnli-dev-7116,God i'm envious,"God, I'm glad I don't have that.",2,mnli-telephone
+mnli-dev-9200,uh somewhat they're not my favorite team i am uh somewhat familiar with them,"They are the best team in the league, by they are not my favorite.",1,mnli-telephone
+mnli-dev-7391,yeah i do remember that and uh i remember as a kid my parents watching the Ed Sullivan Show that was really the big deal in our household was the Ed Sullivan Show yeah i guess i guess it was a Saturday night and i went to see the movie The Doors a couple of days ago and they had this scene,I haven't gone to see a movie in over a year.,2,mnli-telephone
+mnli-dev-6914,yeah because those things i think would just snap you know,Because they would survive easily.,2,mnli-telephone
+mnli-dev-4021,no chemicals and plus then you can use it as a fertilizer and not have to worry about spreading those chemicals like on your lawn or your bushes or whatever,The products are used for many things,1,mnli-telephone
+mnli-dev-9319,and they have a bar also which is always crowded as can be  but it's it's an specially fine restaurant and when you consider they take no plastic or checks,"They only take cash, which can be inconvenient.",1,mnli-telephone
+mnli-dev-2040,i think Buffalo is an up an coming team they're going to they're showing some real promise for the next uh few years,"Buffalo is showing some real promise for the next few years, I think they are an up and coming team.",0,mnli-telephone
+mnli-dev-6625,i am surprised though that we do have so many that are in politics down here,I am surprised that a lot of them are in politics down here.,0,mnli-telephone
+mnli-dev-5793,yeah yeah you know we're kind of that way too i try to i'm the same way you are i kind of try to judge from day to day i know you know where i am we work a lot with the customers and we have a lot of government folks come in all the time and,We tend to deal with several customers as well as government staff.,0,mnli-telephone
+mnli-dev-5257,away from the children,No adults allowed near the children,1,mnli-telephone
+mnli-dev-5811,profit rather,Making money rather.,0,mnli-telephone
+mnli-dev-8804,no nobody's going to bother you,No one is going to bother you about your new haircut. ,1,mnli-telephone
+mnli-dev-3022,yeah and how about how about like on the weekends do you do sports or do you go out,Do you play sports on the weekend or do you go to the zoo?,1,mnli-telephone
+mnli-dev-7334,and it just depends on how bad that person is,It depends on the condition of the person.,0,mnli-telephone
+mnli-dev-3303,you know your children are going you know you've got five children in school instead of somebody that only has one or none and so you they're paying more income tax to pay for your children to go to school it just you know doesn't make sense,It doesn't make sense that people have to pay income tax for other people.,0,mnli-telephone
+mnli-dev-7425,oh yeah well i play softball a couple of times a year it's they're getting ready to start up the the season again,They play softball all times of the year,2,mnli-telephone
+mnli-dev-5962,uh high humidity,Cold and dry.,2,mnli-telephone
+mnli-dev-3102,a good team but they're an underdog that's why i like them is the Philadelphia Eagles,The Philadelphia Eagles are the most well known team.,2,mnli-telephone
+mnli-dev-5819,no chemicals and plus then you can use it as a fertilizer and not have to worry about spreading those chemicals like on your lawn or your bushes or whatever,You can use those chemicals as a fertilizer,2,mnli-telephone
+mnli-dev-2165,yes uh i bought a uh Bristol thirty five five for my wife,I bought the Bristol from the old pawn shop near the docks.,1,mnli-telephone
+mnli-dev-4385,so do you have do you have the long i guess not not if there's see i was raised in New York but i guess up there you all don't have too long of a growing season do you,I am looking for a written guide to growing plants in different places in the country.,1,mnli-telephone
+mnli-dev-1157,the wagon man got killed when they attacked him,The wagon man had committed a crime.,1,mnli-telephone
+mnli-dev-3213,have you read Tom Clancy,He asked if he read Stephen King.,2,mnli-telephone
+mnli-dev-2586,well what is it,Is it popular?,1,mnli-telephone
+mnli-dev-8554,yeah right uh-huh that's right yeah you you have to work on you really do,Yeah you have to work on that.,0,mnli-telephone
+mnli-dev-8922,yes i i always turn on the TV set and it seems like i catch that program in the last five minutes and,I wish I was able to see more of that program.,1,mnli-telephone
+mnli-dev-2624,see too much crime on TV and they think it's way to go i don't know what do you think,TV has a lot of crime shown on it.,0,mnli-telephone
+mnli-dev-3297,yeah yeah you probably get this probably pretty sticky after you get done then you've got to drain the water out of the watermelon because you know when you scrape it it makes the water,Don't use watermelons because they might explode!,2,mnli-telephone
+mnli-dev-4366,wow who can afford that  my God i can't afford to miss a day let alone six,Who can afford to miss a day?,0,mnli-telephone
+mnli-dev-3928,and uh really they're about it they've got a guy named Herb Williams that that i guess sort of was supposed to take the place of uh Tarpley but he uh he just doesn't have the offensive skills,Herb Williams and Tarpley are on par in terms of skills.,2,mnli-telephone
+mnli-dev-6261,okay okay that's it that GTE had purchased Tigon and yeah that's what we have,We aren't sure if Tigon has been bought yet.,2,mnli-telephone
+mnli-dev-8960,right oh they've really done uh good job of keeping everybody informed of what's going on sometimes i've wondered if it wasn't almost more than we needed to know,"I think I have shared too much information with everyone, so next year I will share less. ",2,mnli-telephone
+mnli-dev-4339,and my and my part-time work you know it's not our the restaurant our favorite restaurant in the town of Salisbury where actually we live you know where my where i'll return to my job or whatever we can normally eat out for um under fourteen dollars,My first part time job was in a restaurant in Salisbury where you could eat out for under $14.,1,mnli-telephone
+mnli-dev-5612,yeah well are you you with TI,Yeah well are you with the FBI?,2,mnli-telephone
+mnli-dev-2648,and uh well if you if you got got him a power mower it'd probably take him a lot less time to do it but i enjoy doing it i feel good doing it uh i i feel a lot better doing it with a power mower with that with a  with a pull tractor on it so i don't have to push so hard,He would mow your entire yard in eight minutes if he was using a power mower.,1,mnli-telephone
+mnli-dev-1075,oh yes how well i know i was laid off last year but i was i was lucky because i was one of the first groups to go,My group was one of the first to get laid off last year.,0,mnli-telephone
+mnli-dev-3731,yeah i it just totally ridiculous i mean the Israeli's could have fixed the whole problem years ago if they just sent sent their guys in there and killed Saddam,Israeli fixed the problem before it escalated by sending people and having Saddam killed.,2,mnli-telephone
+mnli-dev-1760,and if it's above six hundred you're going to have to do it and i got one thirty one,Over six hundred means nothing at all. ,2,mnli-telephone
+mnli-dev-8120,oh well yeah that's all i have to say thank you,"Thank you, that's all I have to say.",0,mnli-telephone
+mnli-dev-1531,right well there's yeah there there's going to be some measure of incentive uh reward or whatever but the reward ultimately ultimately comes down to what you want,They have a policy against incentives. ,2,mnli-telephone
+mnli-dev-3534,sort of a building season season yeah,Like a season without any building.,2,mnli-telephone
+mnli-dev-3714,i wish it was as good over here as it is over there but if you're the,I wish it was as good here as there.,0,mnli-telephone
+mnli-dev-9109,um-hum what is your worst then,What is your worst memory?,1,mnli-telephone
+mnli-dev-4870,oh of course,Of course,0,mnli-telephone
+mnli-dev-1594,yeah and they've got those bins that just stay there and they decorated them real cute you know with a bunch of big old flowers and stuff,The bins move around and are very plain.,2,mnli-telephone
+mnli-dev-8320,plus i like to dance you know,"I hate dancing, you know.",2,mnli-telephone
+mnli-dev-2136,well do you know you have a ten limit a ten minute time limit well that's okay and then they come on and tell you and they tell you got five seconds to say good-bye,"You get a fifteen minute time limit, and you always get to stick to that.",2,mnli-telephone
+mnli-dev-8403,no it didn't,It didn't make it over the jump.,1,mnli-telephone
+mnli-dev-3344,yeah well losing is i mean i'm i'm originally from Saint Louis and Saint Louis Cardinals when they were there were uh a mostly a losing team but,The St. Louis Cardinals have always won.,2,mnli-telephone
+mnli-dev-938,you know maybe it just wasn't possible at all in the first place you know like the no new taxes thing you know that's uh with the economy going the way it is and everything that was nearly ridiculous thing to,"Probably it just wasn't achievable to begin with, no new taxes, with the way the economy is right now that is a absurd thing to do",0,mnli-telephone
+mnli-dev-7257,um-hum yes i was amazed we spent the only time we played on our trip was in Douglas Arizona and uh that was just,"We spent a lot of time in Douglas, Arizona during our trip.",1,mnli-telephone
+mnli-dev-3094,taken up by the oh okay oh so you know well that's i had wondered sometimes i knew that there was a lot of a lot of effort and a lot of work went into a lot of that and i just wondered if if it lasted and if it took you know like yeah,It was easy to do and did not take much effort.  ,2,mnli-telephone
+mnli-dev-5832,and ancient coins,Ancient coins are the only ones I buy.,1,mnli-telephone
+mnli-dev-6030,yes it is kind it is family and it's fun it's a fun thing and kids enjoy that and,"It involves the whole family playing games together, and the kids like that.",1,mnli-telephone
+mnli-dev-5682,uh i don't know i i have mixed emotions about him uh sometimes i like him but at the same times i love to see somebody beat him,"I think he is good, but not the best.",1,mnli-telephone
+mnli-dev-7167,it can't last seven years but it can last five IBM says let's throw it away Leading Edge will say we'll buy it from you,It is not going to be able to last seven years.,0,mnli-telephone
+mnli-dev-7876,so you um-hum so you think it comes down to education or or something like that,You think it comes down to education?,0,mnli-telephone
+mnli-dev-9418,but there's no uh inscriptions or or dates or anything else,The dates on it were rubbed off.,1,mnli-telephone
+mnli-dev-9753,yeah i know the motor oil,I know what they do with motor oil.,1,mnli-telephone
+mnli-dev-1440,were sort of a double sign with a a big miles per hour and a little kilometers per hour type uh marking on the side,A double sign will be useful,1,mnli-telephone
+mnli-dev-2184,yeah i try to no i uh uh try not to use any insecticides at all i try not to even use insecticides on my lawn but i sometimes i can't manage,"I don't think insecticides are bad at all, I use them all the time",2,mnli-telephone
+mnli-dev-8895,so he donates a lot not everything but a lot of the material then what he doesn't donate we just go out and buy,He is the largest donor of materials.,1,mnli-telephone
+mnli-dev-2566,i i have some feelings about it in the sense that i feel if a person is guilty beyond a reasonable doubt and it's a really heinous crime i feel like the Bible says an eye for an eye,I have strong views on it when I think the crime merits the punishment.,0,mnli-telephone
+mnli-dev-9405,uh uh yeah that well um the older you get the more convenience you try to bring with you i guess so i'm up to dragging the trailer around which is my next step is going to be probably Winnebago i hope if i only can afford one but that,"The older you get, the more you want conveniences like a comfy bed.",1,mnli-telephone
+mnli-dev-7013,yeah that's the World League,The World League is that.,0,mnli-telephone
+mnli-dev-2446,right well the preseason really doesn't mean anything either,"Right,the preseason is not really important either.",0,mnli-telephone
+mnli-dev-3602,yeah it is it is and i guess you don't have to but you know if you look at oh have you ever seen any of the Jacques Teti Teti movies the French movies uh Teti it it,Jacques Teti movies are my favorite.,1,mnli-telephone
+mnli-dev-5976,but it but again it depends on what job you're in the men that are out there fixing power lines are tested a lot,They drug test the men who fix power lines.,1,mnli-telephone
+mnli-dev-6975,oh constantly,Constantly,0,mnli-telephone
+mnli-dev-5381,i don't know if you have a place there called uh or you probably have something similar we call it Service Merchandise,There is usually a similar place anywhere you go.,1,mnli-telephone
+mnli-dev-423,hi Cynthia what did you wear to work today,You did not go to work today. ,2,mnli-telephone
+mnli-dev-3315,so do you have do you have the long i guess not not if there's see i was raised in New York but i guess up there you all don't have too long of a growing season do you,I suppose you have a shorter growing season where you are.,0,mnli-telephone
+mnli-dev-687,yeah yeah i think well i know it's true you see a lot of that you know rally behind the female she may lose but by golly we're going to make a statement here,It wouldn't count for anything if we rallied behind a female candidate.,2,mnli-telephone
+mnli-dev-3633,what was the problem,i know exactly what the problem is.,2,mnli-telephone
+mnli-dev-6321,so i really i really don't have heart burn at all with doing it myself over four nights tie i tied the car up if four days but we're fortunate we didn't need it,I think I should do it from now on to deal with my heartburn issues.,1,mnli-telephone
+mnli-dev-8657,because the cold weather was just simply trapped along the ground and couldn't get away,The weather couldn't get away from the ground.,0,mnli-telephone
+mnli-dev-9203,but i don't know you know  maybe you could do that for a certain period of time but i mean how long does that kind of a thing take you know to to um say to question the person or to get into their head,I'm sure it wouldn't take very long to question the person.,1,mnli-telephone
+mnli-dev-7535,yeah well losing is i mean i'm i'm originally from Saint Louis and Saint Louis Cardinals when they were there were uh a mostly a losing team but,The losing streak for the Cardinals have jumped this season.,1,mnli-telephone
+mnli-dev-2892,yeah well at least as they told us uh two shifts,"A minimum of two shifts, they mentioned to us.",0,mnli-telephone
+mnli-dev-6562,you know and then how long are they supposed to take it,You know how long they're supposed to take the medication,1,mnli-telephone
+mnli-dev-7983,i spent a number of years in the service as an intelligence analyst,Being an intelligence analyst is hard work.,1,mnli-telephone
+mnli-dev-2782,then there's that uh let's see i like the Lakers Milwaukee Atlanta Hawks i like them too,I like the Chicago Bulls and the Warriors.,2,mnli-telephone
+mnli-dev-6081,yeah really no kidding,"Oh, you're just joking. ",2,mnli-telephone
+mnli-dev-6209,yes yeah yeah well it it that's right and it,"that's right, yes",0,mnli-telephone
+mnli-dev-8231,you sound like this girl that i talked to about books and we got into movies one night,You remind me of talking to a girl about books and movies.,0,mnli-telephone
+mnli-dev-4160,i don't know no i don't,"Yes, I am well informed about that.",2,mnli-telephone
+mnli-dev-571,and he's an engineer so he even came over and set it up for me and had it running for like two hundred dollars so i thought that,For two hundred dollars he brought it to my home and set it up.,0,mnli-telephone
+mnli-dev-3272,need the car the next day type deal so,You need the car to drive back to college.,1,mnli-telephone
+mnli-dev-297,well i think of uh you mean as far as retirement,You never discuss retirement.,2,mnli-telephone
+mnli-dev-8447,you can get a hard copy of it and that's about it,You have several choices besides a hard copy.,2,mnli-telephone
+mnli-dev-4948,yeah and i'll do this uh sometimes i'll put my after I pour that into my back into my saucepan i'll put the eggs in the same dish and beat them up and then pour the cornstarch and the milk mixture in the egg so,Sometimes I put the eggs in the same dish and add the cornstarch.,0,mnli-telephone
+mnli-dev-281,sometimes well there's definitely a lot more hitting,The person says that there's definitely a lot more hitting.,0,mnli-telephone
+mnli-dev-3808,or they had somebody at home that was ill that they had to tend to i mean you can't make it everybody,They were occupied with an ill person.,0,mnli-telephone
+mnli-dev-7958,no never heard of it,He has definitely heard of it.,2,mnli-telephone
+mnli-dev-5803,um-hum yeah we're still pretty much you know in winter as far as that goes here,It's still pretty much winter here.,0,mnli-telephone
+mnli-dev-15,i'm not sure what the overnight low was,I don't know how cold it got last night.,0,mnli-telephone
+mnli-dev-5597,um-hum yeah i know what that's like uh-huh,I have no idea what that is like.,2,mnli-telephone
+mnli-dev-9593,huh no i haven't attempted that i'm satisfied with what we have right now and we do have a gas credit card and we use that,Most of our cards offer cash back rewards.,1,mnli-telephone
+mnli-dev-6438,right well there's yeah there there's going to be some measure of incentive uh reward or whatever but the reward ultimately ultimately comes down to what you want,There has to be some sort of incentive.,0,mnli-telephone
+mnli-dev-6105,yeah right right yeah i know i uh i remember my college days  and having to do that too,I remember that when I went to college we didn't have anything like that.,2,mnli-telephone
+mnli-dev-7709,oh that might be kind of interesting is it,That doesn't at all sound like something I would enjoy.,2,mnli-telephone
+mnli-dev-1654,looking at that and you know and if it's if it's funny or if it keeps my interest if it's exciting i'll watch it if not i don't and times that i saw that or pieces of that it wasn't any it wasn't great Thirty Something i watched a few times because there was a few good episodes and then after that it it i just lost interest in it,I've never watched Thirty Something because none of the episodes were any good.,2,mnli-telephone
+mnli-dev-3054,so i like music i like listening to music so i don't usually listen to KCBI and then there's another one called Journey that's somewhere in between the two of those it's in between ninety and ninety four,Journey is somewhere between ninety and ninety four.,0,mnli-telephone
+mnli-dev-912,yeah you can also do the same thing using um if you have ground beef just stir fry the ground beef drain off the oil use the same hoi sin sauce and um some of the frozen mixed vegetables,The hoi sin sauce makes the vegetables taste much better.,1,mnli-telephone
+mnli-dev-4854,well they're so close to an undefeated undefeated season they can taste it and they wanna make history so i don't think they're gonna lack for motivation,Their recent losses took their toll on their morale.,2,mnli-telephone
+mnli-dev-9148,okay okay that's it that GTE had purchased Tigon and yeah that's what we have,GTE spent a lot of money to acquire Tigon.,1,mnli-telephone
+mnli-dev-5336,well Jerry do you have a favorite team,"Jerry, do you follow any sports?",1,mnli-telephone
+mnli-dev-9137,to see this kind of thing and you know if you can do any any little bit it helps so,"To see this kind of treatment of animals, it is good to help resolve it.",1,mnli-telephone
+mnli-dev-9079,where they they brew their own beer there,"They takes months to perfect their beer, handcrafting each batch. ",1,mnli-telephone
+mnli-dev-2346,oh really yeah so he he's uh he's probably going to be going to jail and and the problem with him is he's on a guaranteed salary like for three years so whether he plays or not they've got to pay him ten million dollars so if they,"He will probably lose form in jail and be excluded from the first team for the rest of the year, so he's essentially getting paid for doing nothing.",1,mnli-telephone
+mnli-dev-9101,that doesn't seem fair does it,That might possibly be fair.,2,mnli-telephone
+mnli-dev-330,and so i have really enjoyed that but but there are i do have friends that watch programs like they want to see a particular program and they are either home watching it or definitely recording it they have some programs that they won't miss,What programs do your friends like to watch?,1,mnli-telephone
+mnli-dev-8533,maybe adult literacy maybe you know composition writing maybe you know uh volunteering you know on a tutor line or though the even through the elementary schools for help with homework or the other part of me says is God i've had enough kids  do i really,maybe I could volunteer to help coach sports since I've helped all my children be successful in sports,2,mnli-telephone
+mnli-dev-2360,and the nurses aren't no see you have to pay that,You don't have to pay for that.,2,mnli-telephone
+mnli-dev-2716,you know we keep a couple hundred dollars um if that much charged on those which isn't too bad it's just your normal,We have no money on there at all,2,mnli-telephone
+mnli-dev-454,you know even even into major things just to keep our car longer because i don't think we get the money that we put into them out of them in two years or three years and of course i was never in a position where i could trade my car off every two years,I get a brand new car every couple of years.,2,mnli-telephone
+mnli-dev-8528,no i mean there there there was nothing to it i mean,It was no big deal.,0,mnli-telephone
+mnli-dev-7920,well i meant when when you were when you were growing up i mean like Galveston,You grew up in Galveston and I grew up in Dallas.,1,mnli-telephone
+mnli-dev-968,yeah well at least as they told us uh two shifts,"They mentioned at least two shifts, one at night, the other at 6am.",1,mnli-telephone
+mnli-dev-2656,yes it is kind it is family and it's fun it's a fun thing and kids enjoy that and,"It is for the whole family, and the kids hate it.",2,mnli-telephone
+mnli-dev-9273,i think that's great there's a few places in Houston where they're trying that out i don't know if it's the if they've done it citywide yet or not where they have the color coded uh bags and uh bins,"So far, the trials in Houston have been a success.",1,mnli-telephone
+mnli-dev-6608,i know because i think i've been reading i read this ten years ago that they were having these big uh um rallies and people would be in the streets flashing signs statehood yes and other people would statehood down the statehood it's it down there if you're um familiar with their politics they uh it's very uh i i don't know it's called Latino there they have loudspeakers on their cars and they run down the neighborhood saying vote for you know Pierre he's or uh Pedro uh Pedro he's the best it's it's really kind of comical,"If I was there, I would have voted for Pedro.",1,mnli-telephone
+mnli-dev-8518,yeah yeah uh-huh yeah we we saw that one uh we find that uh that uh if you can get into those dollar movies you know they're uh they're a dollar and a half what is it dollar and a quarter dollar and a half now,You can get Flubber at the dollar movies.,1,mnli-telephone
+mnli-dev-633,you did you see that,Did you see that?,0,mnli-telephone
+mnli-dev-6212,uh well no i just know i know several single mothers who absolutely can't afford it they have to go with the a single uh what i mean a babysitter more more or less,They simply don't have the money to put into that sort of thing.,0,mnli-telephone
+mnli-dev-596,and the NIT semifinals are on tonight,The NIT semifinals are held early in the morning on September 1.,2,mnli-telephone
+mnli-dev-3332,well i think i got to agree with you there,I very much agree with you.,0,mnli-telephone
+mnli-dev-6304,but i think a lot of kids it's funny get the same kind of fears like there's somebody under the bed,"I believe that many children think it's amusing, the similar uneasiness that there's someone beneath the bed or hiding in their closet.",1,mnli-telephone
+mnli-dev-4575,i don't understand that i thought that he was always a good player,I thought he was a better player than my brother. ,1,mnli-telephone
+mnli-dev-2273,football and baseball and,Both football and baseball.,0,mnli-telephone
+mnli-dev-4646,yeah it's just a matter of education i think,Yeah but education doesn't matter.,2,mnli-telephone
+mnli-dev-9493,you know Arnold Schwarzenegger is getting to be uh a bit of a variety actor you know at first he was just a big muscle man but he's kind of branching out,Arnold Schwarzenegger has never been an actor or a muscle man.,2,mnli-telephone
+mnli-dev-2330,okay okay that's it that GTE had purchased Tigon and yeah that's what we have,Tigon is definitely part of GTE now. ,0,mnli-telephone
+mnli-dev-1979,right well there's yeah there there's going to be some measure of incentive uh reward or whatever but the reward ultimately ultimately comes down to what you want,They need to entice them to get what they want.,1,mnli-telephone
+mnli-dev-5877,and uh the whole organization was targeting to replace whole life policies with a term life with annuity an annuity and uh,The whole organization was prepared to fight to keep whole life policies with a term life with annuity.,2,mnli-telephone
+mnli-dev-5189,so we're expecting our local economy to,We have no expectations of our local economy.,2,mnli-telephone
+mnli-dev-7624,yeah that's where i got to too the first i got chills up and down when i heard the on the radio and the first time they started doing the bombing,The bombing in Korea was shocking to the world.,1,mnli-telephone
+mnli-dev-7887,life in prison then he's available for parole if it's if it's life and a day then he's not eligible for parole so what you know let's quit BSing with the system,He'll be sentenced in two months from now.,1,mnli-telephone
+mnli-dev-8332,an d now we got the governor she's going to do that,"Now we have the governor, there is no way she is going to do it.",2,mnli-telephone
+mnli-dev-6231,it'll be a nice little bit of money we're going to,We are going into a nice bit of money.,0,mnli-telephone
+mnli-dev-407,i wonder how they kept up with them though it seemed like the buffaloes were moving so fast i guess they graze though that wouldn't have been a problem,"It seemed difficult, keeping up with the buffaloes.",0,mnli-telephone
+mnli-dev-7842,uh-huh well it's good that she does that i mean bring it to people's attention,It is good that she brings it to people's attention.  ,0,mnli-telephone
+mnli-dev-9214,and uh uh so i've i've just been real pleased and my step father happens to work at a Ford dealership and that makes things a little easier come car time but,He's able to get me a 20% discount.,1,mnli-telephone
+mnli-dev-3098,oh really i was um i was TDY at Bent Waters,"I had work at Bent Waters, but only for a little while. ",1,mnli-telephone
+mnli-dev-5627,huh do you have your own kiln or do you do you,"You don't have a kiln, do you?",0,mnli-telephone
+mnli-dev-4665,but you're without a paycheck during that time and i don't at least that's my understanding is even you know the first time you go for counseling and it's six weeks before you're back to work,You go to counciling?,1,mnli-telephone
+mnli-dev-3559,yeah and how about how about like on the weekends do you do sports or do you go out,Do you play sports on the weekend?,0,mnli-telephone
+mnli-dev-621,uh whether one might conceive  no pun intended of the possibility that there might be a kind of a deliberate uh um,You might think of the possibility.,0,mnli-telephone
+mnli-dev-7171,i think yeah and it's a just a nice escape and you know it's something to laugh at and enjoy,I think it's an escape that can be enjoyed.,0,mnli-telephone
+mnli-dev-9464,yeah i try to no i uh uh try not to use any insecticides at all i try not to even use insecticides on my lawn but i sometimes i can't manage,"I'd rather not use any insecticides at all, but sometimes I really need to",0,mnli-telephone
+mnli-dev-955,exactly and when i'm sitting here on the sofa cross-stitching and all of a sudden somebody a man's got their hand on my door knob it's like uh like oh no and so i don't i don't like that and i guess the only way to prevent it would be just to pass a city ordinance to prevent that or,I am cross-stitching whilst sitting on the sofa when suddenly a man places his hand on my door knob. ,0,mnli-telephone
+mnli-dev-4057,i voted in the last national one yeah i'm not sure if i got the last local one,I'm fairly sure I got to vote in the last local one.,2,mnli-telephone
+mnli-dev-2078,um-hum yeah i know what that's like uh-huh,That's like the worst thing that could happen.,1,mnli-telephone
+mnli-dev-5952,are you originally from uh Texas,Are you from Texas?,0,mnli-telephone
+mnli-dev-2055,um-hum  right do where are you at what state,What state are you at?,0,mnli-telephone
+mnli-dev-6665,have you read Tom Clancy,He wondered if he read Tom Clancy.,0,mnli-telephone
+mnli-dev-4883,in one sense um i'm i'm an older person in my fifties so i feel that we've lost some things in the sense that women have to work today,My views as someone who's 50 are not modern.,1,mnli-telephone
+mnli-dev-4960,i understand i can imagine you all have much trouble up there with insects or,I can imagine how you are troubled by insects up there,0,mnli-telephone
+mnli-dev-5099,oh really it wouldn't matter if we plant them when it was starting to get warmer,Warmer weather doesn't alter planting time.,0,mnli-telephone
+mnli-dev-7262,i've yeah i've done it before and when i was in high in high school and college and thoroughly enjoyed it and and it's really a a blast my wife hates it but that's the way life is i guess,I've never done it and don't think I would like it. ,2,mnli-telephone
+mnli-dev-3920,uh it's in Georgia it's yeah it's right outside of Macon and and it's just a i like the way that i like the way that idea of the south is,It's about a seven-hour drive to get there from here.,1,mnli-telephone
+mnli-dev-78,oh i don't know either the other growing up all i knew was,I know because I learned it growing up,2,mnli-telephone
+mnli-dev-585,uh the one we thought would be the most timid uh turned out to be the one that stuck with it and was the first to learn,The one we thought would be timid was the first one to learn how to climb without a harness. ,1,mnli-telephone
+mnli-dev-7653,God i'm envious,I'm envious because it should be mine.,1,mnli-telephone
+mnli-dev-3971,uh wasn't that Jane Eyre no he wrote Jane Eyre too,It was in the third chapter of Jane Eyre.,1,mnli-telephone
+mnli-dev-6193,yeah and every once in a while they'll have dressing but uh whoever makes it uh goes crazy with the sage,Sometimes they have dressing but they use too much sage and salt.,1,mnli-telephone
+mnli-dev-255,yeah then you don't have you don't have that mess to clean up when you use an oil oil base painting and boy i'll tell you oh,"I've had to clean up oil base paint before, it isn't fun. ",1,mnli-telephone
+mnli-dev-1002,uh-huh and is it true i mean is it um,It is absolutely correct.,1,mnli-telephone
+mnli-dev-8700,so he donates a lot not everything but a lot of the material then what he doesn't donate we just go out and buy,"Much of the material, but not all of it, is donated by him.",0,mnli-telephone
+mnli-dev-4897,um-hum yeah that's very true you know how many is it they say we have so many lawyers in this country and i guess i i live near Washington being in in Baltimore it's something like one in four people in the Washington,There are a lot of lawyers in this country.,0,mnli-telephone
+mnli-dev-2602,so i how do you feel that it should be applied,I do not care about your feeling just apply it whichever way to finish it already.,2,mnli-telephone
+mnli-dev-7037,yeah because i was saying to him i said i'm not that heavy i'm not heavy you know maybe ten to fifteen pounds like any other human being,"i could lose ten or fifteen pounds, like most other people",0,mnli-telephone
+mnli-dev-1736,yeah i mean just when uh the they military paid for her education,She originally got into the military in the hopes of securing college funding.,1,mnli-telephone
+mnli-dev-2166,so i'll probably say you know it's like well we've been talking for five six minutes so okay,We've been talking about 5 or 6 minutes ago because I called you.,1,mnli-telephone
+mnli-dev-7389,and uh my daughter gets irate when i when i do that because you know she's a teenager,My daughter does sometimes have reason to be upset.,1,mnli-telephone
+mnli-dev-3362,because otherwise it's too it gets if you start them when it's cooler in the spring then it gets too hot in the summer,It will get too hot in the summer if you start them in the spring.,0,mnli-telephone
+mnli-dev-2998,to see this kind of thing and you know if you can do any any little bit it helps so,To observe this kind of thing and know if you can do any.,0,mnli-telephone
+mnli-dev-3547,it's like but the time we went to Florida and needed to rent a car you know he believed in it,We once went to Florida and needed to rent a car.,0,mnli-telephone
+mnli-dev-127,right after the war,Just after the war ended.,0,mnli-telephone
+mnli-dev-9162,yeah i think i'll probably just have to go with one of those splint braces or something,The doctors will most likely say to use a splint brace. ,1,mnli-telephone
+mnli-dev-7079,i have been and uh some of the boy scouts have been up in there they have got some great hiking trails and camping areas up in there,Boy scouts always know the best place to camp and hike. ,1,mnli-telephone
+mnli-dev-519,substitute my my yeah my kid'll do uh four or five hours this week for me no problem,My kid will be doing a few hours for me.,0,mnli-telephone
+mnli-dev-3634,i'd say they appraised it it's gone up you now maybe like five percent,It went up five percent because of the work we did on it. ,1,mnli-telephone
+mnli-dev-7523,actually i think abortion's going to take a turn where there's not going to be as many because i think contraceptives are going to be more popular i mean i realize that they are popular now but i think,I believe that the rising popularity of contraceptives will push the abortion rate down.,0,mnli-telephone
+mnli-dev-7272,yeah uh-huh yeah it's one of the things uh if you read in the newspapers and stuff he's the critics really like it or they really don't, The critics either like or really dislike that one.,0,mnli-telephone
+mnli-dev-4875,yeah and the music and uh well it had an excellent story line Everything about it was good,there wasn't anything good about it,2,mnli-telephone
+mnli-dev-5019,does does that make since to you,Are you confused about what this means?,0,mnli-telephone
+mnli-dev-2416,yes i've had a German Shepherd that did that one time,I had a German Shepherd that shed half of its fur once.,1,mnli-telephone
+mnli-dev-3006,yes uh i bought a uh Bristol thirty five five for my wife,"My wife has a Bristol 355, which I bought for her.",0,mnli-telephone
+mnli-dev-7447,actually i think abortion's going to take a turn where there's not going to be as many because i think contraceptives are going to be more popular i mean i realize that they are popular now but i think,Contraceptives are becoming more popular because the prices are falling.,1,mnli-telephone
+mnli-dev-8399,oh it's fun i call,I like calling my friends for fun.,1,mnli-telephone
+mnli-dev-8274,because i always had to do it and so i just pay someone else to do it and they do the they do the cutting they fertilize they um edge and um i think this year i'm going to have some landscaping put in,I still do all the gardening and landscaping myself. ,2,mnli-telephone
+mnli-dev-9745,i think that's great there's a few places in Houston where they're trying that out i don't know if it's the if they've done it citywide yet or not where they have the color coded uh bags and uh bins,They have no plans to try it out in Houston.,2,mnli-telephone
+mnli-dev-9781,yes well yeah i am um actually actually i think that i at the higher level education i don't think there's so much of a problem there it's pretty much funded well there are small colleges that i'm sure are struggling,I think there are some small colleges that are having trouble.,0,mnli-telephone
+mnli-dev-7857,well i think of uh you mean as far as retirement,I think you are retiring soon.,1,mnli-telephone
+mnli-dev-6753,uh-huh yeah yeah they're good,They were better before.,1,mnli-telephone
+mnli-dev-4398,life track,The long and winding life track.,1,mnli-telephone
+mnli-dev-9271,i mean i'm i'm sort of strange in a way i'm i'm about twenty pounds overweight and i smoke but my blood pressure is about my last reading was just the other day it was one hundred two over seventy nine,I am fit and healthy. ,2,mnli-telephone
+mnli-dev-6029,oh does it sure,"oh, does it? no way",2,mnli-telephone
+mnli-dev-630,i know that i didn't much uh-huh oh,I didn't much.,0,mnli-telephone
+mnli-dev-7680,we were lucky in that in one respect in that after she had her stroke she wasn't really you know really much aware of what was going on,She still had complete awareness after her stroke.,2,mnli-telephone
+mnli-dev-2813,we wouldn't be expected to cast a ballet on the subject,There is no expectation for us to vote on the matter.,0,mnli-telephone
+mnli-dev-9633,it it like strange that it you're right in the middle of the mountains and it's so brown and dry but boy you just didn't feel,"You are in the middle of the mountains, but you didn't feel.",0,mnli-telephone
+mnli-dev-3546,some of the professors i think imitate Big Bird,There are some professors that re an awful lot like Big Bird.,0,mnli-telephone
+mnli-dev-743,cook and then the next time it would be my turn and i'd try to outdo him and then he'd try to outdo me and  we we was really a lot of fun and,"I would cook and he never would, it always turned out to be a chore. ",2,mnli-telephone
+mnli-dev-7938,oh uh-huh well no they wouldn't would they no,"No, they would like to do that.",2,mnli-telephone
+mnli-dev-4528,i think the rate of processing is just about uh reached the rate of housing anyway so keep the keep the normal as it is can't upset the system very much,The rate of processing just reached the rate of housing.,0,mnli-telephone
+mnli-dev-4232,yeah well the jury that originally sentenced him sentenced him to death,The sentence later got revised under review of a judge.,1,mnli-telephone
+mnli-dev-6276,no never heard of it,It was a popular type of latex house paint.,2,mnli-telephone
+mnli-dev-191,of course you could annex Cuba but they wouldn't like that a bit,Annexing Cuba is a great idea.,2,mnli-telephone
+mnli-dev-159,yeah but uh do you have small kids,Do you have any children? ,1,mnli-telephone
+mnli-dev-4172,yeah pay fifteen yeah yes i know yeah and when you pay fifteen dollars a month it sure takes a long time,"When you pay $15 a month, it takes a long time but I can't afford any more.",1,mnli-telephone
+mnli-dev-5902,wow who can afford that  my God i can't afford to miss a day let alone six,"If I needed to take time off from work, I could afford it.",2,mnli-telephone
+mnli-dev-488,because i don't want to my mother was also a domineering type of personality because she had to take over the things that my dad fell short in,My mother was domineering since she filled in my father's shoes.,0,mnli-telephone
+mnli-dev-6843,and the nurses aren't no see you have to pay that,You have to pay for that.,0,mnli-telephone
+mnli-dev-3885,sort of a building season season yeah,Kind of a building period.,0,mnli-telephone
+mnli-dev-1110,uh-huh i i thought they did an excellent job of actually aging the person you know from when he was a little kid to little older to little older to except the last the very last you know the last person the last actor that played the kid,It was a very crappy job they did as they tried to make him grow up through the years.,2,mnli-telephone
+mnli-dev-7001,that's true um-hum well that's true the America's paying all this money to have other people give uh aid to other countries so they could be paying their own people and training their own people at the same time,America has spent nothing on foreign aid so how would they be able to train and pay their own people.,2,mnli-telephone
+mnli-dev-4619,so Eric what do you think um,"What do you think, Eric?",0,mnli-telephone
+mnli-dev-9088,they don't i don't i don't work at TI,Neither they nor I work at TI.,0,mnli-telephone
+mnli-dev-7873,little too much maybe,It's just the right amount.,2,mnli-telephone
+mnli-dev-9036,well um i uh exercise regularly i work at a university and i swim almost everyday,I am a fit person.,0,mnli-telephone
+mnli-dev-8833,yeah i'm i'm sort of an acting process engineer but not officially but that's pretty much what i do yeah,Im not officially an acting process engineer but I do the work of one.,0,mnli-telephone
+mnli-dev-946,oh like if they say i i we just type it in like that,Change it before typing it in.,2,mnli-telephone
+mnli-dev-166,were sort of a double sign with a a big miles per hour and a little kilometers per hour type uh marking on the side,A sign that only displays mph.,2,mnli-telephone
+mnli-dev-868,well i i'm doing computer science computer engineering,I switched my major last semester.,1,mnli-telephone
+mnli-dev-5848,now that's a good idea,We'll see if we can get some funding to develop the idea.,1,mnli-telephone
+mnli-dev-9481,right just get you away from the everyday things that are going on we when the children were smaller we used to go to uh Delaware along the ocean ocean most every year and that was fun we stayed mostly in state parks and uh we really enjoyed that,We didn't enjoy staying in the state parks.,2,mnli-telephone
+mnli-dev-6553,well i hear my kids are needing me again so i'll go see what they need  and we'll maybe talk to you again,I need to check and see what my kids need.,0,mnli-telephone
+mnli-dev-3112,no that's true and and and Lord knows with that legislature up there they probably did all kinds of things while he wasn't looking,When he came back around he got the Legislature back in order.,1,mnli-telephone
+mnli-dev-7504,i tell you what i would not i would not buy a car that had the seat belt where it was hooked under the door,I don't want a car with the seat belt under the door.,0,mnli-telephone
+mnli-dev-883,and uh we went through a time period that we had three Danes,"For three years, we had three Danes.",1,mnli-telephone
+mnli-dev-3981,exercise is not supposed to do that to you,Exercise isn't supposed to do that.,0,mnli-telephone
+mnli-dev-3018,was it bad,Was it great?,2,mnli-telephone

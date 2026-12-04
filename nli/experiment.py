@@ -30,6 +30,7 @@ from .store import (
     load_result,
     model_path,
     models_dir,
+    read_final_predictions,
     read_predictions,
     results_dir,
     tokenizers_dir,
@@ -246,6 +247,32 @@ def predict_split(result: Result, split: str, root: Path | str = ".", force: boo
             labels = target["label"].to_numpy()
             write_predictions(root, result.id, seed, fold_i, split, target["id"], labels, probs)
             frames.append(read_predictions(root, result.id, seed, fold_i, split))
+    return frames
+
+
+def predict_final(config: dict, target: pd.DataFrame, split: str, root: Path | str = ".") -> list[pd.DataFrame]:
+    """Score the stored final refits of ``config`` on any pairs, e.g. an out-of-domain test set (project 3).
+
+    ``target`` needs ``id, premise, hypothesis, label``; ``split`` names the output file
+    (``results/<id>/final/predictions/seed-S-<split>.csv``). As in ``run_final``, the Representation is refit on the
+    full training set (vocabulary, embeddings lookup) and the saved model is loaded, not retrained. Refuses the
+    reserved names ``dev`` and ``test``, so it can never overwrite the once-only final evaluation.
+    """
+    if split in ("dev", "test"):
+        raise ValueError("dev/test predictions belong to run_final; give the new test set its own name")
+    root = Path(root)
+    cfg = validate_config(config)
+    eid = experiment_id(cfg)
+    train = load_dataset(cfg)["train"]
+    tokenizer = get_or_train_tokenizer(cfg, train, root)
+    rep = build_representation(cfg["representation"], tokenizer).fit(train)
+    model_cls = MODELS[cfg["model"]["kind"]]
+    features = rep.transform(target)
+    frames = []
+    for seed in cfg["model_seeds"]:
+        probs = model_cls.load(final_model_path(root, eid, seed)).predict_proba(features)
+        write_final_predictions(root, eid, seed, split, target["id"], target["label"].to_numpy(), probs)
+        frames.append(read_final_predictions(root, eid, seed, split))
     return frames
 
 
