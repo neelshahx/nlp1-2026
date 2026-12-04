@@ -39,7 +39,7 @@ def test_cost_table_reads_resources_and_derives_sbu(tmp_path):
     lines = md.splitlines()
     assert lines[0] == "| System | Trained params | Peak GPU memory | Train time | training SBU | Accuracy |"
     assert lines[2] == "| qwen-prompt | 0 | [ ] | 0 | 0 | .800 |"
-    assert lines[3] == f"| {R16_10K} | 8.80M (1.78%) | 11.0 GB | 45 min | 96.0 | .750 ± .071 |"
+    assert lines[3] == f"| {R16_10K} | 8.80M (1.78%) | 11.0 GB | 45.0 min | 96.0 | .750 ± .071 |"
     assert lines[4] == f"| {QWEN}-lora-r4-a8-all-n1000-lr0.0002-e1.0 | [ ] | [ ] | [ ] | [ ] | [ ] |"
 
 
@@ -66,7 +66,7 @@ def test_cli_prints_tables_and_saves_figure(tmp_path, capsys):
              "--figure", str(tmp_path / "loss.png")])
     out = capsys.readouterr().out
     assert "| 16 | [ ] | .500 | [ ] |" in out
-    assert f"| {R16_10K} | 1.00M (1.00%) | 5.0 GB | 6 min | 12.8 | .500 |" in out
+    assert f"| {R16_10K} | 1.00M (1.00%) | 5.0 GB | 6.0 min | 12.8 | .500 |" in out
     assert (tmp_path / "loss.png").exists()
 
 

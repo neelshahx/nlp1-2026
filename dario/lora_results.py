@@ -73,7 +73,7 @@ def adapter_cost_row(runs: pd.DataFrame, predictions: pd.DataFrame, system: str)
     secs = m["train_seconds"]
     return [system,
             show("{:.2f}M ({:.2f}%)", m["trainable_params"] / 1e6, 100 * m["trainable_params"] / m["total_params"]),
-            show("{:.1f} GB", m["peak_gpu_mem_gb"]), show("{:.0f} min", secs / 60),
+            show("{:.1f} GB", m["peak_gpu_mem_gb"]), show("{:.1f} min", secs / 60),
             show("{:.1f}", secs / 3600 * SBU_PER_GPU_HOUR), accuracy(predictions, system)]
 
 
