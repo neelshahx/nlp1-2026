@@ -66,3 +66,29 @@ def test_training_pairs_keep_their_snli_label(world):
     path, _ = world
     train, heldout, _ = training_pairs(path, n_train=60, n_heldout=15, seed=0)
     assert all(p == f"premise {y}-{p.split('-')[-1]}" for p, _, y in train + heldout)
+
+
+@pytest.fixture(scope="module")
+def qwen_tokenizer():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    from transformers import AutoTokenizer
+    try:
+        return AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", local_files_only=True)
+    except OSError:
+        pytest.skip("Qwen2.5-0.5B-Instruct tokenizer not in the local HF cache")
+
+
+TRIPLES = [("A man is playing a guitar.", "A person makes music.", 0),
+           ("A man is playing a guitar.", "The man is a professional.", 1),
+           ("A man is playing a guitar.", "The man is asleep.", 2)]
+
+
+@pytest.mark.parametrize("triple", TRIPLES)
+def test_only_the_answer_word_and_end_of_turn_token_carry_loss(qwen_tokenizer, triple):
+    from prompting.finetune_nli import AnswerOnlyData
+    item = AnswerOnlyData([triple], qwen_tokenizer)[0]
+    trained = [t for t, lab in zip(item["input_ids"], item["labels"]) if lab != -100]
+    assert qwen_tokenizer.decode(trained) == ["Yes", "Maybe", "No"][triple[2]] + "<|im_end|>"
+    n = len(trained)
+    assert item["labels"][-n:] == item["input_ids"][-n:] == trained
+    assert set(item["labels"][:-n]) == {-100}

@@ -57,6 +57,7 @@ class AnswerOnlyData(torch.utils.data.Dataset):
             answer = FRAMINGS[FRAMING]["answers"][y]
             full = tokenizer.apply_chat_template(messages + [{"role": "assistant", "content": answer}], tokenize=False)
             assert full.startswith(prompt), "chat template: prompt is not a prefix of prompt + answer"
+            full = full[: full.index(tokenizer.eos_token, len(prompt)) + len(tokenizer.eos_token)]
             prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
             full_ids = tokenizer(full, add_special_tokens=False)["input_ids"][:max_len]
             labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
