@@ -92,3 +92,37 @@ def test_only_the_answer_word_and_end_of_turn_token_carry_loss(qwen_tokenizer, t
     n = len(trained)
     assert item["labels"][-n:] == item["input_ids"][-n:] == trained
     assert set(item["labels"][:-n]) == {-100}
+
+
+EXPECTED_PROMPT = (
+    "<|im_start|>system\n"
+    "You are an expert annotator for natural language inference. The premise describes a scene in a photo. "
+    "Answer Yes if the hypothesis is definitely true of that scene, No if it is definitely false, "
+    "and Maybe if it might be true.\n"
+    "Respond with only one word: Yes, No or Maybe.<|im_end|>\n"
+    "<|im_start|>user\n"
+    "Premise: A man is playing a guitar.\nHypothesis: A person makes music.\n"
+    "Is the hypothesis true given the premise?\nAnswer:<|im_end|>\n"
+    "<|im_start|>assistant\n"
+)
+
+
+def test_prompt_part_is_the_yesno_expert_zero_shot_evaluation_prompt(qwen_tokenizer):
+    from prompting.finetune_nli import AnswerOnlyData
+    item = AnswerOnlyData(TRIPLES[:1], qwen_tokenizer)[0]
+    masked = [t for t, lab in zip(item["input_ids"], item["labels"]) if lab == -100]
+    assert qwen_tokenizer.decode(masked) == EXPECTED_PROMPT
+
+
+@pytest.mark.parametrize("triple", TRIPLES)
+def test_prompt_part_matches_what_the_evaluation_script_feeds_the_model(qwen_tokenizer, triple):
+    from prompting.finetune_nli import AnswerOnlyData
+    from prompting.nli_prompts import build_messages
+    p, h, _ = triple
+    eval_text = qwen_tokenizer.apply_chat_template(build_messages(p, h, "yesno", "expert", demos=(), cot=False),
+                                                   add_generation_prompt=True, tokenize=False)
+    eval_ids = qwen_tokenizer(eval_text, add_special_tokens=False)["input_ids"]
+    item = AnswerOnlyData([triple], qwen_tokenizer)[0]
+    assert item["input_ids"][: len(eval_ids)] == eval_ids
+    assert set(item["labels"][: len(eval_ids)]) == {-100}
+    assert all(lab != -100 for lab in item["labels"][len(eval_ids):])
