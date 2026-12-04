@@ -1,0 +1,601 @@
+id,premise,hypothesis,label,testset
+mnli-dev-3420,"Yes, it does, admitted Tuppence.","Tuppence admitted that no, it didn't.",2,mnli-fiction
+mnli-dev-4657,He had to try something.,The man had to try and do something. ,0,mnli-fiction
+mnli-dev-1311,"Shortly after stepping out on the bridge, Jon felt the entire walkway narrow.","Shortly after stepping out on the bridge, Jon felt the wobbly walkway narrow.",1,mnli-fiction
+mnli-dev-4187,"We were playing all sorts of sports, and you were not, so shut up and stop twitching,' the microbe's tone of voice changed, it was lower and more resounding.",We have been busy filling out paperwork while you wasted time playing sports. ,2,mnli-fiction
+mnli-dev-1675,"He was of two minds, one reveled in the peace of this village.",He loved the smiling villagers who loved each other.,1,mnli-fiction
+mnli-dev-2672,Jon's defense began to weaken and slow.,Jon felt stronger and more defensive than ever. ,2,mnli-fiction
+mnli-dev-6429,The spear missed Vrenna by only a hand-span.,The spear smacked the man in the face. ,2,mnli-fiction
+mnli-dev-4027,But the third try worked better.,The third try was even more of a failure than the second try.,2,mnli-fiction
+mnli-dev-9681,Thorn held a sword different from any Ca'daan had ever seen.,Ca'daan was used to seeing people hold swords like Thorn held it.,2,mnli-fiction
+mnli-dev-6097,"Never trust a Sather, Bork said softly.",Borker said to never trust a Sather.,0,mnli-fiction
+mnli-dev-2466,The bridge would work for a very short time but the stream isn't a clear defense.,There were too many enemies to use the bridge for long.,1,mnli-fiction
+mnli-dev-7701,What have we for lunch? ,What are we going to have for supper?,2,mnli-fiction
+mnli-dev-2089,"The living is not equal to the Ritz, he observed with a sigh.","The living is nothing compared to the glamour of the Ritz, he said sadly.",0,mnli-fiction
+mnli-dev-3994,"Yes, sir.",I will take care of that right away Sir. ,1,mnli-fiction
+mnli-dev-1040,And you are wrong in condemning it. ,You shouldn't be speaking out against it.,0,mnli-fiction
+mnli-dev-2923,He reverted to his former point of view.,He had new views.,2,mnli-fiction
+mnli-dev-8901,"The rain had stopped, but the green glow painted everything around them.",The red glow painted everything around them after the rain had stopped.,2,mnli-fiction
+mnli-dev-2834,"Something in his mind seemed also to have developed a ""tan"" that let him face the bite of chance without flinching.",He had somehow become more accustomed to facing chances.,0,mnli-fiction
+mnli-dev-1039,Splendid! ,The speaker is excited by the situation.,0,mnli-fiction
+mnli-dev-4067,Or else it was administered in the brandy you gave her.,"It could have been administered in another way, instead of the brandy you gave her.",1,mnli-fiction
+mnli-dev-3470,"His vigorous strides soon enabled him to gain upon them, and by the time he, in his turn, reached the corner the distance between them was sensibly lessened.","His short, feeble strides soon left him trailing far behind.",2,mnli-fiction
+mnli-dev-150,"The sooner we strike the better."" He turned to Tuppence.",He convinced Tuppence to hold off on their action plan. ,2,mnli-fiction
+mnli-dev-9623,That seems to make up for how he feels about what you did to the Voth.,He held his feelings about what happened to the Voth mostly inside. ,1,mnli-fiction
+mnli-dev-8954,"Ah, yes, actually, two weeks ago we had a very similar situation, the captain alertly added and quickly changed the subject, 'What's important now is that you get ready for about 2 minutes in the state of weightlessness, and not some Slovakian satellite from two weeks ago.",He was not slow to change the subject but before he did he added that there was a similar situation a couple weeks before. ,0,mnli-fiction
+mnli-dev-5316,Do not talk.,You should start talking now.,2,mnli-fiction
+mnli-dev-4900,"Oh, yes, sir. Dorcas was looking very curiously at him and, to tell the truth, so was I. ",Dorcas and I were both intrigued by him.,0,mnli-fiction
+mnli-dev-5521,"You will learn later that the person who usually poured out Mrs. Inglethorp's medicine was always extremely careful not to shake the bottle, but to leave the sediment at the bottom of it undisturbed. ",The person was after Mrs. Inglethorp's vast fortune. ,1,mnli-fiction
+mnli-dev-1690,He had to try something.,He didn't need to try anything.,2,mnli-fiction
+mnli-dev-2597,"She has believed that the sleeping draught she administered was perfectly harmless, but there is no doubt that for one terrible moment she must have feared that Mrs. Inglethorp's death lay at her door. ",She had no doubt that Mrs. Inglethorp's death was not a concern.,2,mnli-fiction
+mnli-dev-5152,He walked out into the street and I followed.,I watched him go but didn't follow.,2,mnli-fiction
+mnli-dev-7674,I've always jumped on sentiment and here I am being more sentimental than anybody.,"Now that I've experienced being sentimental, I'm starting to like it.",1,mnli-fiction
+mnli-dev-6053,"But I'll take up my stand somewhere near, and when he comes out of the building I'll drop a handkerchief or something, and off you go!""","I won't go outside, I don't care about him.",2,mnli-fiction
+mnli-dev-5765,I nodded again.,I nodded twice in order to acknowledge I understood.,1,mnli-fiction
+mnli-dev-7900,The thing started to grow brighter.,It started to illuminate more and more.,0,mnli-fiction
+mnli-dev-6556,"No, John, I said, ""it isn't one of us. ",I told John it was not one of us.,0,mnli-fiction
+mnli-dev-3023,"Sure enough, there was the chest, a fine old piece, all studded with brass nails, and full to overflowing with every imaginable type of garment. ",There was nothing in the large chest.,2,mnli-fiction
+mnli-dev-1022,'Would you like some tea?',DO you want a cup of tea?,0,mnli-fiction
+mnli-dev-8572,"And really it's a great relief to think he's going, Hastings, continued my honest friend. ","I'm glad to hear that criminal will be out of our community soon, remarked my colleague.",1,mnli-fiction
+mnli-dev-3120,"Very well ”but it's all extremely mysterious. We were running into Tadminster now, and Poirot directed the car to the ""Analytical Chemist."" Poirot hopped down briskly, and went inside. ",Poirot inquired after the prices for some of the products.,1,mnli-fiction
+mnli-dev-3487,"At Gatehouse, in Kent.","Located in Kent, within the Gatehouse.",0,mnli-fiction
+mnli-dev-5983,"True to his word to his faithful mare, Ca'daan left Whitebelly in Fena Dim and borrowed Gray Cloud from his uncle.",Ca'daan knew that Whitebelly was old and fragile and didn't want to endanger her with such a long journey. ,1,mnli-fiction
+mnli-dev-1326,"Well, shut it then, laughed the woman.",She laughed about the situation even though she was annoyed.,1,mnli-fiction
+mnli-dev-3392,It's mighty lucky you did say it.,I don't know why you said it.,1,mnli-fiction
+mnli-dev-914,How do you propose to get in touch with your would-be employers?,How will you contact your potential employers?,0,mnli-fiction
+mnli-dev-408,"Sure enough, there was the chest, a fine old piece, all studded with brass nails, and full to overflowing with every imaginable type of garment. ",The chest was built over 200 years ago.,1,mnli-fiction
+mnli-dev-4732,"Daniel sat buried by the lights, occasionally pressing things.",Daniel was covered by lights and he was not standing. ,0,mnli-fiction
+mnli-dev-7783,He took the wicked blade as well.,"The men took all the sword's, a dozen at least.",1,mnli-fiction
+mnli-dev-1505,"That couldn't happen in a sane world, either.","That could not happen in a world that wasn't insane, either.",0,mnli-fiction
+mnli-dev-8719,"I found her leaning against the bannisters, deadly pale. ",She looked very vibrant as she stood next to the banister.,2,mnli-fiction
+mnli-dev-1572,Over their backs fell the cutting lashes of a whip.,They were consistently whipped on their backs.,1,mnli-fiction
+mnli-dev-8305,We know they will have to come from the south but that gives them a space as wide as the town in which to launch their attack.,The people will be approaching from the south.,0,mnli-fiction
+mnli-dev-1072,There were maybe three hundred people present.,It was a large crowd for a party.,1,mnli-fiction
+mnli-dev-5883,"It sounds perfect, said Jon.",Jon thought that the idea was perfectly sound.,0,mnli-fiction
+mnli-dev-6295,Piccadilly Tube station.,Piccadilly subway station. ,0,mnli-fiction
+mnli-dev-7072,And there was me.,"I was also there, although I wasn't very noticeable, as usual.",1,mnli-fiction
+mnli-dev-8688,Yet Mrs. Inglethorp ordered a fire! ,Mrs. Inglethorp was cold and shivering.,1,mnli-fiction
+mnli-dev-4914,"I guess history repeats itself, Jane.",I truly think the prior situation shows history repeats itself.,1,mnli-fiction
+mnli-dev-7291,They did this to us.,This was done by them.,0,mnli-fiction
+mnli-dev-5991,He dismounted and Ca'daan saw he was smaller than the rest.,He was very tall.,2,mnli-fiction
+mnli-dev-5062,It vibrated under his hand.,"It sat in his hand still, devoid of movement or sound.",2,mnli-fiction
+mnli-dev-7877,"Well, she's found.",She remains hidden. ,2,mnli-fiction
+mnli-dev-9569,"Finish it, someone yelled.",Someone yelled to finish it.,0,mnli-fiction
+mnli-dev-6398,Sir James's presence in Manchester was not accidental.,Sir James had come to Manchester with the intent of buying a new carriage.,1,mnli-fiction
+mnli-dev-6014,"At Gatehouse, in Kent.",The Gatehouse in Kent will harbor all the secrets you desire.,1,mnli-fiction
+mnli-dev-2891,"I admit I have knowledge of a certain name, but perhaps my knowledge ends there.""","I won't tell you anything, because I don't know.",2,mnli-fiction
+mnli-dev-3686,Overlapping the others?,Separate from the others?,2,mnli-fiction
+mnli-dev-6577,I should put it this way. ,I should explain the battle to you.,1,mnli-fiction
+mnli-dev-6363,"Poor Dave, she said.",She was happy for Dave.,2,mnli-fiction
+mnli-dev-6856,"THEY ARE READY, returned Susan's voice in the back of his mind.",He couldn't remember what Susan's voice sounded like.,2,mnli-fiction
+mnli-dev-7915,"His vigorous strides soon enabled him to gain upon them, and by the time he, in his turn, reached the corner the distance between them was sensibly lessened.","He walked quickly after them, having gained considerably upon rounding the corner.",0,mnli-fiction
+mnli-dev-2627,"No money no results!"" Another voice which Tommy rather thought was that of Boris replied: ""Will you guarantee that there ARE results?""",Can you guarantee that there will be results with money? ,1,mnli-fiction
+mnli-dev-6884,"Even though the scratch was tiny, it broke his heart and haunted him for two weeks.",The scratch haunted him for two weeks.,0,mnli-fiction
+mnli-dev-6904,Oh yeah? San Barenakedino? How's he? Clarisse and Onardo both asked.,"After not having talked to San Barenakedino for awhile, Clarisse and Onardo wondered how he was doing.",0,mnli-fiction
+mnli-dev-5816,In the other sight he saw Adrin's hands cocking back a pair of dragon-hammered pistols.,Adrin fired his machine gun as he watched.,2,mnli-fiction
+mnli-dev-116,"The Kal tangled both of Adrin's arms, keeping the blades far away.","Adrin's arms were tangled, keeping his blades away from Kal.",0,mnli-fiction
+mnli-dev-3434,The woman rolled and drew two spears before the horse had rolled and broken the rest.,They were in rotation on the ground grabbing their weapons.,1,mnli-fiction
+mnli-dev-4990,I was deeply impressed by the power and eloquence of the counsel for the defence.,Everyone else in the room was impressed by the counsel for his defence.,1,mnli-fiction
+mnli-dev-8573,And there was me.,I wasn't present.,2,mnli-fiction
+mnli-dev-6146,"Only trouble was, they had infinite ammunition...we only had so many bullets.",We had the advantage of having more bullets than them.,2,mnli-fiction
+mnli-dev-2319,"We come to a little difficulty here, since Mrs. Inglethorp never drank it.""",Mrs. Inglethorp definitely drank it. ,2,mnli-fiction
+mnli-dev-4044,"Yes, sir.","No, not in particular Sir. ",2,mnli-fiction
+mnli-dev-7542,The door opened and Severn stepped out.,They approached as the door was opened.,1,mnli-fiction
+mnli-dev-9638,My usual partner.',My partner I usually have.,0,mnli-fiction
+mnli-dev-1923,"One of them, darker skinned, had hair braided into two lines.",The darker skinned one was bald.,2,mnli-fiction
+mnli-dev-2353,Candle grease? ,There was candle grease on the table.,1,mnli-fiction
+mnli-dev-9247, said San'doro.,San'doro spoke. ,0,mnli-fiction
+mnli-dev-7287,"I put it to you that, wearing a suit of Mr. Inglethorp's clothes, with a black beard trimmed to resemble his, you were there ”and signed the register in his name!",He was trying to impersonate Mr. Inglethorp and forging his signature. ,0,mnli-fiction
+mnli-dev-8035," ""So your girl writes that your little farewell activity didn't fare so well, eh?"" he chortled.",Your farewell activity didn't go well.,0,mnli-fiction
+mnli-dev-9677,No one would ever think of sentiment in connection with you.,Sentiment when connecting with you is beyond everyone's expectations.,0,mnli-fiction
+mnli-dev-1750,"One of them, darker skinned, had hair braided into two lines.",One of them had their hair braided.,0,mnli-fiction
+mnli-dev-5177,Daniel took it upon himself to explain a few things.,Daniel had no explanation.,2,mnli-fiction
+mnli-dev-4573,He had no real answer.,He had the answer.,2,mnli-fiction
+mnli-dev-4362,Waterloo.,D-Day.,2,mnli-fiction
+mnli-dev-8162,Splendid! ,The splendid situation is a birthday party.,1,mnli-fiction
+mnli-dev-7695,At the pictures the crooks always have a restoorant in the Underworld.,The crooks spent the day at the movies.,2,mnli-fiction
+mnli-dev-866,He did not immediately recognize Tuppence.,Tuppence had altered his appearance as not to be immediately recognized.,1,mnli-fiction
+mnli-dev-7256,"There's one thing, he thought to himself, ""they can't go on shooting.",He thought to himself that they can continue shooting.,2,mnli-fiction
+mnli-dev-1673,'You burned down my house.','You set fire to my home and it burned down.',0,mnli-fiction
+mnli-dev-9805,"He went down on his knees, examining it minutely, even going so far as to smell it. ",It smelled like eggs. ,1,mnli-fiction
+mnli-dev-4690,That's why we tried to kill you.,That is the reason why we attempted to kill you.,0,mnli-fiction
+mnli-dev-3530,"All of a sudden I sat down on the edge of the table, and put my face in my hands, sobbing out a 'Mon Dieu! ","Suddenly, I sat down and with my face in my hands, started crying.",0,mnli-fiction
+mnli-dev-1424,"He and his wife had lived at Styles Court in every luxury, surrounded by her care and attention. ",She had a beautiful garden at her disposal at Styles Court.,1,mnli-fiction
+mnli-dev-2122,He says he brought the proposal for professional parachute helmets with an air-bag system.',He didn't buy the helmet proposal.,2,mnli-fiction
+mnli-dev-60,He had never felt better.,The medicine he had taken had worked well.,1,mnli-fiction
+mnli-dev-2463,"When Mr. Hastings and Mr. Lawrence came in yesterday evening, they found your mistress busy writing letters. ",Your mistress wrote letters last night.,0,mnli-fiction
+mnli-dev-136,Small towns like Louisian lay scattered all over the Oil Fields; the main train line branched between them.,There were a lot of small towns in the oil fields.,0,mnli-fiction
+mnli-dev-2164,"He looks so awfully tired and bored, and yet you feel that underneath he's just like steel, all keen 38 and flashing.",He looks fresh and keen about it.,2,mnli-fiction
+mnli-dev-8879,Your man wouldn't have remained conscious after the first blow.,Your man stayed conscious even after the first blow.,2,mnli-fiction
+mnli-dev-4191,I was to watch for an advertisement in the Times.,I looked for an ad in my mailbox. ,2,mnli-fiction
+mnli-dev-3746,There should be someone here who knew more of what was going on in this world than he did now.,He knew he was the only person with any idea of what was going on. ,2,mnli-fiction
+mnli-dev-2897," ""The summons was only for Dave Hanson,"" Ser Perth said sternly as the three drew up to him.",The others went to protect Dave.,1,mnli-fiction
+mnli-dev-5142,"'I don't know what happened, exactly.' I said.",Something strange was going on.,1,mnli-fiction
+mnli-dev-8504,"I had an additional reason for that belief in the fact that all the cups found contained sugar, which Mademoiselle Cynthia never took in her coffee. ",Mademoiselle Cynthia often took milk or cream in her coffee.,1,mnli-fiction
+mnli-dev-7039,"This is one of the reasons we're growing too weak to fight the Satheri.  ""What's wrong with a ceremony of worship, if you must worship your eggshell?"" Dave asked.","""What's wrong with a worship ceremony if it involves you doing so for your eggshell?"" asked Dave.",0,mnli-fiction
+mnli-dev-8167,"But there is a cycle of confirmation; if prophecy indicates a thing will happen, it will happen--though not always as expected.","There's no order to it; prophecy tries to indicate a thing will happen, but it never does.",2,mnli-fiction
+mnli-dev-1969,Well? cried Tommy eagerly.,"Tommy cried out, waiting for an answer.",0,mnli-fiction
+mnli-dev-7562, He found himself thinking in circles of worry and pulled himself back to his problem.,He could not afford to get distracted from his problem.,1,mnli-fiction
+mnli-dev-974,"Well, we've just got to get down to it, that's all.",We should take a break from this.,2,mnli-fiction
+mnli-dev-3591,"No, monsieur.",The speaker is French.,1,mnli-fiction
+mnli-dev-7681,My usual partner.',This is my partner I use very seldom.,2,mnli-fiction
+mnli-dev-9272,He felt the off-hand dagger's weight in the small of his back.,The knife was on his back.,0,mnli-fiction
+mnli-dev-8814,"If she wasn't, how would they have known Jane Finn had got the papers?",Who had told them that Jane Finn had acquired the papers?,1,mnli-fiction
+mnli-dev-3338,It was going to be a hot day. ,It was going to get very warm that day.,0,mnli-fiction
+mnli-dev-8045,Diets for men in their prime,Healthy eating choices for optimally aged men. ,0,mnli-fiction
+mnli-dev-2751,"If she didn't like her restaurant so much, the woman'd be high-up in Applied by now.",She really loved to eat at her Greek restaurant.,1,mnli-fiction
+mnli-dev-7344,'It's that kind of world.',The world is getting better.,1,mnli-fiction
+mnli-dev-6938,He was waiting for the Scotland Yard men. ,He wasn't waiting for anything.,2,mnli-fiction
+mnli-dev-4206,"No, monsieur.","Yes, mademoiselle.. ",2,mnli-fiction
+mnli-dev-9545,There were beads of perspiration on his brow.,He was perfectly calm and dry as he waited.,2,mnli-fiction
+mnli-dev-6223,Then he sobered.,He was always sober.,2,mnli-fiction
+mnli-dev-6729,"Most of it, I couldn't even begin to identify.",I didn't know what any of the food is.,1,mnli-fiction
+mnli-dev-8505,Her eyes flashed continually from one window to the other.,Each of the windows she was looking at were large and brightly lit.,1,mnli-fiction
+mnli-dev-8731,"That drawer was an unlocked one, as he had pointed out, and he submitted that there was no evidence to prove that it was the prisoner who had concealed the poison there. ",All evidence pointed towards the prisoner being the one to try and hide poison in the drawer.,2,mnli-fiction
+mnli-dev-5829,They're taking us away this morning.,They will be taking is away from here very early.,1,mnli-fiction
+mnli-dev-3066,That's the second time you've made that sort of remark.,That is the second occurrence of that sort of remark.,0,mnli-fiction
+mnli-dev-4791,But she's not like her photo one bit.,She looks exactly how I pictured her and she's exactly the girl in the photo. ,2,mnli-fiction
+mnli-dev-3725,"Look, there's a legend here.",The legend returns from his adventures here.,1,mnli-fiction
+mnli-dev-6256,"Even though the scratch was tiny, it broke his heart and haunted him for two weeks.",He got poisoned from the scratch so his heart broke.,1,mnli-fiction
+mnli-dev-7176,"However, the other young lady was most kind. ",She wanted to make up for my disappointment at the turn of events.,1,mnli-fiction
+mnli-dev-1296,Then I considered.,I refused to even consider it.,2,mnli-fiction
+mnli-dev-5714,You're the Desert Ghost.,You are actually the Desert Ghost.,0,mnli-fiction
+mnli-dev-542,With him was the evil-looking Number 14.,Number 14 looked very innocent.,2,mnli-fiction
+mnli-dev-6602,"Why, when I was your age, I already had....""  Dave wasn't listening any longer.",Dave didn't want to hear the conversation. ,0,mnli-fiction
+mnli-dev-7437,"She was a very good mistress to me, sir.",She was perfect at her job. ,1,mnli-fiction
+mnli-dev-8619,"He sat a short distance from them, his eyes on Jon.",He was far away looking at Jon.,2,mnli-fiction
+mnli-dev-4421," ""The summons was only for Dave Hanson,"" Ser Perth said sternly as the three drew up to him.",All of them had been invited.,2,mnli-fiction
+mnli-dev-3269,"So have I for that matter, but I flatter myself that my choice of dishes was more judicious than yours.",My choice of dishes was more judicious than yours.,0,mnli-fiction
+mnli-dev-1733,"She was 96 just turning away when she heard a piercing whistle, and the faithful Albert came running from the building to join her.",She was an old lady who was out for a walk when she heard a noise. ,1,mnli-fiction
+mnli-dev-7725,A rusty iron gate swinging dismally on its hinges! ,The iron gate did not move at all.  ,2,mnli-fiction
+mnli-dev-4673,"I admit I have knowledge of a certain name, but perhaps my knowledge ends there.""","I know the name, but not much else.",0,mnli-fiction
+mnli-dev-1374,"Against his own advice, Ca'daan dared to stare off the edge once as they neared the end.",Ca'daan did not follow his own advice.,0,mnli-fiction
+mnli-dev-7122,Recently I met a guy at a party over at San Barenakedino's.',"On sSaturday night, I met a guy at the club at San Barenakedino's. ",1,mnli-fiction
+mnli-dev-4108,A spark of annoyance lit Lincoln's eyes; the smallest hint of Natalia's Russian fire.,Lincoln wasn't interested at all in what was happening with Natalia.,2,mnli-fiction
+mnli-dev-7328,Julius nodded gravely.,Julius nodded solemnly after hearing sad news. ,1,mnli-fiction
+mnli-dev-5556,No. I guess I'm going too.,I'll come along.,0,mnli-fiction
+mnli-dev-1671,"'Pardon me for saying so, but I really don't think this is the time for an entree,' I said.","I didn't think it was time for a main course, but dessert sounded good. ",1,mnli-fiction
+mnli-dev-5505,He loved her.,He loved her for her smile.,1,mnli-fiction
+mnli-dev-8420,'Of course.',"Yes, that's absolutely true.",0,mnli-fiction
+mnli-dev-5221,"As he stepped across the threshold, Tommy brought the picture down with terrific force on his head.",Tommy stepped across a threshold and put a picture down on his head.,0,mnli-fiction
+mnli-dev-2180,"But it was quite a natural suggestion for a layman to make.""",The layman's suggestion was not unreasonable. ,0,mnli-fiction
+mnli-dev-9642,Very simply. ,Not complicatedly.,0,mnli-fiction
+mnli-dev-7929,"Pray be seated, mademoiselle.","Please be seated, ma'am.",0,mnli-fiction
+mnli-dev-584,"Ca'daan felt his skin get hot and unable to come up with any suitable response, moved on.",Ca'daan was getting sunburned.,1,mnli-fiction
+mnli-dev-6693,He sat for a moment in silence.,"Seated, he let silence surround him. ",0,mnli-fiction
+mnli-dev-5810,"And, for the rest of the way home, I recited to them the various exploits and triumphs of Hercule Poirot. ","For the rest of the way home, we all sang songs and played games.",2,mnli-fiction
+mnli-dev-5853,Then he shrugged.,He never bothered to shrug about things.,2,mnli-fiction
+mnli-dev-180,"The flame or whatever it was had enough heat, but it was hard to control.","The flame was easy to control, but lacked heat. ",2,mnli-fiction
+mnli-dev-3997,"She kept her most important papers in a purple despatch-case, which we must look through carefully.""","We must carefully look through the striped, velvet despatch-case that she kept her most important papers and money in.",1,mnli-fiction
+mnli-dev-6770,"She was a very good mistress to me, sir.",She was a bad mistress. ,2,mnli-fiction
+mnli-dev-9596,A silver revolver.,The revolver was loaded.,1,mnli-fiction
+mnli-dev-7393,Lincoln glared.,The man was angry.,1,mnli-fiction
+mnli-dev-705,"You claimed to be a repairman for such devices.""  Hanson bent to study it again, using a diamond lens one of the warlocks handed him.","Hanson took it and threw it aside, knowing it was useless.",2,mnli-fiction
+mnli-dev-4379,"What you say about Lawrence is a great surprise to me, I said. ",I didn't expect to hear that about Lawrence.,0,mnli-fiction
+mnli-dev-6906,"Look here, I said, ""I may be altogether wrong. ","I couldn't think of any other explanation, however. ",1,mnli-fiction
+mnli-dev-842,"That couldn't happen in a sane world, either.",That could definitely happen in a sane world.,2,mnli-fiction
+mnli-dev-5670,I awoke looking up at stone lit by fire.,The fire had grown to a giant size.,1,mnli-fiction
+mnli-dev-6492,Hang it all! said Tommy indignantly.,Tommy didn't realize he was being indignant.,1,mnli-fiction
+mnli-dev-5997,They make a pretty pair working together.,They don't go well together.,2,mnli-fiction
+mnli-dev-2200,The draft treaty was Tommy's bait.,The treaty bait was not for Tommy.,2,mnli-fiction
+mnli-dev-644,"It takes a deeper fire than most salamanders can stir, Ser Perth.",Most salamanders can't stir a fire that deep.,0,mnli-fiction
+mnli-dev-1228,"Yes, undoubtedly the hand of Mr. Brown! Mr. Carter paused.",Carter was excited.,1,mnli-fiction
+mnli-dev-5198,"83 At that point, Poirot nudged me gently, indicating two men who were sitting together near the door. ",The door was clear of anyone sitting near it.,2,mnli-fiction
+mnli-dev-7665,Jon was about to require a lot from her.,Jon needed nothing to do with her.,2,mnli-fiction
+mnli-dev-2873,'You should do the fixing.',"I knew I had no hope of fixing this as I had never had any experience with this kind of thing, so I recommended that they do the fixing instead.",1,mnli-fiction
+mnli-dev-4610,"It will be COLOSSAL!""",It will be miniscule.,2,mnli-fiction
+mnli-dev-4780,Recently I met a guy at a party over at San Barenakedino's.',I met a woman a the club in Williamsburg. ,2,mnli-fiction
+mnli-dev-4750,"If all else failed, I could always make myself an exhibit.",Making myself an exhibit is a last resort. ,0,mnli-fiction
+mnli-dev-8802,"Oh my God, I'm actually intimidated by a Simulacra.",I am intimidated by Simulacra because he killed my father. ,1,mnli-fiction
+mnli-dev-1291,Waterloo.,The defeat of Napoleon.,1,mnli-fiction
+mnli-dev-3807,I was deeply impressed by the power and eloquence of the counsel for the defence.,I thought that the counsel for his defence displayed power and eloquence.,0,mnli-fiction
+mnli-dev-2856," ""An egg has got to hatch,"" he said.",He said an egg must never hatch.,2,mnli-fiction
+mnli-dev-9736,"What a lot of bottles! I exclaimed, as my eye travelled round the small room. ","""What a lot if bottles!"" I exclaim. ",0,mnli-fiction
+mnli-dev-8048,In a moment or two he was back. ,"While he was gone, I spent some time observing the room. ",1,mnli-fiction
+mnli-dev-768,The doctor accepted quite readily the theory that Mrs. Vandemeyer had accidentally taken an overdose of chloral.,The doctor believed that the theory was correct.,0,mnli-fiction
+mnli-dev-7409,The spear missed Vrenna by only a hand-span.,It was a short distance from the person to the weapon.,0,mnli-fiction
+mnli-dev-8337,Bien! he said at last. ,He finally blurted something out.,0,mnli-fiction
+mnli-dev-3668,"Perhaps a further password would be required, or, at any rate, some proof of identity.",Having both a password and proof of identity greatly increases safety.,1,mnli-fiction
+mnli-dev-6847,"But in all probability the girl will have entirely forgotten the intervening period, and will take up life where she left off at the sinking of the Lusitania.""",The man will remember that period and will take up life where he left it off.,2,mnli-fiction
+mnli-dev-1517,You're the Desert Ghost.,You're the Desert Ghost from the sand dunes.,1,mnli-fiction
+mnli-dev-2740,"Even after having just seen Adrin's skill with his rapier, Ca'daan had not seen a man move so sure and so naturally with such devastating results.",Adrin was the most talented man with a rapier on the planet.,1,mnli-fiction
+mnli-dev-1223,"Beginning with his unsuccessful reconnoitring at Bournemouth, he passed on to his return to London, the buying of the car, the growing anxieties of Tuppence, the call upon Sir James, and the sensational occurrences of the previous night.",He had a lot of experiences going on. ,0,mnli-fiction
+mnli-dev-6470,They even smiled at Susan and she smiled back.,They frowned at Susan.,2,mnli-fiction
+mnli-dev-7376,"'But if White has any designs at all on living, he'll be as far from Little as he can possibly get by now.'",White should be afraid to come back to Little.,1,mnli-fiction
+mnli-dev-9791,Said we was a-staying at the inn.,He was staying at the inn in town.,1,mnli-fiction
+mnli-dev-9462,You did not understand that he believed Mademoiselle Cynthia guilty of the crime?,You were unaware that he thought Mademoiselle Cynthia was guilty?,0,mnli-fiction
+mnli-dev-4359,"Never trust a Sather, Bork said softly.","Trust a Sather, Jenna said.",2,mnli-fiction
+mnli-dev-2734,"Bauerstein.""",The doctor. ,1,mnli-fiction
+mnli-dev-8514, He grimaced at his own doubts.,He felt bad for doubting her.,1,mnli-fiction
+mnli-dev-1148,"But you will find it all right.""",You will find it lacking.,2,mnli-fiction
+mnli-dev-3585,"But, when I discovered that it was known all over the village that it was John who was attracted by the farmer's pretty wife, his silence bore quite a different interpretation. ",The farmer's wife was unattractive to John.,2,mnli-fiction
+mnli-dev-7566,"Oh, I I haven't quite worked that out.",I am still processing the whole thing.,0,mnli-fiction
+mnli-dev-6403,"Smart men make good thieves, as long as they're desperate.",A desperate and smart man makes a good thief.,0,mnli-fiction
+mnli-dev-4470,'I saw him get aboard myself.,I watched him get on the train at 7pm,1,mnli-fiction
+mnli-dev-8682,Perhaps we should prepare a militia.,Maybe it would be a good idea if we prepared a militia.,0,mnli-fiction
+mnli-dev-4551,Vrenna looked it and smiled.,Vrenna was happy it was destroyed,1,mnli-fiction
+mnli-dev-931,"But you would not trust me.""",It is understandable because I have broken your trust numerous times. ,1,mnli-fiction
+mnli-dev-7644,"They keep romance and marriage apart  "" Tommy flushed.",Tommy said they don't mix romance and marriage.,0,mnli-fiction
+mnli-dev-5441,I am not.,I am.,2,mnli-fiction
+mnli-dev-5072,"In the meantime we must send for a doctor, but before we do so, is there anything in this room that might be of value to us?"" Hastily, the three searched.",The three searched for valuable items before sending for a doctor.,0,mnli-fiction
+mnli-dev-1902,"Nothing prior to May 7, 1915.","Everything is before May 7, 1915.",2,mnli-fiction
+mnli-dev-623,"What you say about Lawrence is a great surprise to me, I said. ",I knew that about Lawrence all along.,2,mnli-fiction
+mnli-dev-5124,His heels clicked together.,He clicked his heels together for some reason.,1,mnli-fiction
+mnli-dev-4509,Over their backs fell the cutting lashes of a whip.,They were whipped everywhere else except for their backs.,2,mnli-fiction
+mnli-dev-6550,"Hersheimmer ""WELL,"" said Tuppence, recovering herself, ""it really seems as though it were meant to be."" Carter nodded.","See, luck is real!",1,mnli-fiction
+mnli-dev-8628,"From that spot she could see all of them and, should she need to, she could see through them as well.",She could see through the ghosts with ease.,1,mnli-fiction
+mnli-dev-1240,This is Susan.,This is Bob. ,2,mnli-fiction
+mnli-dev-7547,"Yes, sir.","No, Ma'am.",2,mnli-fiction
+mnli-dev-4455,It must be a difficult situation for you all.,Everyone should find the situation easy.,2,mnli-fiction
+mnli-dev-2609,A fresh access of pain seized the unfortunate old lady. ,The old lady was in pain.,0,mnli-fiction
+mnli-dev-9208,"No, I exclaimed, astonished. ","I said no to him several time, utterly surprised by the change of events. ",1,mnli-fiction
+mnli-dev-5619,"Oh! I exclaimed, much relieved. ",I felt quite relieved and shouted joyously.,0,mnli-fiction
+mnli-dev-3705,I felt an immeasurable 230 contempt for him… .,I felt great respect for him...,2,mnli-fiction
+mnli-dev-124,The red moon made her skin glow.,Her skin was glowing from the red moon.,0,mnli-fiction
+mnli-dev-3384,"See the idea?"" 35 ""Then you think"" Tuppence paused to grasp the supposition fully ""that it WAS as Jane Finn that they wanted me to go to Paris?"" Mr. Carter smiled more wearily than ever.",Tuppence just couldn't grasp the concept.,2,mnli-fiction
+mnli-dev-7528,We know they will have to come from the south but that gives them a space as wide as the town in which to launch their attack.,The south is totally protected against an attack.,2,mnli-fiction
+mnli-dev-2423,The thing started to grow brighter.,The thing grew dimmer and dimmer by the second.,2,mnli-fiction
+mnli-dev-9672,"I've thought it well over  """,I never even gave it much thought. ,2,mnli-fiction
+mnli-dev-9705,"No, indeed, said Cynthia. ","Yes, certainly, said Cynthia.",2,mnli-fiction
+mnli-dev-8713,Were you in company with anyone?,Who was with you?,0,mnli-fiction
+mnli-dev-5261,"It spoke of thousands of years, even before the times of the old empire.",The old Empire died out.,1,mnli-fiction
+mnli-dev-2127,'So I assume he hacked into the autopilot and reprogrammed it to-',I assumed he reprogrammed the autopilot.,0,mnli-fiction
+mnli-dev-7432,"I should think some one had taken charge of it.""",I hope someone took charge of it.,0,mnli-fiction
+mnli-dev-4252,"But you will find it all right.""",You will find it acceptable.,0,mnli-fiction
+mnli-dev-8367,Sorry but that's how it is.,"While one is apologetic about it, there is nothing that can be done.",0,mnli-fiction
+mnli-dev-4305,"Well, shut it then, laughed the woman.",The woman laughed.,0,mnli-fiction
+mnli-dev-4567,For the first time I entertained the idea of taking my talents to that particular market… .,"I had never considered doing it before, but I did now.",0,mnli-fiction
+mnli-dev-5792,I have kept you and clothed you and fed you! ,I have clothed and fed you.,0,mnli-fiction
+mnli-dev-2671,"The judge gave vent to a faint murmur of disapprobation, and the prisoner in the dock leant forward angrily. ",The judge ordered the court to be silent.,1,mnli-fiction
+mnli-dev-4710,"It was like looking into a mirror, except infinitely more realistic.",It was more realistic than looking in a mirror. ,0,mnli-fiction
+mnli-dev-3034,Ca'daan closed the door behind them and retied the not.,"Ca'daan closed the door behind them, and quickly tied it off to prevent their pursuers from following.",1,mnli-fiction
+mnli-dev-7404,"Oh, what a fool I feel! ",I am such a fool!,0,mnli-fiction
+mnli-dev-9714,"In about a quarter of an hour the bell rang, and Tuppence repaired to the hall to show the visitor out.","The visitor was only allowed to stay in the house for 15 minutes, no more or no less. ",1,mnli-fiction
+mnli-dev-9740,He knew how the Simulacra was supposed to develop.,He knew how the Sim would be created in the game.,1,mnli-fiction
+mnli-dev-7096,"San'doro didn't make it sound hypothetical, thought Jon.","San'doro didn't sound like he was still thinking about that, thought Jon.",1,mnli-fiction
+mnli-dev-7337,"Poirot answered them categorically, almost mechanically. ",Poirot did not bother to answer them at all.,2,mnli-fiction
+mnli-dev-6981,"His arm came up over his eyes, cutting off the glare.","Having been in complete darkness for hours, it took him a while to get adjusted to the sunlight.",1,mnli-fiction
+mnli-dev-4996,"They were quite, tetanic in character.""",They were tense in how they acted.,0,mnli-fiction
+mnli-dev-8856,One he broke back to about the length of his forearm.,He snapped something to be as long as his forearm.,0,mnli-fiction
+mnli-dev-6314,"Oh, I I haven't quite worked that out.",I have figured it all out.,2,mnli-fiction
+mnli-dev-4816,"I think as soon as they get you, they'll come for me.",I'll help you get away.,1,mnli-fiction
+mnli-dev-4848,Why shouldn't he be? ,He doesn't actually want to be that way.,1,mnli-fiction
+mnli-dev-4587,He dismounted and Ca'daan saw he was smaller than the rest.,He was 5 inches shorter than the rest of the men.,1,mnli-fiction
+mnli-dev-5778,Emeralds? ,Are they wearing emeralds?,1,mnli-fiction
+mnli-dev-717,"She has believed that the sleeping draught she administered was perfectly harmless, but there is no doubt that for one terrible moment she must have feared that Mrs. Inglethorp's death lay at her door. ","The sleeping draught was not harmless, as it gave her violent diarrhoea.",1,mnli-fiction
+mnli-dev-2305,"Czarek was welcomed enthusiastically, even though the poultry brotherhood was paying a lot of sudden attention to the newcomers - a strong group of young and talented managers from an egzemo-exotic chicken farm in Fodder Band nearby Podunkowice.",Czarek was welcomed into the group by the farmers.,0,mnli-fiction
+mnli-dev-1167,"And really it's a great relief to think he's going, Hastings, continued my honest friend. ",My honest friend expressed gratitude upon hearing that the man would be leaving.,0,mnli-fiction
+mnli-dev-4611,"I saw that a faint streak of daylight was showing through the curtains of the windows, and that the clock on the mantelpiece pointed to close upon five o'clock. ","I saw that daylight was coming, and heard the people waking up.",1,mnli-fiction
+mnli-dev-8728,He slowed.,He slowed down to let the horse by.,1,mnli-fiction
+mnli-dev-2285,Ca'daan saw confidence flow back into the young man.,Ca'daan saw the man lose all confidence.,2,mnli-fiction
+mnli-dev-4233,"As Jon looked at him, Barnam puffed out his chest.",Barnam puffed out his chest when Jon looked at him.,0,mnli-fiction
+mnli-dev-157,Adrin nodded.,Adrin nodded his head.,0,mnli-fiction
+mnli-dev-3266,He could make quite an issue out of the need to determine the characteristic impedance of their sky.,He could have made an issue about the need to determine the impedance of the sky.,0,mnli-fiction
+mnli-dev-6313,It vibrated under his hand.,It hummed quietly in his hand.,0,mnli-fiction
+mnli-dev-223,There are many such at the present time.,There are none at all.,2,mnli-fiction
+mnli-dev-1576,"Why, when I was your age, I already had....""  Dave wasn't listening any longer.",Dave was paying the speaker lots of attention.,2,mnli-fiction
+mnli-dev-2191,The last stages of uploading are like a mental dry-heave.,Uploading your consciousness feels like a mental dry-heave in the final stages.,1,mnli-fiction
+mnli-dev-3070,"Ah, triple pig! ",The pig tripled.,0,mnli-fiction
+mnli-dev-5403,Three more days went by in dreary inaction.,Nothing major happened for three days.,0,mnli-fiction
+mnli-dev-8545,The world ripped apart around them replaced with a world of fear and blood and fire.,The world was still and peace was known across the land. ,2,mnli-fiction
+mnli-dev-9384,He threw one of them and shot the other.,He shot his gun at the man.,1,mnli-fiction
+mnli-dev-880,"I understand, mademoiselle, I understand all you feel. ","I have been through the same experience, madam.",1,mnli-fiction
+mnli-dev-3887,"Look here, I said, ""I may be altogether wrong. ",I was prepared to accept that my idea was flawed. ,0,mnli-fiction
+mnli-dev-5105,"Yes, sir.",That would be affirmative sir. ,0,mnli-fiction
+mnli-dev-7208,That's the second time you've made that sort of remark.,You haven't remarked on the situation at all.,2,mnli-fiction
+mnli-dev-6344,"But it's for us to get busy and do something.""","""We need to just stay inside and relax.""",2,mnli-fiction
+mnli-dev-1661,Err...I don't know.,I am not sure but I will find out.,1,mnli-fiction
+mnli-dev-2649,Jon twisted the man's wrist.,Jon left the man alone.,2,mnli-fiction
+mnli-dev-478,Where are you going?,I'm curious as to where you're going.,0,mnli-fiction
+mnli-dev-6816,Shall I tell you what it would be like for your soul to live in the muck of a swamp in a mandrake root?  Dave shook his head.,Shall I tell you how your soul could live in a mandrake root?,0,mnli-fiction
+mnli-dev-6972,Ca'daan saw confidence flow back into the young man.,Winning the war made the man more confident.,1,mnli-fiction
+mnli-dev-8386,Five minutes later she smiled contentedly at her reflection in the glass.,She smiled after being satisfied with how she looked.,0,mnli-fiction
+mnli-dev-3012,"There are no gods here now, said the voice of the monster in front of them.",The monster's voice was loud and scary. ,1,mnli-fiction
+mnli-dev-3331,And now they here put him in a coma.',No one is in a coma because they were never here. ,2,mnli-fiction
+mnli-dev-7370,But the third try worked better.,The third try worked better than the other two.,0,mnli-fiction
+mnli-dev-7265,"Something in his mind seemed also to have developed a ""tan"" that let him face the bite of chance without flinching.","He had already lost most of his life savings at the roulette wheel, so what did one more spin count for.",1,mnli-fiction
+mnli-dev-3694,"Her state is probably to be attributed to the mental shock consequent on recovering her memory.""",She will need some time to get over the shock.,1,mnli-fiction
+mnli-dev-4423,"He was of two minds, one reveled in the peace of this village.",The village was full of violence.,2,mnli-fiction
+mnli-dev-9572,"The living is not equal to the Ritz, he observed with a sigh.","The living is way better than the Ritz, he pointed out cheerfully.",2,mnli-fiction
+mnli-dev-3551,Tommy felt his ascendancy less sure than a moment before.,A moment ago his ascendancy was certain.,1,mnli-fiction
+mnli-dev-4146,'Not part of your biography.,What is being shown is not part of my biography.,1,mnli-fiction
+mnli-dev-7110,"Four or five from the town rode past, routed by their diminished numbers and the fury of the Kal and Thorn.",Kal and Thorn were very relaxed.,2,mnli-fiction
+mnli-dev-4533, Jon took Susan to the mother of the boy who had befriended her.,Jon took Susan somewhere.,0,mnli-fiction
+mnli-dev-3125,"We're no nearer to finding Tuppence, and NEXT SUNDAY IS THE 29TH!""",The 29th will be next Sunday.,0,mnli-fiction
+mnli-dev-7268,"Mr. Inglethorp, said the Coroner, ""you have heard your wife's dying words repeated here. ","Mr. Inglethorp, we are sorry we couldn't repeat your wife's dying words.",2,mnli-fiction
+mnli-dev-679,'Can I get a drink?',Can you drink hot soup?,1,mnli-fiction
+mnli-dev-9648,He seemed too self-assured.,He is insecure.,2,mnli-fiction
+mnli-dev-8251,"However, the other young lady was most kind. ",I was told to leave immediately by the other young lady who was rather rude to me.,2,mnli-fiction
+mnli-dev-4846,He watched San'doro silent in his thoughts.,San'doro was being watched by the man.,0,mnli-fiction
+mnli-dev-1245,Who are these sons of eggs?,I wish they were daughters of eggs.,2,mnli-fiction
+mnli-dev-6340,Are you ready to train before our ride? Jon asked Adrin.,Jon wanted Adrin to get better.,1,mnli-fiction
+mnli-dev-5725,I take it Americans have a higher opinion of morality than you have even.,Morality is of high value to everyone no matter who they are.,2,mnli-fiction
+mnli-dev-4237,"Eh! Monsieur Lawrence, called Poirot. ",Poirot did not call upon Monsieur Lawrence.,2,mnli-fiction
+mnli-dev-6769,"There's one thing, he thought to himself, ""they can't go on shooting.",He thought that they could not keep shooting because they were very tired.,1,mnli-fiction
+mnli-dev-3751,"You are sure that you did not in any way disclose your identity?"" Tommy shook his head.",Are you sure you didn't reveal who you are? ,0,mnli-fiction
+mnli-dev-6989,They make a pretty pair working together.,They work well together.,0,mnli-fiction
+mnli-dev-6988,Emeralds? ,Emeralds?,0,mnli-fiction
+mnli-dev-5048,Are you ready to train before our ride? Jon asked Adrin.,Jon and Adrin had never met each other.,2,mnli-fiction
+mnli-dev-796,"I'm sure he'll be back to work soon enough- it's only a leg wound, barely broken flesh.",My legs will never heal.,2,mnli-fiction
+mnli-dev-3431,"I understand,"" continued the Coroner deliberately, ""that you were sitting reading on the bench just outside the long window of the boudoir. ","""Just outside the window of the boudoir, I understand that you were sitting and reading"", continued the Coroner.",0,mnli-fiction
+mnli-dev-2767,"It is, as you see, highly magnified. ",It is plain for you to see that it is amplified.,0,mnli-fiction
+mnli-dev-995,"One or two, replied Tommy modestly, and plunged into his recital.",Tommy stopped playing.,2,mnli-fiction
+mnli-dev-2107,"Our efforts having been in vain, we had abandoned the matter, hoping that it might turn up of itself one day. ",We were no longer trying to solve the problem.,0,mnli-fiction
+mnli-dev-3105,"I touched my palm to his mutilated cheek, and tried to stem my instinctive revulsion.",Unfortunately his face had been mutilated in as least one way. ,0,mnli-fiction
+mnli-dev-6355,"Well, shut it then, laughed the woman.",The woman was full of sadness and sat by herself.,2,mnli-fiction
+mnli-dev-7264,"Or Sherlock Holmes?""",Or Watson?,2,mnli-fiction
+mnli-dev-3630,"It was a splendid life ”I loved it."" There was a smile on her face, and her head was thrown back. ",She said that she had hated her life.,2,mnli-fiction
+mnli-dev-9438,"How did you get it?"" A chair was overturned. ","""How did you lose this object entirely?"" A chair overturned.",2,mnli-fiction
+mnli-dev-882,"I see, said Tuppence thoughtfully.","Tuppence, showing careful consideration, said ""I understand"".",0,mnli-fiction
+mnli-dev-2905,She had spoken with no trace of foreign accent.,She was a foreign secret agent.,1,mnli-fiction
+mnli-dev-3769,"She hates me.""",She loves me. ,2,mnli-fiction
+mnli-dev-2254,"I leap!"" And, in very truth, run and leap he did, gambolling wildly down the stretch of lawn outside the long window. ","The man yelled that he would sit down, and sit down he did.",2,mnli-fiction
+mnli-dev-8539,"Ah, ma foi, no! replied Poirot frankly. ",Poirot agreed with what I just said. ,2,mnli-fiction
+mnli-dev-8670,"All of them slept in one cave on animal skins, a single large clay pot cooked all of their food.",They used a single clay pot to cook their food.,0,mnli-fiction
+mnli-dev-214,"Say, man, don't you know you've been given up for dead? ",You were thought to be dead!,0,mnli-fiction
+mnli-dev-5026,"No, I don't know. ",I do not know.,0,mnli-fiction
+mnli-dev-8631,"For a second, I thought the crowd might provide me with some cover, or at least slow my pursuers down with its sheer density.",I thought I might hide in the crowd.,0,mnli-fiction
+mnli-dev-4577,I nodded again.,I did not have any reaction to what was said.,2,mnli-fiction
+mnli-dev-9257,'So I assume he hacked into the autopilot and reprogrammed it to-',I don't think he hacked into anything.,2,mnli-fiction
+mnli-dev-2510,We will also need any able bodied men to help us spike the river.,We need men to help us spike the river to poison the enemy army.,1,mnli-fiction
+mnli-dev-7745,"Look here, you've no business to come asking for me in this way.",This is the second time that you've tried this.,1,mnli-fiction
+mnli-dev-28,"She seemed so different  """,She had changed a lot since the last time we'd seen her.,1,mnli-fiction
+mnli-dev-7588,A spark of annoyance lit Lincoln's eyes; the smallest hint of Natalia's Russian fire.,You could clearly see the irritation in Lincoln's eyes.,0,mnli-fiction
+mnli-dev-8375,Can I help you?',Can i give you assistance?,0,mnli-fiction
+mnli-dev-1832,He had no real answer.,He didn't have the answer to the question I posed.,1,mnli-fiction
+mnli-dev-9377,"How did you get it?"" A chair was overturned. ","""Did you get this object by persuading her of our intentions?""",1,mnli-fiction
+mnli-dev-1165,"The Joint Venture which has so amply justified itself by success!"" It was drunk with acclamation.",There was no justification for The Joint Venture as it was unsuccessful.,2,mnli-fiction
+mnli-dev-6705,Bork shuddered.,Bork shivered.,0,mnli-fiction
+mnli-dev-691,"And far, far away- lying still on the tracks- was the back of the train.",The train wasn't moving but then it started up.,1,mnli-fiction
+mnli-dev-8459,"The next morning they ate dry bread, two strips of lean meat, and two eggs fried in animal fat on a skillet of black scorched iron.",They ate a hearty breakfast before heading out for the day.,1,mnli-fiction
+mnli-dev-3933,"The sunlight, piercing through the branches, turned the auburn of her hair to quivering gold. ",The auburn of her hair drew many suitors to her.,1,mnli-fiction
+mnli-dev-2033,"Basically, to sell myself.",I will never sell myself.,2,mnli-fiction
+mnli-dev-722,"It is really a matter of waiting.""",It is all about waiting.,0,mnli-fiction
+mnli-dev-1164,"'For one thing, Mr. Franklin, you appear to be taking your...re-actualisation...extremely well.'",Mr.  Franklin was not adjusting very well to the situation.,2,mnli-fiction
+mnli-dev-2574,At eight in the morning.,At seven in the morning.,2,mnli-fiction
+mnli-dev-2918,Tuppence seized the bell and Jane the knocker.,Tuppence and Jane did not go up to the door.,2,mnli-fiction
+mnli-dev-6680," ""You're not going to marry him, do you hear?"" he said dictatorially.","""You will not take him as your husband.""",0,mnli-fiction
+mnli-dev-5905,"She kept her most important papers in a purple despatch-case, which we must look through carefully.""",We don't need to look through the purple despatch-case.,2,mnli-fiction
+mnli-dev-4190,Ca'daan closed the door behind them and retied the not.,"Ca'daan closed the door as they entered, and bound it shut with rope.",0,mnli-fiction
+mnli-dev-8806,At eight in the morning.,The prayer will take place at eight.,1,mnli-fiction
+mnli-dev-5838,On the platform stood an altar and a large stone pillar.,There was only a pillar on the platform.,2,mnli-fiction
+mnli-dev-7052,"'But if White has any designs at all on living, he'll be as far from Little as he can possibly get by now.'",White is standing right next to them.,2,mnli-fiction
+mnli-dev-4107,It's mighty lucky you did say it.,It's pretty unlucky that you said it.,2,mnli-fiction
+mnli-dev-3744,"Ah, yes, actually, two weeks ago we had a very similar situation, the captain alertly added and quickly changed the subject, 'What's important now is that you get ready for about 2 minutes in the state of weightlessness, and not some Slovakian satellite from two weeks ago.",The situation that happened two weeks ago was all that the captain ever wanted to talk about and he refused to change the subject. ,2,mnli-fiction
+mnli-dev-865,"Occasionally, he'd wince and apologise for any incoherence.","He winced and apologized for any confusing speech, sometimes.",0,mnli-fiction
+mnli-dev-6561,He had never felt better.,He felt very sick.,2,mnli-fiction
+mnli-dev-5436,"Long ago--or away, or whatever--there was a world called Thar?? and another called Erath.",Thar and Erath were not the only worlds in existence then.,1,mnli-fiction
+mnli-dev-4884,"Anyway, thank you very much for trying to help us.",We are upset that you didn't try to help at all.,2,mnli-fiction
+mnli-dev-8703,"Against his own advice, Ca'daan dared to stare off the edge once as they neared the end.",He was looking off the edge to see how far the drop was.,1,mnli-fiction
+mnli-dev-5083,Never know where they won't turn up next. ,Everyone knows where they will turn up next.,2,mnli-fiction
+mnli-dev-4416,"Hersheimmer ""WELL,"" said Tuppence, recovering herself, ""it really seems as though it were meant to be."" Carter nodded.",Carter disagreed.,2,mnli-fiction
+mnli-dev-327,Or anything else you wanted and couldn't keep against magic.,You had to be careful with what you wanted to protect. ,1,mnli-fiction
+mnli-dev-841,"One of them, darker skinned, had hair braided into two lines.",They braid their hair to keep it out of the way during combat.,1,mnli-fiction
+mnli-dev-1949,"Come on, let's have tea. ",Let's have tea.,0,mnli-fiction
+mnli-dev-2842,"And, for the rest of the way home, I recited to them the various exploits and triumphs of Hercule Poirot. ", I recited to them the various exploits and triumphs of Hercule Poirot for the remainder of the trip.,0,mnli-fiction
+mnli-dev-3773,And the trunk? Big? Mother asked again to keep up appearances.,"Mother, trying to keep up appearances, asked if the trunk was big.",0,mnli-fiction
+mnli-dev-5802,"It spoke of thousands of years, even before the times of the old empire.",The old Empire is still ongoing.,1,mnli-fiction
+mnli-dev-6584,"'For one thing, Mr. Franklin, you appear to be taking your...re-actualisation...extremely well.'",Mr. Franklin is taking the situation very well.,0,mnli-fiction
+mnli-dev-8784,Tommy was suddenly galvanized into life.,Tommy had been downcast for days.,1,mnli-fiction
+mnli-dev-2655,'Would you like some tea?',Are you thirsty for iced tea?,1,mnli-fiction
+mnli-dev-9040,I put it to you that you did do so?,I am assuming that you did do so?,0,mnli-fiction
+mnli-dev-146,Then I considered.,"Afterwards, I thought about it.",0,mnli-fiction
+mnli-dev-5558,"He leaned over Tommy, his face purple with excitement.","He leaned over Tommy, his face red with boredom.",2,mnli-fiction
+mnli-dev-9054,Jon shifted and the sword tip slid past.,Jon was too slow and the sword got him in the stomach.,2,mnli-fiction
+mnli-dev-8630,Sometimes it flattens entire neighbourhoods to make life easier for them.,They do not mean to flatten neighborhoods.,2,mnli-fiction
+mnli-dev-821,Piccadilly Tube station.,Piccadilly Circus station. ,2,mnli-fiction
+mnli-dev-1491, Jon sat down on the ground cross legged.,The man was contemplating his life.,1,mnli-fiction
+mnli-dev-9756,"And then I was off, the world exploding behind me.","After I set off the bomb, the world exploded.",1,mnli-fiction
+mnli-dev-276,"Do you know what this is?"" With a dramatic gesture she flung back the left side of her coat and exposed a small enamelled badge.",The coat that she wore was long enough to cover her knees.,1,mnli-fiction
+mnli-dev-6285,But they reached a shrubbery near the house quite unmolested.,"Try as they might, they could not reach the shrubbery unmolested.",2,mnli-fiction
+mnli-dev-257,"I put it to you that, wearing a suit of Mr. Inglethorp's clothes, with a black beard trimmed to resemble his, you were there ”and signed the register in his name!",The green suit that he wore was actually Mr. Inglethorp's which he stole from his closet a few days ago. ,1,mnli-fiction
+mnli-dev-4527,He loved her.,She was loved by him.,0,mnli-fiction
+mnli-dev-7150,They even smiled at Susan and she smiled back.,They smiled at Susan to warn her of the incoming attackers.,1,mnli-fiction
+mnli-dev-6394,"Don't take it to heart, lad, he said kindly.",He was trying to console the lad.,0,mnli-fiction
+mnli-dev-3758,"I understand,"" continued the Coroner deliberately, ""that you were sitting reading on the bench just outside the long window of the boudoir. ","""I understand that you were reading inside the boudoir."", continued the Coroner.",2,mnli-fiction
+mnli-dev-4265,"Once or twice, but they seem more show than battle, said Adrin.",Adrin said they weren't serious about battling.,0,mnli-fiction
+mnli-dev-3046,"I can FEEL him.""",I can't feel any connection to him.,2,mnli-fiction
+mnli-dev-8400,Small towns like Louisian lay scattered all over the Oil Fields; the main train line branched between them.,There was only one town in the oil fields.,2,mnli-fiction
+mnli-dev-6541,"Oh, yes, sir. Dorcas was looking very curiously at him and, to tell the truth, so was I. ",We had no interest in him at all.,2,mnli-fiction
+mnli-dev-3903,The chain wielder smiled at her.,The chain wielder was friends with the woman.,1,mnli-fiction
+mnli-dev-4918,"'Dave Hanson, to whom nothing was impossible.' Well, we have a nearly impossible task: a task of engineering and building.",This engineering task won't be very difficult to complete.,2,mnli-fiction
+mnli-dev-5223,From the corner of his eye he saw Jamus look over the broken mare.,Jamus saw the wounded warriors over the mare.,1,mnli-fiction
+mnli-dev-1019,Czesiek had suitable experience in the matter.,The Czesiek had plenty of experience.,0,mnli-fiction
+mnli-dev-3637,I never said you were a mandrake-man.,I have said you were a mandrake.,2,mnli-fiction
+mnli-dev-9735,Each one planting itself in the sides of Stark's neck.,Stark avoided being hit.,2,mnli-fiction
+mnli-dev-1357,A rusty iron gate swinging dismally on its hinges! ,The iron gate was rusty and it was swinging.  ,0,mnli-fiction
+mnli-dev-2759,He loved her.,He hated her.,2,mnli-fiction
+mnli-dev-6035,IQ boosting was achieved through a fetal replacement process where the embryos from two carefully selected mothers were to be switched from one to another.,IQ boosting cannot be done through fetal replacement.,2,mnli-fiction
+mnli-dev-6808,Thorn held a sword different from any Ca'daan had ever seen.,Ca'daan had never seen someone hold a sword like Thorn held it.,0,mnli-fiction
+mnli-dev-3336,"You claimed to be a repairman for such devices.""  Hanson bent to study it again, using a diamond lens one of the warlocks handed him.","Hanson's nose was almost touching it, as he examined it carefully.",1,mnli-fiction
+mnli-dev-4356,Over their backs fell the cutting lashes of a whip.,They received many lashes with a whip.,0,mnli-fiction
+mnli-dev-6542,"Look, it's your skin, but you're going to be in trouble if you don't get busy.",Don't let anyone see you working or you might get in trouble.,2,mnli-fiction
+mnli-dev-137,"There's only one thing for me to do.""",There's a few things left for me to do.,2,mnli-fiction
+mnli-dev-9629,"The judge gave vent to a faint murmur of disapprobation, and the prisoner in the dock leant forward angrily. ",The prisoner in the dock remained still and expressionless.,2,mnli-fiction
+mnli-dev-5266,'I don't suppose you could forget I ever said that?',Would you please forget that I threatened to kill your mom?,1,mnli-fiction
+mnli-dev-7879,"Jon replaced Susan's cloak with a white robe and a head scarf, also quite dirty.",Jon replaced her cloak with a red robe and a clean arm scarf.,2,mnli-fiction
+mnli-dev-6676,"Look here, you've been asking me a lot of questions.","Look here, you have been posing a lot of questions at me.",0,mnli-fiction
+mnli-dev-3134,"At the same moment I felt a terrific blow on the back of my head… ."" She shuddered.",I was hit on the back of my head with a baseball bat. ,1,mnli-fiction
+mnli-dev-6919,I'm busy now.,I am not busy right now.,2,mnli-fiction
+mnli-dev-5253,The last thing we want is any more attention or any more bounty hunters.,They thought than more attention would make it harder to hide. ,1,mnli-fiction
+mnli-dev-1915,From his second sight Jon saw San'doro grappling with a much larger man.,"San'doro was fighting a strong, dark man.",1,mnli-fiction
+mnli-dev-9169,"San'doro didn't make it sound hypothetical, thought Jon.","San'doro's words were hollow, and Jon knew the truth of that immediately.",1,mnli-fiction
+mnli-dev-5809,He wore a simple leather breastplate with a single red glyph over the chest.,He was wearing a leather breastplate that had a red symbol on the chest. ,0,mnli-fiction
+mnli-dev-4751,The world ripped apart around them replaced with a world of fear and blood and fire.,They were living in a land filled with turmoil.,0,mnli-fiction
+mnli-dev-6091," ""You're not going to marry him, do you hear?"" he said dictatorially.","""You will not take him as your husband and run away.""",1,mnli-fiction
+mnli-dev-7594,The Kal whistled and Vrenna's eyes sparkled when she saw Jon swing it.,Jon is on a baseball field.,1,mnli-fiction
+mnli-dev-5669,"And put like that, she added confidentially to Tommy, ""nobody could boggle at the expense!"" Nobody did, which was the great thing.",She was always confident with talking to Tommy.,1,mnli-fiction
+mnli-dev-573, He found himself thinking in circles of worry and pulled himself back to his problem.,"He got lost in circles of worry, and could not face his problem anymore.",2,mnli-fiction
+mnli-dev-4694,"We come to a little difficulty here, since Mrs. Inglethorp never drank it.""","Therefore, Mrs. Inglethorp is not the murderer. ",1,mnli-fiction
+mnli-dev-6739,"Dinosaurs poked around the remains; twitchy little scavengers, fighting over scraps.",Dinosaurs fought over the scraps.,0,mnli-fiction
+mnli-dev-7439,"And it was exactly on such a day, as this carefully selected Wednesday (which blushed from this distinction), that the mini-anti-aggressor was going to make the biggest of impressions.",Something strange will happen on Wednesday.,1,mnli-fiction
+mnli-dev-7012,"I've got it down in my notes if you want to see them."" She extended the woven cords.",She offered up her notes.,0,mnli-fiction
+mnli-dev-2347,I don't know.,I am not sure.,0,mnli-fiction
+mnli-dev-2003,Jon was about to require a lot from her.,Jon required her to give up all of her weapons.,1,mnli-fiction
+mnli-dev-7828,Overlapping the others?,Overlapping the other photos?,1,mnli-fiction
+mnli-dev-6472,He walked out into the street and I followed.,I followed him down the street.,0,mnli-fiction
+mnli-dev-3830, said San'doro.,San'doro whispered. ,1,mnli-fiction
+mnli-dev-9122,Impossible.,Entirely possible.,2,mnli-fiction
+mnli-dev-5334, The second half of the book dealt with the use of the true name.,Using true names was covered in the second part of the book.,0,mnli-fiction
+mnli-dev-6170,"So, which one of you ladies wants to go first.",It is best if a man goes first.,2,mnli-fiction
+mnli-dev-9306,The man looked at the girl.,The man never noticed the girl was there. ,2,mnli-fiction
+mnli-dev-790,"He saw Stark buried under the earth, screaming for a mercy or death that would never come and crawling out of the rock decades later.",Stark got buried in a big hole.,1,mnli-fiction
+mnli-dev-8966,Arsenic would put poor Emily out of the way just as well as strychnine. ,There are many ways to get Emily out of the way.,0,mnli-fiction
+mnli-dev-2957,"That's it. The girl looked at him, then passed her hand across her forehead.",The girl looked at him with great interest.,1,mnli-fiction
+mnli-dev-3620,He watched San'doro silent in his thoughts.,San'doro was watched as he left the village.,1,mnli-fiction
+mnli-dev-3640,The door did not budge.,"The door was stuck, so it did not move. ",0,mnli-fiction
+mnli-dev-7728,… I saw that I must lead two lives.,"I must lead two lives; one in perfectly amiable company with the president, and one whispering in the ears of his enemies as his back was turned. ",1,mnli-fiction
+mnli-dev-5854,"It sounds perfect, said Jon.",Jon was talking to someone that he agreed with on most things.,1,mnli-fiction
+mnli-dev-1650,"'I don't know what happened, exactly.' I said.",I knew what had happened.,2,mnli-fiction
+mnli-dev-1014,"They look just as good as new."" They cut them carefully and ripped away the oilskin.",They look really old even though they're new.,2,mnli-fiction
+mnli-dev-6589,"Ah, ma foi, no! replied Poirot frankly. ",Poirot disagreed with me. ,0,mnli-fiction
+mnli-dev-8263,She's very tired.,She is very tired.,0,mnli-fiction
+mnli-dev-8182,But I've seen five other bodies come down like this.,This is the first body that came down like this.,2,mnli-fiction
+mnli-dev-606,"Sure enough, there was the chest, a fine old piece, all studded with brass nails, and full to overflowing with every imaginable type of garment. ",The chest wasn't big enough to completely contain all of the garments.,0,mnli-fiction
+mnli-dev-3404,Others watched them with cold eyes and expressionless faces.,The group was too downtrodden to engage emotionally.,1,mnli-fiction
+mnli-dev-575,"The chain swung again, hitting her arm and sending the palm knife into the crowd.",The woman was unarmed.,2,mnli-fiction
+mnli-dev-43,"But to you, who know the truth, I propose to read certain passages which will throw some light on the extraordinary mentality of this great man."" He opened the book, and turned the thin pages.","There is no information on the mentality of the man, extraordinary or not, contained within the thin-paged book. ",2,mnli-fiction
+mnli-dev-6574,Sir James's presence in Manchester was not accidental.,Sir James was present in Manchester on purpose.,0,mnli-fiction
+mnli-dev-177,He had forgotten about Adrin.,He didn't remember Adrin.,0,mnli-fiction
+mnli-dev-5721,"Well, let us leave it. ",Let's leave it.,0,mnli-fiction
+mnli-dev-3561,"Bauerstein had been at Styles on the fatal night, and added: ""He said twice: 'That alters everything.' And I've been thinking. ",I haven't given that night any thought. ,2,mnli-fiction
+mnli-dev-9086,"But to you, who know the truth, I propose to read certain passages which will throw some light on the extraordinary mentality of this great man."" He opened the book, and turned the thin pages.",Certain passages within the thin-paged book will throw some light on the extraordinary mentality of this great man. ,0,mnli-fiction
+mnli-dev-34,"He was of two minds, one reveled in the peace of this village.",He loved how peaceful the village was.,0,mnli-fiction
+mnli-dev-466,Were you in company with anyone?,Were you awake?,2,mnli-fiction
+mnli-dev-3478,Two of them saw Thorn coming.,Thorn was seen coming to battle by two of them.,1,mnli-fiction
+mnli-dev-6902,Tuppence rose.,Tuppence stood up.,0,mnli-fiction
+mnli-dev-5160,Two is enough for a secret.,"The more people who know, the more secure the secret.",2,mnli-fiction
+mnli-dev-266,That is well. ,That is unwell.,2,mnli-fiction
+mnli-dev-5822,"It is really a matter of waiting.""",It is a matter of not having nay patients.,2,mnli-fiction
+mnli-dev-7450,I never said you were a mandrake-man.,I didn't say you were a mandrake-man.,0,mnli-fiction
+mnli-dev-2817,"Then as he caught the other's sidelong glance, ""No, the chauffeur won't help you any.","The chauffeur would like to help, but he is not allowed to leave the car.",1,mnli-fiction
+mnli-dev-5941,"Still Bork waited, staring upwards.","Bork stared at the ground, giving up on waiting.",2,mnli-fiction
+mnli-dev-3460,"Never trust a Sather, Bork said softly.","Never trust a Sather if you calue your life, Boork whispered.",1,mnli-fiction
+mnli-dev-2079,"As he emerged, Boris remarked, glancing up at the clock: ""You are early.",Boris had just arrived at the rendezvous when he appeared.,1,mnli-fiction
+mnli-dev-192,"I have been visiting an old woman in the village, she explained, ""and as Lawrence told me you were with Monsieur Poirot I thought I would call for you.""",I am good friends with Monsieur Poirot.,1,mnli-fiction
+mnli-dev-1543, Jon took Susan to the mother of the boy who had befriended her.,Jon took Susan to the village.,1,mnli-fiction
+mnli-dev-6936,"A politician connected with the home service of his parliamentary section's boss, with the mobile phone number 0-609-3459812, and known for his lack of sense of humor, did not take too well to a message from 'Admirer' - 'Wishes shovel best'.","Upon receiving the message he didn't like, he deleted it.",1,mnli-fiction
+mnli-dev-1016,"For a second, I thought the crowd might provide me with some cover, or at least slow my pursuers down with its sheer density.",i had no where to hide.,2,mnli-fiction
+mnli-dev-8542,"My last afternoon in Louisian was supposed to be no different- but the hotel room was small and claustrophobic, and I was utterly bored.",I felt lonely and afraid on my last day in Louisian.,1,mnli-fiction
+mnli-dev-2417,"It takes a deeper fire than most salamanders can stir, Ser Perth.",It is an easy fire to stir.,2,mnli-fiction
+mnli-dev-6842,"I shan't stop you.""",You can stop.,2,mnli-fiction
+mnli-dev-3718,No. I guess I'm going too.,I guess I'm not going to come.,2,mnli-fiction
+mnli-dev-8830,"'Publicity.' Lincoln removed his great hat, making a small show of dusting it off.",Lincoln kept his hat on.,2,mnli-fiction
+mnli-dev-7470,"So he goes out and walks in the woods, little dreaming that Mrs. Inglethorp will open his desk, and discover the incriminating document. ",He goes out into the woods.,0,mnli-fiction
+mnli-dev-148,The conversation he had overheard had stimulated his curiosity.,The conversation made him curious because they spoke about treasure,1,mnli-fiction
+mnli-dev-6761,But the third try worked better.,The third try worked better because we had proper tools.,1,mnli-fiction
+mnli-dev-412,Cybernetics had always been Derry's passion.,Derry knew nothing of cybernetics.,2,mnli-fiction
+mnli-dev-5672,"The Wither's eldest boy, one of the four of the town militia, saluted in the old style with his stick sword.",The boy carved the sword by hand. ,1,mnli-fiction
+mnli-dev-6526,"Almost directly overhead, there was a rent place where the strange absence of color or feature indicated a hole in the dome over them.",The rent place was in a poor part of town.,1,mnli-fiction
+mnli-dev-6442,He pulled his cloak tighter and wished for a moment that he had not shaved his head.,The man wrapped himself in hos cloak because of the blustering winds and bitter cold outside that evening. ,1,mnli-fiction
+mnli-dev-744,They would burn to the ground by morning.,"By morning, they would burn to the ground.",0,mnli-fiction
+mnli-dev-9668,I turned a curve and I was just in time to see him ring the bell and get admitted to the house.,Just as I turned the curve I spotted him walking in to the house after ringing the bell for entrance.,0,mnli-fiction
+mnli-dev-375,"Now it's my turn, and even if I'm walking in a dead man's shoes, I can make my way afresh.",It's your turn.,2,mnli-fiction
+mnli-dev-7007,Then it occurred to me that the criminal standard was a low one.,I then realized that criminals have small ideals.,0,mnli-fiction
+mnli-dev-3140,He was waiting for the Scotland Yard men. ,He knew how far they were.,1,mnli-fiction
+mnli-dev-3955,"Every fresh circumstance seems to establish it more clearly.""",Every new thing seems to prove it to us that we are right.,1,mnli-fiction
+mnli-dev-2111,There 214 was some talk of sending me to a specialist in Paris.,It was suggested that I go to Paris to visit with a specialist,0,mnli-fiction
+mnli-dev-8173,"We are assured of success?""","""We are going to fail, aren't we?""",2,mnli-fiction
+mnli-dev-8718,'Of course.',Of course not.,2,mnli-fiction
+mnli-dev-3562,But there's SOMETHING.,Surely there's something.,0,mnli-fiction
+mnli-dev-5951,"You've got the keys still, haven't you, Poirot? I asked, as we reached the door of the locked room. ",Poirot had left the keys in the car.,1,mnli-fiction
+mnli-dev-3364,"Then, all the time, it was in the spill vase in Mrs. Inglethorp's bedroom, under our very noses? I cried. ","So it was hidden in another country, impossible for us to locate?",2,mnli-fiction
+mnli-dev-2313,"Waldemar Szary, a food technician at the OSM 'Paziocha', was having a very bad day - the kind of a very bad day, which normally comes after one of those very good days.",Waldemar Szary was having the best day of her young life. ,2,mnli-fiction
+mnli-dev-2162,"The end is near!  Then a shout went up, and Hanson jerked his eyes from the gears to focus on a group of rocs that were landing at the far end of the camp.",Hanson was terrified when he saw the group of rocs landing at the far end of the camp.,1,mnli-fiction
+mnli-dev-6854,Do not talk.,Don't speak until they all leave.,1,mnli-fiction
+mnli-dev-5279,"She seemed so different  """,She seemed the same as always.,2,mnli-fiction
+mnli-dev-3515,Complacency came easily after a couple of weeks without capture.,We got complacent after not getting captured for weeks.,0,mnli-fiction
+mnli-dev-365,And two- the personal pronoun problems were going to get serious.,There were going to be problems with the personal pronoun.,0,mnli-fiction
+mnli-dev-2527,And there was me.,There was also me.,0,mnli-fiction
+mnli-dev-5868,It was made up to look as much like an old-fashioned steam train as possible.,It was built in the modern era to look like something built in the past.,1,mnli-fiction
+mnli-dev-4488,And you are wrong in condemning it. ,Everybody does it; it's normal.,1,mnli-fiction
+mnli-dev-5446,You're all right now.,You're okay now. ,0,mnli-fiction
+mnli-dev-1562,Jon twisted the man's wrist.,Jon grabbed the man and yelled at him.,1,mnli-fiction
+mnli-dev-3575,"Once or twice, but they seem more show than battle, said Adrin.",Adrin said they liked to perform more than they did fight.,0,mnli-fiction
+mnli-dev-696,Candle grease? ,Was it candle grease?,0,mnli-fiction
+mnli-dev-3727,Are you ready to train before our ride? Jon asked Adrin.,Jon asked Adrin to train.,0,mnli-fiction
+mnli-dev-9463,It must be a difficult situation for you all.,It must be a tough situation for everyone.,0,mnli-fiction
+mnli-dev-949,"Still, I guess that can be got over.",I suppose you can get over that.,0,mnli-fiction
+mnli-dev-5715,"The day my deadline came, I got a business card.","On the day of the deadline, I received a gold trophy. ",2,mnli-fiction
+mnli-dev-8164,Cybernetics had always been Derry's passion.,"Derry's passion for cybernetics was once strong, but now has faded.",1,mnli-fiction
+mnli-dev-529,"Anyway, thank you very much for trying to help us.",Thanks for all your help.,0,mnli-fiction
+mnli-dev-1958,Her voice was doubtful.,She sounded doubtful about it.,0,mnli-fiction
+mnli-dev-5880,But I've seen five other bodies come down like this.,Five other bodies have come down like this.,0,mnli-fiction
+mnli-dev-6042,"Don't mean the police, but the people that are right in it. ",The police were overt brutal. ,1,mnli-fiction
+mnli-dev-3690,"At the same moment I felt a terrific blow on the back of my head… ."" She shuddered.",I was hit on the back of my head.,0,mnli-fiction
+mnli-dev-6524,He was standing in front of a grey backdrop- somewhere that could be anywhere.,He stood in front of a backdrop.,0,mnli-fiction
+mnli-dev-8146,"Tommy realized perfectly that in his own wits lay the only chance of escape, and behind his casual manner he was racking his brains furiously.","He'd been stuck for hours, starting to feel doubt crawl into his mind.",2,mnli-fiction
+mnli-dev-7273,It shows clearly enough that my poor old friend had just found out she'd been made a fool of!,I was sorry for my friend's predicament.,1,mnli-fiction
+mnli-dev-5013,Said we was a-staying at the inn.,He was not staying at the inn.,2,mnli-fiction
+mnli-dev-5694,"Mr. Inglethorp, said the Coroner, ""you have heard your wife's dying words repeated here. ","Mr. Inglethorp, as per your request, your wife's dying words have been read.",1,mnli-fiction
+mnli-dev-4721,'Why isn't a lookalike good enough for them?',The look alike is plenty good.,1,mnli-fiction
+mnli-dev-797,Can I help you?',Can i help you with that order?,1,mnli-fiction
+mnli-dev-6395,"And, for the rest of the way home, I recited to them the various exploits and triumphs of Hercule Poirot. ",I recited to them the various exploits and triumphs of Hercule Poirot for approximately 2 hours.,1,mnli-fiction
+mnli-dev-1105,"His vigorous strides soon enabled him to gain upon them, and by the time he, in his turn, reached the corner the distance between them was sensibly lessened.",He was trying to accost them.,1,mnli-fiction
+mnli-dev-4638,"Yes, it does, admitted Tuppence.",Tuppence wasn't very happy about admitting it did.,1,mnli-fiction
+mnli-dev-9523,"Eh! Monsieur Lawrence, called Poirot. ",Poirot requested the attention of Monsieur Lawrence.,0,mnli-fiction
+mnli-dev-7563,"And then I was off, the world exploding behind me.",The world exploded behind me.,0,mnli-fiction
+mnli-dev-1754,"The great thing is to keep calm."" Julius groaned.",Julius was silent.,2,mnli-fiction
+mnli-dev-508,Never know where they won't turn up next. ,Who knows where they will turn up next.,0,mnli-fiction
+mnli-dev-9121,"She was taken to the infirmary, and on recovering consciousness gave her name as Jane Finn.",The hospital believed that her name was Jane Finn.  ,1,mnli-fiction
+mnli-dev-1726,"I touched my palm to his mutilated cheek, and tried to stem my instinctive revulsion.",You could see where the bear had scratched across his cheek. ,1,mnli-fiction
+mnli-dev-2898,He touched it and felt his skin swelling and growing hot.,He touched a hot rod.,1,mnli-fiction
+mnli-dev-3341,"Every fresh circumstance seems to establish it more clearly.""",Every new thing seems to prove it.,0,mnli-fiction
+mnli-dev-2143,Look out for that overseer up there.,Be careful of the overseer.,0,mnli-fiction
+mnli-dev-3569,There were beads of perspiration on his brow.,Sweat built up upon his face.,0,mnli-fiction
+mnli-dev-107,"The great thing is to keep calm."" Julius groaned.",Julius made a groaning sound.,0,mnli-fiction
+mnli-dev-371,"Lie back, and DON'T THINK.","Lie back, and do not use your crazy mind.",1,mnli-fiction
+mnli-dev-4414,Czarek had to fight for attention:,Czarek had to fight two people for attention. ,1,mnli-fiction
+mnli-dev-567,"Suddenly she started, and her face blanched.","She moved swiftly, her face pale.",0,mnli-fiction
+mnli-dev-5536,I put it to you that you did do so?,I am guessing that you did stay at the hotel?,1,mnli-fiction
+mnli-dev-4680,"Nothing prior to May 7, 1915.","Not a thing before May 7, 1915.",0,mnli-fiction
+mnli-dev-3882,"Even us if you needed,"" said Jon.",He offered himself if needed.,0,mnli-fiction
+mnli-dev-593,"Just like we have hairpins and powder-puffs."" Tommy handed over a rather shabby green notebook, and Tuppence began writing busily.",Tommy handed Tuppence a red notebook.,2,mnli-fiction
+mnli-dev-7943,But she's not like her photo one bit.,She doesn't look like the girl in the picture at all. ,0,mnli-fiction
+mnli-dev-2988,"Something broke inside her, something in her head.","Something broke inside her, both in her heart and her head",1,mnli-fiction
+mnli-dev-9080,"No, Dave Hanson, you were too important to us for that.","No, Dave Hanson, you were too important to us.",0,mnli-fiction
+mnli-dev-4617,He's a bad lot. ,He's a dishonest person,1,mnli-fiction
+mnli-dev-2345,"I am glad she wasn't, said Jon.",Jon was sad that she wasn't happy. ,1,mnli-fiction
+mnli-dev-5407,"We've been a couple of mutts, who've bitten off a bigger bit than they can chew.",We can definitely manage what we've started.,2,mnli-fiction
+mnli-dev-7245,San'doro's blood ran over Stark's blade and into Stark's other cupped hand.,Stark did not cup a hand to catch San'doro's blood.,2,mnli-fiction
+mnli-dev-2692,"It will be COLOSSAL!""",It will be gigantic.,0,mnli-fiction
+mnli-dev-4501,"They keep romance and marriage apart  "" Tommy flushed.",Tommy said they don't mix romance and marriage and they have a good relationship.,1,mnli-fiction
+mnli-dev-3340,I was soon strong enough to move.,"Soon, I could move my legs.",1,mnli-fiction
+mnli-dev-505,"Sitting up at night is always rather jumpy, she confessed.","She confessed to her cat, ""Sitting up at night is a rather jumpy experience.""",1,mnli-fiction
+mnli-dev-7097,Tuppence frowned.,Tuppence beamed with delight. ,2,mnli-fiction
+mnli-dev-215,"Even us if you needed,"" said Jon.",He told them not to ask him to lift a finger.,2,mnli-fiction
+mnli-dev-723,"A funny place for a piece of brown paper, I mused. ",I was thinking about strangeness of a piece of brown paper being in that spot.,0,mnli-fiction
+mnli-dev-6520,"Possibly three months.""",At no time ever. ,2,mnli-fiction
+mnli-dev-6619,"Apartment...twenty-one B, apparently.",Apparently it was Apartment 21B.,0,mnli-fiction
+mnli-dev-6342,A man like me cannot fail… .,A man such as me cannot fail...,0,mnli-fiction
+mnli-dev-6145,"The flame or whatever it was had enough heat, but it was hard to control.","The flame was hard to control, but had enough heat. ",0,mnli-fiction
+mnli-dev-197,Sir James's presence in Manchester was not accidental.,Manchester was not the place that Sir James had intended to go.,2,mnli-fiction
+mnli-dev-277,"And really it's a great relief to think he's going, Hastings, continued my honest friend. ","""Are you sure we can't do anything to keep him here?,"" admitted my long-time nemesis.",2,mnli-fiction
+mnli-dev-1027,"What about the hole?"" They scanned the cliff-side narrowly.","They looked all over the cliff, looking for the hole.",0,mnli-fiction
+mnli-dev-837,"Well, let us leave it. ",Let's leave it here for someone else to find.,1,mnli-fiction
+mnli-dev-1193,Splendid! ,The situation is shitty.,2,mnli-fiction
+mnli-dev-5993,The door opened and Severn stepped out.,They had the door slammed in their face. ,2,mnli-fiction
+mnli-dev-7508,"But it was quite a natural suggestion for a layman to make.""",The layman thought it would be a good idea to question every parishioner. ,1,mnli-fiction
+mnli-dev-6951,There 214 was some talk of sending me to a specialist in Paris.,I might be sent to Paris or London,1,mnli-fiction
+mnli-dev-5823,"She was 96 just turning away when she heard a piercing whistle, and the faithful Albert came running from the building to join her.",It was eerily silent when she saw Albert running towards her. ,2,mnli-fiction
+mnli-dev-4970,"I saw that a faint streak of daylight was showing through the curtains of the windows, and that the clock on the mantelpiece pointed to close upon five o'clock. ","I saw that it was already morning, and the sun was coming up.",0,mnli-fiction
+mnli-dev-5564,The younger girl ran screaming to her.,A young girl was screaming. ,0,mnli-fiction
+mnli-dev-9074,"The day my deadline came, I got a business card.",I received a business card on the day of my deadline. ,0,mnli-fiction
+mnli-dev-7804,"Bauerstein.""",Alfred Inglethorp,2,mnli-fiction
+mnli-dev-7109,No one would ever think of sentiment in connection with you.,Everyone would expect sentiment when connecting with you.,2,mnli-fiction
+mnli-dev-4549,"His voice was even and calm, not a hint of rage.",He was very mellow.,0,mnli-fiction
+mnli-dev-9089,I'd noticed him more than once and I'd figured it out in my own mind that he was afraid of somebody or something.,I feel like something or someone is terrifying him.,0,mnli-fiction
+mnli-dev-9604,'You burned down my house.',"'Even though you tried to burn it down, my house is in perfect state.'",2,mnli-fiction
+mnli-dev-4495,He dismounted and Ca'daan saw he was smaller than the rest.,He was shorter than the others.,0,mnli-fiction
+mnli-dev-8759,Ca'daan heard the Kal grunt and felt the horse lift.,The Kal's grunt was heard by Ca'daan.,0,mnli-fiction
+mnli-dev-74,"Do you think Mrs. Inglethorp made a will leaving all her money to Miss Howard? I asked in a low voice, with some curiosity. ",I yelled at the top of my lungs.,2,mnli-fiction
+mnli-dev-1316,I turned a curve and I was just in time to see him ring the bell and get admitted to the house.,"By the time I turned the curve I was too late to see him admitted into the house, and could only hear the bell.",2,mnli-fiction
+mnli-dev-1139,"But it's for us to get busy and do something.""","""We don't do much, so maybe this would be good for us to bond and be together for the first time in a while."".",1,mnli-fiction
+mnli-dev-7179,"I feel, though, that I should like to point out to you once more the risks you are running, especially if you pursue the course you indicate.",The risks in the situation outweigh the rewards in my opinion.,1,mnli-fiction
+mnli-dev-3937,Four infinite minutes went by.,"Those four minutes passed in an instant, and felt like just few seconds.",2,mnli-fiction
+mnli-dev-3227,Welts grew on each of the man's cheeks.,There were welts growing on each of the man's cheeks.,0,mnli-fiction
+mnli-dev-4658,Perhaps San'doro's views had grown into him.,San'doro might have impacted him when it came to how they fought.,1,mnli-fiction
+mnli-dev-7550,"The end is near!  Then a shout went up, and Hanson jerked his eyes from the gears to focus on a group of rocs that were landing at the far end of the camp.",Hanson redirected his gaze from the gears to the group of rocs.,0,mnli-fiction
+mnli-dev-9334,It was going to be a hot day. ,It was already hot and was going to get hotter.,1,mnli-fiction
+mnli-dev-4529,'I really don't feel comfortable around people who enjoy making speeches.',People who like giving speeches make me uncomfortable. ,0,mnli-fiction
+mnli-dev-4804,"In about a quarter of an hour the bell rang, and Tuppence repaired to the hall to show the visitor out.","After 15 minutes, nothing happened and Tuppence and the visitor decided that it was time to eat some lunch. ",2,mnli-fiction

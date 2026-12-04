@@ -1,0 +1,45 @@
+#!/bin/bash
+# Project 3, point 4: run every system on the robustness test sets (dario/robustness_sets, built locally by
+# dario/make_robustness_sets.py and committed).
+#   1. Qwen 0-shot, the sweep's best prompt (yesno + expert), greedy and label scoring, on snli-dev, mnli-fiction,
+#      mnli-telephone -> dario/predictions/<testset>/<run>/fold-0.json
+#   2. P2 final models on mnli-fiction, mnli-telephone -> results/<id>/final/predictions/seed-S-<testset>.csv
+#      (snli-dev needs no run: those items are in the stored dev predictions)
+# Both steps skip nothing silently: generate_nli.py overwrites its run folder, predict_p2_ood.py skips scored sets.
+#
+# Uses ~/venvs/nlp1 (the venv the prompting sweep ran in); the repo's own .venv on Snellius points to a Python that
+# no longer exists. That venv needs scikit-learn and nltk for the nli package (one-time, login node):
+#   ~/venvs/nlp1/bin/pip install scikit-learn nltk
+# Submit from the repo root on Snellius, after git pull:
+#   sbatch dario/robustness.job
+#SBATCH --job-name=p3-robustness
+#SBATCH --partition=gpu_mig          # A100 slice; Qwen 0.5B and the P2 models fit easily
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=9
+#SBATCH --time=01:30:00
+#SBATCH --output=slurm-%x-%j.out
+
+module purge
+module load 2025
+module load Python/3.12.3-GCCcore-13.3.0
+source "${HOME}/venvs/nlp1/bin/activate"
+set -euo pipefail                    # after module/venv setup, whose scripts trip over -u
+cd "${SLURM_SUBMIT_DIR}"
+
+export HF_DATASETS_OFFLINE=1         # Qwen, SNLI and BERT are already in the cache; compute nodes may lack internet
+export HF_HUB_OFFLINE=1
+export PYTHONUNBUFFERED=1
+date '+[%H:%M:%S-%d/%m/%y]'
+python -c "import sys, torch, sklearn; print(sys.executable, torch.__version__); assert torch.cuda.is_available(), 'no GPU'"
+
+SETS=dario/robustness_sets
+for testset in snli-dev mnli-fiction mnli-telephone; do
+    for decoding in greedy score; do
+        python prompting/generate_nli.py --framing yesno --instruction expert --decoding "${decoding}" \
+            --input_path "${SETS}/${testset}.pkl" --output_path "dario/predictions/${testset}"
+    done
+done
+date '+[%H:%M:%S-%d/%m/%y]'
+
+python dario/predict_p2_ood.py
+date '+[%H:%M:%S-%d/%m/%y]'

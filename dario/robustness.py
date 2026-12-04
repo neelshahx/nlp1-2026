@@ -1,0 +1,257 @@
+"""Robustness benchmark for project 3, point 4 (core, plus thin readers for the two prediction formats).
+
+The idea: every system (P2 neural models, prompted Qwen, later the LoRA model) is scored on the *same* items of
+several test sets, so differences between systems are not differences between exams. Everything funnels into one
+long table, ``PREDICTION_COLUMNS``: one row per (system, replicate, test set, item). Metrics, bootstrap intervals and
+drops are all computed from that table, so a new system or test set is just more rows.
+
+Test sets (``TESTSET_COLUMNS``): ``snli-dev`` (in-domain reference, never trained on by any P2 model), ``mnli-<genre>``
+(domain shift), and subsets/variants derived from them (``snli-hard``, paraphrases with a ``source_id``).
+"""
+
+import json
+import pickle
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from datasets import load_dataset as hf_load
+
+from nli.data import COLUMNS, LABELS, load_snli
+from nli.store import PROB_COLUMNS, read_final_predictions
+
+TESTSET_COLUMNS = ["id", "premise", "hypothesis", "label", "testset"]
+PREDICTION_COLUMNS = ["system", "replicate", "testset", "id", "label", "pred"]
+REFERENCE = "snli-dev"
+INVALID = -1  # an LLM answer that could not be parsed into a label; counts as wrong
+
+
+# --- building test sets -------------------------------------------------------------------------------------------
+
+
+def balanced_sample(frame: pd.DataFrame, per_class: int, seed: int = 0) -> pd.DataFrame:
+    """``per_class`` random rows of every label, after dropping duplicate (premise, hypothesis) pairs.
+
+    Balanced so accuracy is not dominated by one class and chance is exactly 1/3. Duplicates are dropped because the
+    LLM output carries no item id: its predictions are matched back to items by their text, which must be unique.
+    """
+    unique = frame.drop_duplicates(["premise", "hypothesis"], keep=False)
+    parts = [group.sample(per_class, random_state=seed) for _, group in unique.groupby("label")]
+    return pd.concat(parts).sample(frac=1, random_state=seed).reset_index(drop=True)  # shuffle classes together
+
+
+def snli_dev_set(per_class: int = 200, seed: int = 0) -> pd.DataFrame:
+    """In-domain reference: a balanced sample of SNLI dev (no P2 model trained on dev; ids match their predictions)."""
+    out = balanced_sample(load_snli()["dev"], per_class, seed)
+    return out.assign(testset=REFERENCE)[TESTSET_COLUMNS]
+
+
+def mnli_sets(genres: tuple[str, ...] = ("fiction", "telephone"), per_class: int = 200, seed: int = 0) -> pd.DataFrame:
+    """Domain shift: a balanced sample per MNLI genre, each its own test set ``mnli-<genre>``.
+
+    Taken from MNLI dev-matched, which holds fiction and telephone; no system here was trained on MNLI, so "matched"
+    only matters to MNLI-trained models. Downloads only that file (not MNLI's 393k training pairs); ids are the same
+    ``mnli-dev-<row>`` as ``nli.data.load_mnli()["dev"]``.
+    """
+    files = {"dev": "data/validation_matched-00000-of-00001.parquet"}
+    dev = hf_load("nyu-mll/multi_nli", data_files=files, split="dev").to_pandas()
+    dev.insert(0, "id", [f"mnli-dev-{i}" for i in range(len(dev))])
+    dev = dev[dev["label"].ge(0)][COLUMNS + ["genre"]]
+    parts = [
+        balanced_sample(dev[dev["genre"] == g], per_class, seed).assign(testset=f"mnli-{g}") for g in genres
+    ]
+    return pd.concat(parts, ignore_index=True)[TESTSET_COLUMNS]
+
+
+def hard_ids(hyp_only: pd.DataFrame) -> set[str]:
+    """Ids the hypothesis-only model gets wrong: items where SNLI's annotation shortcuts do not give the answer away.
+
+    ``hyp_only`` is the long prediction table of that one model; its replicates are pooled by averaging correctness,
+    and an item is hard when the model is right on fewer than half of them (Gururangan et al. 2018 do the same with a
+    single fastText classifier).
+    """
+    correct = (hyp_only["pred"] == hyp_only["label"]).groupby(hyp_only["id"]).mean()
+    return set(correct.index[correct < 0.5])
+
+
+def subset(predictions: pd.DataFrame, source: str, name: str, ids: set[str]) -> pd.DataFrame:
+    """Rows of test set ``source`` whose id is in ``ids``, relabelled as test set ``name`` (to append to the table)."""
+    rows = predictions[(predictions["testset"] == source) & predictions["id"].isin(ids)]
+    return rows.assign(testset=name)
+
+
+def to_prompting_pickle(testset: pd.DataFrame, path: Path | str) -> None:
+    """Write a test set in the course format ``generate_nli.py`` reads, as a single fold 0.
+
+    ``[{0: {"training": [], "validation": [((premise, hypothesis), label), ...]}}]``. The training pool is empty: the
+    robustness runs are 0-shot, and an empty pool makes a few-shot run fail loudly instead of silently borrowing demos.
+    """
+    pairs = [((p, h), int(y)) for p, h, y in testset[["premise", "hypothesis", "label"]].itertuples(index=False)]
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as f:
+        pickle.dump([{0: {"training": [], "validation": pairs}}], f)
+
+
+# --- reading predictions into the long table ---------------------------------------------------------------------
+
+
+def read_llm_run(run_dir: Path | str, testset: pd.DataFrame, system: str) -> pd.DataFrame:
+    """One ``generate_nli.py`` run (its ``fold-*.json`` files) as long rows, matched to ``testset`` by text.
+
+    Each fold file is a replicate. Probabilities (``label_probs``, only in ``--decoding score`` runs) are kept as
+    ``PROB_COLUMNS`` for confidence analyses; unparseable answers stay as ``INVALID`` and count as errors.
+    """
+    key = testset.set_index(["premise", "hypothesis"])[["id", "testset"]]
+    frames = []
+    for path in sorted(Path(run_dir).glob("fold-*.json")):
+        records = pd.DataFrame(json.loads(path.read_text())["records"])
+        df = records.join(key, on=["premise", "hypothesis"], how="inner")
+        if len(df) != len(records):
+            raise ValueError(f"{path}: {len(records) - len(df)} records do not match the test set by text")
+        if df["label_probs"].notna().all():
+            df[PROB_COLUMNS] = pd.DataFrame(df["label_probs"].tolist(), index=df.index)
+        frames.append(df.assign(system=system, replicate=int(path.stem.split("-")[1])))
+    if not frames:
+        raise FileNotFoundError(f"no fold-*.json in {run_dir}")
+    out = pd.concat(frames, ignore_index=True)
+    return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
+
+
+def read_p2_final(root: Path | str, eid: str, split: str, testset: pd.DataFrame, system: str) -> pd.DataFrame:
+    """A P2 model's final (full-train refit) predictions on ``split`` as long rows, one replicate per model seed.
+
+    ``split`` is the file name: ``dev`` for SNLI dev (already stored by ``run_final``), or a test set name for files
+    written by ``experiment.predict_final``. Only the items of ``testset`` are kept.
+    """
+    config = json.loads((Path(root) / "results" / eid / "final" / "config.json").read_text())
+    frames = []
+    for seed in config["model_seeds"]:
+        df = read_final_predictions(Path(root), eid, seed, split)
+        df = df.merge(testset[["id", "testset"]], on="id", how="inner")
+        df["pred"] = df[PROB_COLUMNS].to_numpy().argmax(axis=1)
+        frames.append(df.assign(system=system, replicate=seed))
+    out = pd.concat(frames, ignore_index=True)
+    missing = set(testset["id"]) - set(out["id"])
+    if missing:
+        raise ValueError(f"{eid}/{split}: {len(missing)} test-set items have no prediction")
+    return out[PREDICTION_COLUMNS + PROB_COLUMNS]
+
+
+# --- metrics --------------------------------------------------------------------------------------------------------
+
+
+def macro_f1(label: np.ndarray, pred: np.ndarray) -> float:
+    """Unweighted mean of per-class F1 over the three gold classes (an INVALID prediction is a miss for its item)."""
+    f1s = []
+    for c in range(len(LABELS)):
+        tp = np.sum((pred == c) & (label == c))
+        fp = np.sum((pred == c) & (label != c))
+        fn = np.sum((pred != c) & (label == c))
+        f1s.append(2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0.0)
+    return float(np.mean(f1s))
+
+
+def correctness(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Per (test set, item) and system: the share of that system's replicates that got the item right.
+
+    This is what the bootstrap resamples. Averaging replicates first means seed noise is folded into each item's
+    score instead of being counted as extra items.
+    """
+    right = (predictions["pred"] == predictions["label"]).astype(float)
+    table = right.groupby([predictions["testset"], predictions["id"], predictions["system"]]).mean()
+    return table.unstack("system")
+
+
+def bootstrap(predictions: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> dict[str, pd.DataFrame]:
+    """Bootstrap accuracy: per test set, ``n_boot`` resamples of its items (with replacement), the same for all systems.
+
+    Returns test set -> frame (n_boot rows x one column per system). Sharing each resample across systems makes the
+    comparison *paired*: a difference between two systems is computed on identical items in every draw. Test sets are
+    resampled independently of each other, since their items are different.
+    """
+    rng = np.random.default_rng(seed)
+    out = {}
+    for testset, table in correctness(predictions).groupby(level="testset"):
+        table = table.dropna(axis=1, how="all")
+        if table.isna().any().any():
+            raise ValueError(f"{testset}: not every system has predictions for every item")
+        values = table.to_numpy()
+        idx = rng.integers(0, len(values), size=(n_boot, len(values)))
+        out[str(testset)] = pd.DataFrame(values[idx].mean(axis=1), columns=table.columns)
+    return out
+
+
+def summarise(
+    predictions: pd.DataFrame, reference: str = REFERENCE, n_boot: int = 2000, seed: int = 0, level: float = 0.95
+) -> pd.DataFrame:
+    """One row per (system, test set): accuracy with a bootstrap interval, macro-F1, and the drop from ``reference``.
+
+    ``accuracy`` is the mean over replicates; ``replicate_sd`` the spread between replicates (seeds or folds), a
+    different source of uncertainty than the item bootstrap. ``drop`` = reference accuracy - this accuracy (positive
+    is worse); ``retained`` = this / reference. The drop interval combines both test sets' item uncertainty.
+    """
+    boots = bootstrap(predictions, n_boot, seed)
+    lo, hi = (1 - level) / 2, 1 - (1 - level) / 2
+    rows = []
+    for (system, testset), df in predictions.groupby(["system", "testset"]):
+        per_rep = df.groupby("replicate")
+        accs = per_rep.apply(lambda d: np.mean(d["pred"] == d["label"]))
+        f1s = per_rep.apply(lambda d: macro_f1(d["label"].to_numpy(), d["pred"].to_numpy()))
+        b = boots[testset][system]
+        row = {
+            "system": system,
+            "testset": testset,
+            "n": df["id"].nunique(),
+            "replicates": len(accs),
+            "accuracy": accs.mean(),
+            "acc_low": b.quantile(lo),
+            "acc_high": b.quantile(hi),
+            "replicate_sd": accs.std(ddof=1) if len(accs) > 1 else np.nan,
+            "macro_f1": f1s.mean(),
+            "invalid_rate": np.mean(df["pred"] == INVALID),
+        }
+        if testset != reference and reference in boots and system in boots[reference]:
+            drop = boots[reference][system].to_numpy() - b.to_numpy()
+            ref_acc = predictions.query("system == @system and testset == @reference")
+            ref_acc = np.mean(ref_acc["pred"] == ref_acc["label"])
+            row |= {
+                "drop": ref_acc - row["accuracy"],
+                "drop_low": np.quantile(drop, lo),
+                "drop_high": np.quantile(drop, hi),
+                "retained": row["accuracy"] / ref_acc,
+            }
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def compare_drops(
+    predictions: pd.DataFrame, a: str, b: str, testset: str, reference: str = REFERENCE, n_boot: int = 2000,
+    seed: int = 0, level: float = 0.95,
+) -> dict[str, float]:
+    """Is system ``a``'s drop from ``reference`` to ``testset`` smaller than ``b``'s? Paired bootstrap of the gap.
+
+    Returns ``gap = drop_b - drop_a`` (positive: ``a`` is more robust), its interval, and the share of draws where
+    the gap is <= 0 (a one-sided bootstrap p-value: how often ``a`` is *not* more robust).
+    """
+    boots = bootstrap(predictions[predictions["system"].isin([a, b])], n_boot, seed)
+    drop = boots[reference] - boots[testset]
+    gap = (drop[b] - drop[a]).to_numpy()
+    lo, hi = (1 - level) / 2, 1 - (1 - level) / 2
+    return {"gap": float(np.mean(gap)), "low": float(np.quantile(gap, lo)), "high": float(np.quantile(gap, hi)),
+            "p_not_more_robust": float(np.mean(gap <= 0))}
+
+
+def consistency(predictions: pd.DataFrame, paraphrases: pd.DataFrame, testset: str, source: str) -> pd.DataFrame:
+    """Per system: how often the prediction on a paraphrase equals the prediction on its original item.
+
+    ``paraphrases`` maps a paraphrase ``id`` to its ``source_id``. Matched within replicate (same seed/fold), then
+    averaged. Report it next to accuracy: a model that is consistently wrong is 100% consistent.
+    """
+    para = predictions[predictions["testset"] == testset].merge(paraphrases[["id", "source_id"]], on="id")
+    orig = predictions[predictions["testset"] == source][["system", "replicate", "id", "pred"]]
+    both = para.merge(orig, left_on=["system", "replicate", "source_id"], right_on=["system", "replicate", "id"],
+                      suffixes=("", "_orig"))
+    same = (both["pred"] == both["pred_orig"]).groupby([both["system"], both["replicate"]]).mean()
+    return same.groupby(level="system").agg(["mean", "std", "size"]).rename(
+        columns={"mean": "consistency", "std": "replicate_sd", "size": "replicates"}
+    ).reset_index()
