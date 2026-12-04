@@ -1,7 +1,4 @@
-"""Checks for dario/robustness.py on synthetic predictions whose answers are known by construction.
-
-    .venv/bin/python -m pytest dario/test_robustness.py
-"""
+"""Checks for dario/robustness.py on synthetic predictions whose answers are known by construction."""
 
 import importlib.util
 import json

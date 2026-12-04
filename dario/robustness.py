@@ -97,6 +97,21 @@ def to_prompting_pickle(testset: pd.DataFrame, path: Path | str) -> None:
 # --- reading predictions into the long table ---------------------------------------------------------------------
 
 
+def read_runs(run_dir: Path | str, rows) -> pd.DataFrame:
+    """Every ``fold-k.json`` in ``run_dir`` as long rows; ``rows(path, k, records)`` adds system, test set and id."""
+    frames = []
+    for path in sorted(Path(run_dir).glob("fold-*.json")):
+        sample = int(path.stem.split("-")[1])
+        df = rows(path, sample, pd.DataFrame(json.loads(path.read_text())["records"]))
+        if df["label_probs"].notna().all():
+            df[PROB_COLUMNS] = pd.DataFrame(df["label_probs"].tolist(), index=df.index)
+        frames.append(df.assign(replicate=sample))
+    if not frames:
+        raise FileNotFoundError(f"no fold-*.json in {run_dir}")
+    out = pd.concat(frames, ignore_index=True)
+    return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
+
+
 def read_llm_run(run_dir: Path | str, testset: pd.DataFrame, system: str) -> pd.DataFrame:
     """One ``generate_nli.py`` run (its ``fold-*.json`` files) as long rows, matched to ``testset`` by text.
 
@@ -104,35 +119,20 @@ def read_llm_run(run_dir: Path | str, testset: pd.DataFrame, system: str) -> pd.
     ``PROB_COLUMNS`` for confidence analyses; unparseable answers stay as ``INVALID`` and count as errors.
     """
     key = testset.set_index(["premise", "hypothesis"])[["id", "testset"]]
-    frames = []
-    for path in sorted(Path(run_dir).glob("fold-*.json")):
-        records = pd.DataFrame(json.loads(path.read_text())["records"])
+
+    def rows(path: Path, sample: int, records: pd.DataFrame) -> pd.DataFrame:
         df = records.join(key, on=["premise", "hypothesis"], how="inner")
         if len(df) != len(records):
             raise ValueError(f"{path}: {len(records) - len(df)} records do not match the test set by text")
-        if df["label_probs"].notna().all():
-            df[PROB_COLUMNS] = pd.DataFrame(df["label_probs"].tolist(), index=df.index)
-        frames.append(df.assign(system=system, replicate=int(path.stem.split("-")[1])))
-    if not frames:
-        raise FileNotFoundError(f"no fold-*.json in {run_dir}")
-    out = pd.concat(frames, ignore_index=True)
-    return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
+        return df.assign(system=system)
+
+    return read_runs(run_dir, rows)
 
 
 def read_llm_samples(run_dir: Path | str, system: str, testset: str = SAMPLES) -> pd.DataFrame:
     """A prompting run on the Samples (``fold-k.json`` = Sample k) as long rows; Pair ids are Sample and position."""
-    frames = []
-    for path in sorted(Path(run_dir).glob("fold-*.json")):
-        fold = int(path.stem.split("-")[1])
-        df = pd.DataFrame(json.loads(path.read_text())["records"])
-        df = df.assign(system=system, replicate=fold, testset=testset, id=[f"s{fold}-{i}" for i in range(len(df))])
-        if df["label_probs"].notna().all():
-            df[PROB_COLUMNS] = pd.DataFrame(df["label_probs"].tolist(), index=df.index)
-        frames.append(df)
-    if not frames:
-        raise FileNotFoundError(f"no fold-*.json in {run_dir}")
-    out = pd.concat(frames, ignore_index=True)
-    return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
+    return read_runs(run_dir, lambda path, sample, records: records.assign(
+        system=system, testset=testset, id=[f"s{sample}-{i}" for i in range(len(records))]))
 
 
 @dataclass(frozen=True)
@@ -163,7 +163,7 @@ class AdapterConfig:
 
 
 def read_adapter_run(run_dir: Path | str, lora_root: Path | str, testset: pd.DataFrame | None = None) -> pd.DataFrame:
-    """An Adapter run as long rows (on the Samples unless ``testset`` given); replicate = 100 * seed + fold."""
+    """An Adapter run as long rows (on the Samples unless ``testset`` given); replicate = 100 * seed + Sample."""
     first = json.loads(next(Path(run_dir).glob("fold-*.json")).read_text())["settings"]
     meta = json.loads((Path(lora_root) / Path(first["adapter_path"]).parent.name / "meta.json").read_text())
     system = AdapterConfig.from_settings(meta["settings"]).system

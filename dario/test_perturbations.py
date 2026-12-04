@@ -1,12 +1,13 @@
-"""Checks for dario/perturbations.py on hand-made Test sets.
+"""Checks for dario/perturbations.py on hand-made Test sets."""
 
-    uv run pytest dario/test_perturbations.py
-"""
+import json
+import pickle
 
 import pandas as pd
 import pytest
 
 from dario import perturbations as pt
+from dario import robustness as rb
 
 
 @pytest.fixture
@@ -86,11 +87,6 @@ def test_hand_check_sample_is_a_seeded_subset(source):
 
 
 def test_derived_set_round_trips_through_the_readers_and_consistency(source, tmp_path):
-    import json
-    import pickle
-
-    from dario import robustness as rb
-
     pt.write_test_set(pt.paraphrase_set(source, stub_paraphraser), tmp_path)
     para = pd.read_csv(tmp_path / "snli-paraphrase.csv")
     folds = pickle.loads((tmp_path / "snli-paraphrase.pkl").read_bytes())[0]

@@ -5,20 +5,21 @@ from collections import Counter
 import pytest
 
 from prompting import finetune_nli
-from prompting.finetune_nli import training_pairs
+from prompting.finetune_nli import AnswerOnlyData, training_pairs
+from prompting.nli_prompts import build_messages
 
 N_SAMPLES, PER_SAMPLE_CLASS, POOL_PER_CLASS = 5, 2, 25
 
 
 def _fake_world(tmp_path):
-    """Five tiny Samples in an eval pickle, plus a fake SNLI train that contains them, duplicates and unlabeled rows."""
+    """Five tiny Samples in a Samples pickle, plus a fake SNLI train that contains them, duplicates and unlabeled rows."""
     sample_pairs = {}
     sets = {}
     for s in range(N_SAMPLES):
-        fold = [((f"sample premise {s}-{y}-{i}", f"sample hypothesis {s}-{y}-{i}"), y)
-                for y in (0, 1, 2) for i in range(PER_SAMPLE_CLASS)]
-        sets[s] = {"validation": fold, "training": []}
-        sample_pairs.update({pair: y for pair, y in fold})
+        sample = [((f"sample premise {s}-{y}-{i}", f"sample hypothesis {s}-{y}-{i}"), y)
+                  for y in (0, 1, 2) for i in range(PER_SAMPLE_CLASS)]
+        sets[s] = {"validation": sample, "training": []}
+        sample_pairs.update({pair: y for pair, y in sample})
     path = tmp_path / "snli_cv_sets.pkl"
     with open(path, "wb") as f:
         pickle.dump([sets], f)
@@ -38,7 +39,7 @@ def _fake_world(tmp_path):
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     path, samples, snli = _fake_world(tmp_path)
-    monkeypatch.setattr(finetune_nli, "load_dataset", lambda *a, **k: snli)
+    monkeypatch.setattr(finetune_nli, "load_dataset", lambda *args, **kwargs: snli)
     return path, samples
 
 
@@ -78,6 +79,11 @@ def qwen_tokenizer():
         pytest.skip("Qwen2.5-0.5B-Instruct tokenizer not in the local HF cache")
 
 
+def tokens(item, masked: bool) -> list[int]:
+    """Input ids whose label is (``masked``) or is not the ignore index -100."""
+    return [t for t, lab in zip(item["input_ids"], item["labels"], strict=True) if (lab == -100) == masked]
+
+
 TRIPLES = [("A man is playing a guitar.", "A person makes music.", 0),
            ("A man is playing a guitar.", "The man is a professional.", 1),
            ("A man is playing a guitar.", "The man is asleep.", 2)]
@@ -85,9 +91,8 @@ TRIPLES = [("A man is playing a guitar.", "A person makes music.", 0),
 
 @pytest.mark.parametrize("triple", TRIPLES)
 def test_only_the_answer_word_and_end_of_turn_token_carry_loss(qwen_tokenizer, triple):
-    from prompting.finetune_nli import AnswerOnlyData
     item = AnswerOnlyData([triple], qwen_tokenizer)[0]
-    trained = [t for t, lab in zip(item["input_ids"], item["labels"], strict=True) if lab != -100]
+    trained = tokens(item, masked=False)
     assert qwen_tokenizer.decode(trained) == ["Yes", "Maybe", "No"][triple[2]] + "<|im_end|>"
     n = len(trained)
     assert item["labels"][-n:] == item["input_ids"][-n:] == trained
@@ -108,16 +113,13 @@ EXPECTED_PROMPT = (
 
 
 def test_prompt_part_is_the_yesno_expert_zero_shot_evaluation_prompt(qwen_tokenizer):
-    from prompting.finetune_nli import AnswerOnlyData
     item = AnswerOnlyData(TRIPLES[:1], qwen_tokenizer)[0]
-    masked = [t for t, lab in zip(item["input_ids"], item["labels"], strict=True) if lab == -100]
+    masked = tokens(item, masked=True)
     assert qwen_tokenizer.decode(masked) == EXPECTED_PROMPT
 
 
 @pytest.mark.parametrize("triple", TRIPLES)
 def test_prompt_part_matches_what_the_evaluation_script_feeds_the_model(qwen_tokenizer, triple):
-    from prompting.finetune_nli import AnswerOnlyData
-    from prompting.nli_prompts import build_messages
     p, h, _ = triple
     eval_text = qwen_tokenizer.apply_chat_template(build_messages(p, h, "yesno", "expert", demos=(), cot=False),
                                                    add_generation_prompt=True, tokenize=False)
