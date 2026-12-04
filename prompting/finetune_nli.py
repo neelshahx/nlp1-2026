@@ -138,7 +138,7 @@ def main():
     args = TrainingArguments(
         output_dir=os.path.join(out, "checkpoints"), num_train_epochs=a.epochs, max_steps=a.max_steps,
         per_device_train_batch_size=a.batch_size, per_device_eval_batch_size=a.batch_size, learning_rate=a.lr,
-        lr_scheduler_type="linear", warmup_ratio=0.03, bf16=torch.cuda.is_available(),
+        lr_scheduler_type="linear", warmup_steps=0.03, bf16=torch.cuda.is_available(),
         logging_steps=10, eval_strategy="steps", eval_steps=a.eval_every, save_strategy="no",
         report_to="none", remove_unused_columns=False, seed=a.seed, disable_tqdm=True)
     trainer = Trainer(model=model, args=args, train_dataset=train_ds, eval_dataset=heldout_ds,
