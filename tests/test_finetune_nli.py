@@ -87,7 +87,7 @@ TRIPLES = [("A man is playing a guitar.", "A person makes music.", 0),
 def test_only_the_answer_word_and_end_of_turn_token_carry_loss(qwen_tokenizer, triple):
     from prompting.finetune_nli import AnswerOnlyData
     item = AnswerOnlyData([triple], qwen_tokenizer)[0]
-    trained = [t for t, lab in zip(item["input_ids"], item["labels"]) if lab != -100]
+    trained = [t for t, lab in zip(item["input_ids"], item["labels"], strict=True) if lab != -100]
     assert qwen_tokenizer.decode(trained) == ["Yes", "Maybe", "No"][triple[2]] + "<|im_end|>"
     n = len(trained)
     assert item["labels"][-n:] == item["input_ids"][-n:] == trained
@@ -110,7 +110,7 @@ EXPECTED_PROMPT = (
 def test_prompt_part_is_the_yesno_expert_zero_shot_evaluation_prompt(qwen_tokenizer):
     from prompting.finetune_nli import AnswerOnlyData
     item = AnswerOnlyData(TRIPLES[:1], qwen_tokenizer)[0]
-    masked = [t for t, lab in zip(item["input_ids"], item["labels"]) if lab == -100]
+    masked = [t for t, lab in zip(item["input_ids"], item["labels"], strict=True) if lab == -100]
     assert qwen_tokenizer.decode(masked) == EXPECTED_PROMPT
 
 
