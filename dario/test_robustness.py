@@ -3,13 +3,19 @@
     .venv/bin/python -m pytest dario/test_robustness.py
 """
 
+import importlib.util
 import json
+import pickle
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.metrics import f1_score
 
 from dario import robustness as rb
+
+PROBS = ["p_entailment", "p_neutral", "p_contradiction"]
 
 
 def table(system: str, testset: str, n: int, n_right: int, replicates: int = 1) -> pd.DataFrame:
@@ -61,8 +67,6 @@ def test_invalid_counts_as_wrong():
 
 
 def test_macro_f1_matches_sklearn():
-    from sklearn.metrics import f1_score
-
     rng = np.random.default_rng(0)
     y, p = rng.integers(0, 3, 200), rng.integers(-1, 3, 200)
     assert rb.macro_f1(y, p) == pytest.approx(f1_score(y, p, labels=[0, 1, 2], average="macro", zero_division=0))
@@ -94,8 +98,6 @@ def test_llm_reader_matches_by_text(tmp_path):
 
 
 def test_prompting_pickle_roundtrip(tmp_path):
-    import pickle
-
     testset = pd.DataFrame({"id": ["a"], "premise": ["P"], "hypothesis": ["H"], "label": [1], "testset": "t"})
     rb.to_prompting_pickle(testset, tmp_path / "t.pkl")
     sets = pickle.loads((tmp_path / "t.pkl").read_bytes())[0]
@@ -142,12 +144,12 @@ def test_adapter_reader_names_system_and_makes_seeds_replicates(tmp_path):
 def scored(top: list[float], right: list[bool], system: str = "llm", testset: str = "snli-dev") -> pd.DataFrame:
     """Rows whose top Label probability is ``top[i]`` on the predicted Label; ``right[i]`` says if that is gold."""
     rows = []
-    for i, (p, ok) in enumerate(zip(top, right)):
+    for i, (p, ok) in enumerate(zip(top, right, strict=True)):
         label, pred = i % 3, i % 3 if ok else (i + 1) % 3
         probs = [(1 - p) / 2] * 3
         probs[pred] = p
         rows.append({"system": system, "replicate": 0, "testset": testset, "id": f"{testset}-{i}", "label": label,
-                     "pred": pred, **dict(zip(["p_entailment", "p_neutral", "p_contradiction"], probs))})
+                     "pred": pred, **dict(zip(PROBS, probs, strict=True))})
     return pd.DataFrame(rows)
 
 
@@ -194,3 +196,30 @@ def test_samples_reader_gives_one_replicate_per_sample(tmp_path):
     assert out["replicate"].tolist() == [0, 1] and out["id"].nunique() == 2
     assert out["p_contradiction"].tolist() == pytest.approx([0.1, 0.6])
     assert rb.selective_summary(out, threshold=0.65)["coverage"].item() == pytest.approx(0.5)
+
+
+def test_abstention_renormalises_label_probabilities_before_thresholding():
+    df = scored([0.9, 0.8], [True, False])
+    df[PROBS] = df[PROBS] / 2  # first-answer-token mass: the three Labels sum to 0.5
+    out = rb.selective_summary(df, threshold=0.85).iloc[0]
+    assert out["coverage"] == pytest.approx(0.5) and out["accuracy"] == pytest.approx(1.0)
+
+
+def abstention_figure():
+    path = Path(__file__).resolve().parents[1] / "results/slides/abstention_figure.py"
+    spec = importlib.util.spec_from_file_location("abstention_figure", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_abstention_cli_is_off_by_default_and_thresholds_with_abstain(tmp_path, capsys):
+    records = [{"premise": f"P{i}", "hypothesis": "H", "label": 0, "pred": pred, "label_probs": probs}
+               for i, (pred, probs) in enumerate([(0, [0.45, 0.025, 0.025]), (1, [0.1, 0.3, 0.1])])]
+    (tmp_path / "fold-0.json").write_text(json.dumps({"records": records}))
+    figure = abstention_figure()
+    figure.main(["--run", str(tmp_path), "--out", str(tmp_path / "fig.png")])
+    assert "coverage=1.000 accuracy=0.500" in capsys.readouterr().out
+    figure.main(["--run", str(tmp_path), "--out", str(tmp_path / "fig.png"), "--abstain", "0.8"])
+    assert "coverage=0.500 accuracy=1.000" in capsys.readouterr().out
+    assert (tmp_path / "fig.png").exists()

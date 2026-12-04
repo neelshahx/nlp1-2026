@@ -320,11 +320,7 @@ def supports_abstention(df: pd.DataFrame) -> bool:
 
 
 def selective_summary(predictions: pd.DataFrame, threshold: float | None = None) -> pd.DataFrame:
-    """Per (system, test set): Coverage and accuracy on answered Pairs; ``threshold=None`` turns Abstention off.
-
-    A Pair is answered when its top Label probability is >= ``threshold``. Both are averaged over replicates
-    (``accuracy_sd`` is their spread); Systems without Label probabilities get NaN when Abstention is on.
-    """
+    """Per (System, Test set): Coverage and accuracy on Pairs whose top renormalised Label probability >= threshold."""
     rows = []
     for (system, testset), df in predictions.groupby(["system", "testset"]):
         supported = supports_abstention(df)
@@ -333,7 +329,8 @@ def selective_summary(predictions: pd.DataFrame, threshold: float | None = None)
             for _, rep in df.groupby("replicate"):
                 answered = np.ones(len(rep), dtype=bool)
                 if threshold is not None:
-                    answered = rep[PROB_COLUMNS].to_numpy().max(axis=1) >= threshold
+                    probs = rep[PROB_COLUMNS].to_numpy()
+                    answered = (probs / probs.sum(axis=1, keepdims=True)).max(axis=1) >= threshold
                 right = (rep["pred"] == rep["label"]).to_numpy()
                 covs.append(answered.mean())
                 accs.append(right[answered].mean() if answered.any() else np.nan)
