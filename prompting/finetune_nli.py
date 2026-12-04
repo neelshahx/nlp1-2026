@@ -105,7 +105,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--eval_path", default="data/snli_cv_sets.pkl")
     ap.add_argument("--output_dir", default="lora")
-    ap.add_argument("--wandb_project", default="nlp1-p3", help="'' to disable Weights & Biases logging")
+    ap.add_argument("--wandb_project", default="neel-shah-uva/nlp1-project3", help="entity/project; '' disables wandb")
     ap.add_argument("--print_name", action="store_true", help="print '<model_name> <run name>' and exit (for sbatch)")
     a = ap.parse_args()
     if a.print_name:
@@ -137,7 +137,7 @@ def main():
           f"excluded {n_excluded} evaluation pairs")
 
     if a.wandb_project:
-        os.environ["WANDB_PROJECT"] = a.wandb_project
+        os.environ["WANDB_ENTITY"], os.environ["WANDB_PROJECT"] = a.wandb_project.split("/")
     args = TrainingArguments(
         run_name=name,
         output_dir=os.path.join(out, "checkpoints"), num_train_epochs=a.epochs, max_steps=a.max_steps,
