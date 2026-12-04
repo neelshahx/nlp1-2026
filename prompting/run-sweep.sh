@@ -1,7 +1,7 @@
 #!/bin/bash
 # Submits the experiments in three stages. Run from the folder containing generate_nli.py.
 
-S="sbatch generate-nli.sh"
+S="sbatch generate-nli.sh ${MODEL:+--model_name $MODEL}"  # MODEL=llama-1b-instruct bash run-sweep.sh ...
 STAGE=$1
 
 case "$STAGE" in
