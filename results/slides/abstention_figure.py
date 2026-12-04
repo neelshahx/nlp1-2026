@@ -12,7 +12,7 @@ from dario import robustness as rb
 
 RUN = "prompting/predictions/snli/qwen-0.5b-instruct_yesno_expert_k0_score_seed0"
 OUT = "results/slides/figures/abstention_samples.png"
-A, GREY = "#2b6cb0", "#a0aec0"
+BLUE, GREY = "#2b6cb0", "#a0aec0"
 MARKED = (0.6, 0.8, 0.9)
 
 
@@ -24,16 +24,16 @@ def plot(preds, out: str) -> None:
     off = rb.selective_summary(preds).iloc[0]
     fig, ax = plt.subplots(figsize=(6.4, 4))
     ax.fill_between(curve.coverage, curve.accuracy - curve.accuracy_sd, curve.accuracy + curve.accuracy_sd,
-                    color=A, alpha=.15, lw=0)
-    ax.plot(curve.coverage, curve.accuracy, color=A, lw=2, label="Qwen-0.5B, Yes / Maybe / No, expert")
+                    color=BLUE, alpha=.15, lw=0)
+    ax.plot(curve.coverage, curve.accuracy, color=BLUE, lw=2, label="Qwen-0.5B, Yes / Maybe / No, expert")
     for t in MARKED:
         r = curve[np.isclose(curve.threshold.astype(float), t)]
         if r.empty:
             continue
         r = r.iloc[0]
-        ax.plot(r.coverage, r.accuracy, "o", color=A)
+        ax.plot(r.coverage, r.accuracy, "o", color=BLUE)
         ax.annotate(f"threshold {t:.1f}", (r.coverage, r.accuracy), textcoords="offset points", xytext=(6, -14),
-                    fontsize=10, color=A)
+                    fontsize=10, color=BLUE)
     ax.axhline(off.accuracy, color=GREY, lw=1, ls="--", label="no Abstention")
     ax.plot(off.coverage, off.accuracy, "o", color=GREY)
     ax.set(xlabel="Coverage (share of Pairs answered)", ylabel="accuracy on answered Pairs", xlim=(1.02, 0))

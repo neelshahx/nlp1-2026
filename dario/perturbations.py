@@ -40,7 +40,7 @@ def tautology_set(source: pd.DataFrame, name: str = "snli-tautology") -> pd.Data
 
 
 def paraphrase_set(source: pd.DataFrame, paraphrase: Paraphraser, name: str = "snli-paraphrase") -> pd.DataFrame:
-    """Paraphrase Test set: every source hypothesis rewritten by `paraphrase` (one batched call)."""
+    """Paraphrase Test set: every source hypothesis paraphrased by `paraphrase` (one batched call)."""
     return derive(source, name, paraphrase(list(source["hypothesis"])))
 
 
@@ -118,8 +118,8 @@ class T5Paraphraser:
         out = []
         for start in range(0, len(hypotheses), self.batch_size):
             batch = hypotheses[start:start + self.batch_size]
-            prompts = [f"paraphrase: {h}" for h in batch]
-            enc = self.tokenizer(prompts, return_tensors="pt", padding=True).to(self.device)
+            inputs = [f"paraphrase: {h}" for h in batch]
+            enc = self.tokenizer(inputs, return_tensors="pt", padding=True).to(self.device)
             with torch.no_grad():
                 ids = self.model.generate(**enc, num_beams=self.num_beams, num_return_sequences=self.num_beams,
                                           max_new_tokens=self.max_new_tokens)

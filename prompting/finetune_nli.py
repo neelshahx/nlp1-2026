@@ -12,8 +12,8 @@ from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, set_seed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nli_prompts import FRAMINGS, build_messages  # noqa: E402
 from generate_nli import MODEL_IDS  # noqa: E402
+from nli_prompts import FRAMINGS, build_messages  # noqa: E402
 
 FRAMING, INSTRUCTION = "yesno", "expert"
 TARGETS = {
@@ -30,7 +30,7 @@ def training_pairs(eval_path, n_train, n_heldout, seed):
     snli = load_dataset("stanfordnlp/snli", split="train")
     by_label = {0: [], 1: [], 2: []}
     seen = set()
-    for p, h, y in zip(snli["premise"], snli["hypothesis"], snli["label"]):
+    for p, h, y in zip(snli["premise"], snli["hypothesis"], snli["label"], strict=True):
         if y not in by_label or (p, h) in excluded or (p, h) in seen:
             continue
         seen.add((p, h))

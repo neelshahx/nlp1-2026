@@ -1,11 +1,4 @@
-"""Build the Perturbation Test sets from snli-dev (only the hypothesis changes; ids link back via source_id).
-
-    uv run python dario/make_perturbation_sets.py tautology              # CPU, instant
-    uv run python dario/make_perturbation_sets.py paraphrase [--model M]  # GPU: runs the T5 paraphraser
-
-Writes dario/robustness_sets/<testset>.csv (+ source_id) and .pkl, like make_robustness_sets.py. The paraphrase
-command also prints the share of words changed and writes <testset>-handcheck.csv (seeded sample, blank verdict).
-"""
+"""Build the Perturbation Test sets from snli-dev (only the hypothesis changes; ids link back via source_id)."""
 
 import argparse
 import sys
@@ -25,9 +18,17 @@ from dario.perturbations import (  # noqa: E402
     write_test_set,
 )
 
+USAGE = """
+    uv run python dario/make_perturbation_sets.py tautology              # CPU, instant
+    uv run python dario/make_perturbation_sets.py paraphrase [--model M]  # GPU: runs the T5 paraphraser
+
+Writes dario/robustness_sets/<testset>.csv (+ source_id) and .pkl, like make_robustness_sets.py. The paraphrase
+command also prints the share of words changed and writes <testset>-handcheck.csv (seeded sample, blank verdict).
+"""
+
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__ + USAGE, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("kind", choices=["tautology", "paraphrase"])
     ap.add_argument("--source", type=Path, default=Path("dario/robustness_sets/snli-dev.csv"))
     ap.add_argument("--out", type=Path, default=Path("dario/robustness_sets"))
