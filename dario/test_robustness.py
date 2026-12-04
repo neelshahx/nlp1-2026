@@ -103,11 +103,11 @@ def test_prompting_pickle_roundtrip(tmp_path):
 
 
 def write_adapter(root, model="qwen-0.5b-instruct", r=16, targets="all", n_train=1000, seed=0, max_steps=-1,
-                  **meta):
+                  lr=2e-4, epochs=1.0, lora_alpha=None, **meta):
     """A hand-made ``finetune_nli.py`` output directory; returns its run name."""
-    run = f"{model}_r{r}_a{2 * r}_{targets}_n{n_train}_lr0.0002_e1.0_seed{seed}"
-    settings = {"model_name": model, "r": r, "targets": targets, "n_train": n_train, "seed": seed,
-                "max_steps": max_steps}
+    run = f"{model}_r{r}_a{lora_alpha or 2 * r}_{targets}_n{n_train}_lr{lr}_e{epochs}_seed{seed}"
+    settings = {"model_name": model, "r": r, "lora_alpha": lora_alpha, "targets": targets, "n_train": n_train,
+                "lr": lr, "epochs": epochs, "max_steps": max_steps, "seed": seed}
     (root / run).mkdir(parents=True)
     (root / run / "meta.json").write_text(json.dumps({"settings": settings, "run": run} | meta))
     return run
@@ -132,7 +132,7 @@ def test_adapter_reader_names_system_and_makes_seeds_replicates(tmp_path):
         run = write_adapter(lora, r=4, targets="attn", n_train=10000, seed=seed)
         pred_dir = write_adapter_predictions(tmp_path / "pred", run, folds)
         out = rb.read_adapter_run(pred_dir, lora)
-        assert set(out["system"]) == {"qwen-0.5b-instruct-lora-r4-attn-n10000"}
+        assert set(out["system"]) == {"qwen-0.5b-instruct-lora-r4-a8-attn-n10000-lr0.0002-e1.0"}
         assert set(out["testset"]) == {rb.SAMPLES} and out["replicate"].nunique() == 2  # one per Sample
         if seed == 0:
             first = out

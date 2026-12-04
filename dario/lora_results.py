@@ -1,24 +1,28 @@
-"""Slide 3 tables (rank x training Pairs accuracy grid, cost table) and the Adapter loss figure.
-
-    uv run python -m dario.lora_results [--baseline prompting/predictions/snli/<prompted run>] [--loss_runs <run> ...]
-"""
+"""Slide 3 tables (rank x training Pairs accuracy grid, cost table) and the Adapter loss figure."""
 
 import argparse
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from dario.robustness import SAMPLES, adapter_system, read_adapter_run, read_llm_samples
+from dario.robustness import SAMPLES, AdapterConfig, read_adapter_run, read_llm_samples
 
 MISSING = "[ ]"
 SBU_PER_GPU_HOUR = 128  # one A100 slice on Snellius
+RESOURCES = ["trainable_params", "total_params", "peak_gpu_mem_gb", "train_seconds"]
 
 
-def num(x: float) -> str:
+def short(x: float) -> str:
     """Accuracy-style number without the leading zero (.770)."""
     return f"{x:.3f}".replace("0.", ".", 1)
+
+
+def show(template: str, *values: float) -> str:
+    """``template`` filled with ``values``, or the placeholder when any is missing."""
+    return MISSING if any(pd.isna(v) for v in values) else template.format(*values)
 
 
 def accuracy(predictions: pd.DataFrame, system: str, testset: str = SAMPLES) -> str:
@@ -27,7 +31,7 @@ def accuracy(predictions: pd.DataFrame, system: str, testset: str = SAMPLES) -> 
     if df.empty:
         return MISSING
     accs = (df["pred"] == df["label"]).groupby(df["replicate"]).mean()
-    return num(accs.mean()) if len(accs) < 2 else f"{num(accs.mean())} ± {num(accs.std(ddof=1))}"
+    return short(accs.mean()) if len(accs) < 2 else f"{short(accs.mean())} ± {short(accs.std(ddof=1))}"
 
 
 def markdown(header: list[str], rows: list[list[str]]) -> str:
@@ -37,49 +41,48 @@ def markdown(header: list[str], rows: list[list[str]]) -> str:
 
 
 def accuracy_grid(
-    predictions: pd.DataFrame, model: str, targets: str = "all", ranks=(4, 16, 64), pairs=(1000, 10000, 50000),
+    predictions: pd.DataFrame, adapters: pd.DataFrame, ranks=(4, 16, 64), pairs=(1000, 10000, 50000),
     testset: str = SAMPLES,
 ) -> str:
-    """Rank x training Pairs grid of Adapter accuracy, as on slide 3."""
+    """Rank x training Pairs grid of accuracy for ``adapters`` runs that differ only in rank and training Pairs."""
+    def cell(r: int, n: int) -> str:
+        systems = adapters.loc[(adapters["r"] == r) & (adapters["n_train"] == n), "system"].unique()
+        if len(systems) > 1:
+            raise ValueError(f"r={r}, n_train={n}: several Systems in one cell: {list(systems)}")
+        return accuracy(predictions, systems[0], testset) if len(systems) else MISSING
+
     header = ["Rank r"] + [f"{n // 1000}k pairs" for n in pairs]
-    rows = [[str(r)] + [accuracy(predictions, adapter_system({"model_name": model, "r": r, "targets": targets,
-                                                               "n_train": n}), testset) for n in pairs]
-            for r in ranks]
-    return markdown(header, rows)
+    return markdown(header, [[str(r)] + [cell(r, n) for n in pairs] for r in ranks])
 
 
 def read_adapters(lora_root: Path | str) -> pd.DataFrame:
-    """One row per Adapter run (``<lora_root>/<run>/meta.json``): System, seed and recorded resources."""
+    """One row per Adapter run (``<lora_root>/<run>/meta.json``): System, config, seed and recorded resources."""
     rows = []
     for path in sorted(Path(lora_root).glob("*/meta.json")):
         meta = json.loads(path.read_text())
-        rows.append({"system": adapter_system(meta["settings"]), "seed": meta["settings"]["seed"], "run": meta["run"],
-                     "trainable_params": meta.get("trainable_params"), "total_params": meta.get("total_params"),
-                     "peak_gpu_mem_gb": meta.get("peak_gpu_mem_gb"), "train_seconds": meta.get("train_seconds")})
-    columns = ["system", "seed", "run", "trainable_params", "total_params", "peak_gpu_mem_gb", "train_seconds"]
-    return pd.DataFrame(rows, columns=columns).astype({c: float for c in columns[3:]})
+        config = AdapterConfig.from_settings(meta["settings"])
+        rows.append({"system": config.system, **asdict(config), "seed": meta["settings"]["seed"], "run": meta["run"],
+                     **{c: meta.get(c) for c in RESOURCES}})
+    columns = ["system", *AdapterConfig.__dataclass_fields__, "seed", "run", *RESOURCES]
+    return pd.DataFrame(rows, columns=columns).astype({c: float for c in RESOURCES})
 
 
-def cost_row(adapters: pd.DataFrame, predictions: pd.DataFrame, system: str) -> list[str]:
-    """Trained params, peak GPU memory, train time and SBU (means over seeds) and accuracy for one System."""
-    acc = accuracy(predictions, system)
-    if "-lora-" not in system:
-        return [system, "0", MISSING, "0", "0", acc]
-    runs = adapters[adapters["system"] == system]
-    m = runs.mean(numeric_only=True)
-    params = (f"{m['trainable_params'] / 1e6:.2f}M ({100 * m['trainable_params'] / m['total_params']:.2f}%)"
-              if pd.notna(m.get("trainable_params")) else MISSING)
-    mem = f"{m['peak_gpu_mem_gb']:.1f} GB" if pd.notna(m.get("peak_gpu_mem_gb")) else MISSING
-    secs = m.get("train_seconds")
-    time = f"{secs / 60:.0f} min" if pd.notna(secs) else MISSING
-    sbu = f"{secs / 3600 * SBU_PER_GPU_HOUR:.1f}" if pd.notna(secs) else MISSING
-    return [system, params, mem, time, sbu, acc]
+def adapter_cost_row(runs: pd.DataFrame, predictions: pd.DataFrame, system: str) -> list[str]:
+    """Trained params, peak GPU memory, train time and training SBU (means over seeds) and accuracy for one System."""
+    m = runs[RESOURCES].mean()
+    secs = m["train_seconds"]
+    return [system,
+            show("{:.2f}M ({:.2f}%)", m["trainable_params"] / 1e6, 100 * m["trainable_params"] / m["total_params"]),
+            show("{:.1f} GB", m["peak_gpu_mem_gb"]), show("{:.0f} min", secs / 60),
+            show("{:.1f}", secs / 3600 * SBU_PER_GPU_HOUR), accuracy(predictions, system)]
 
 
-def cost_table(adapters: pd.DataFrame, predictions: pd.DataFrame, systems: list[str]) -> str:
-    """Per-System cost table for slide 3; SBU = training hours x 128, per training run."""
-    header = ["System", "Trained params", "Peak GPU memory", "Train time", "SBU", "Accuracy"]
-    return markdown(header, [cost_row(adapters, predictions, s) for s in systems])
+def cost_table(adapters: pd.DataFrame, predictions: pd.DataFrame, baselines: list[str]) -> str:
+    """Per-System cost table for slide 3: prompted ``baselines`` first, then every Adapter System in ``adapters``."""
+    header = ["System", "Trained params", "Peak GPU memory", "Train time", "training SBU", "Accuracy"]
+    rows = [[s, "0", MISSING, "0", "0", accuracy(predictions, s)] for s in baselines]
+    rows += [adapter_cost_row(runs, predictions, s) for s, runs in adapters.groupby("system", sort=True)]
+    return markdown(header, rows)
 
 
 def plot_losses(lora_root: Path | str, runs: list[str]) -> plt.Figure:
@@ -102,32 +105,36 @@ def plot_losses(lora_root: Path | str, runs: list[str]) -> plt.Figure:
 
 def main(argv: list[str] | None = None) -> None:
     """Print slide 3's tables for every Adapter run found and save the loss figure."""
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        description="uv run python -m dario.lora_results [--baseline prompting/predictions/snli/<prompted run>] "
+                    "[--loss_runs <run> ...]")
     ap.add_argument("--predictions", default="prompting/predictions/snli")
     ap.add_argument("--lora", default="prompting/lora")
     ap.add_argument("--baseline", nargs="*", default=[], help="prompted run directories (System = directory name)")
     ap.add_argument("--loss_runs", nargs="*", default=None, help="default: every seed-0 rank-16, 10k-Pair run")
     ap.add_argument("--figure", default="results/slides/figures/lora_loss.png")
-    a = ap.parse_args(argv)
+    args = ap.parse_args(argv)
 
-    frames = [read_llm_samples(d, Path(d).name) for d in a.baseline]
-    frames += [read_adapter_run(d, a.lora) for d in sorted(Path(a.predictions).glob("*-lora-*"))]
+    frames = [read_llm_samples(d, Path(d).name) for d in args.baseline]
+    frames += [read_adapter_run(d, args.lora) for d in sorted(Path(args.predictions).glob("*-lora-*"))]
     predictions = pd.concat(frames, ignore_index=True)
-    adapters = read_adapters(a.lora)
-    models = sorted({s.split("-lora-")[0] for s in adapters["system"]})
-    for model in models:
-        print(f"\n{model}, all linear layers, mean ± std over seeds x Samples\n")
-        print(accuracy_grid(predictions, model))
-    systems = [Path(d).name for d in a.baseline] + sorted(adapters["system"].unique())
+    adapters = read_adapters(args.lora)
+    fixed = ["model", "targets", "alpha_per_r", "lr", "length"]
+    for (model, targets, alpha_per_r, lr, length), group in adapters.assign(
+            alpha_per_r=adapters["alpha"] / adapters["r"]).groupby(fixed):
+        print(f"\n{model}, targets {targets}, alpha {alpha_per_r:g}r, lr {lr:g}, {length}, "
+              "mean ± std over seeds x Samples\n")
+        print(accuracy_grid(predictions, group))
     print("\nCost per training run (means over seeds)\n")
-    print(cost_table(adapters, predictions, systems))
+    print(cost_table(adapters, predictions, [Path(d).name for d in args.baseline]))
 
-    anchor = adapters[adapters["system"].str.endswith("-lora-r16-all-n10000") & (adapters["seed"] == 0)]
-    runs = a.loss_runs if a.loss_runs is not None else list(anchor["run"])
+    anchor = adapters[(adapters["r"] == 16) & (adapters["targets"] == "all") & (adapters["n_train"] == 10000)
+                      & (adapters["seed"] == 0)]
+    runs = args.loss_runs if args.loss_runs is not None else list(anchor["run"])
     if runs:
-        Path(a.figure).parent.mkdir(parents=True, exist_ok=True)
-        plot_losses(a.lora, runs).savefig(a.figure, dpi=150, bbox_inches="tight")
-        print(f"\nloss figure: {a.figure}")
+        Path(args.figure).parent.mkdir(parents=True, exist_ok=True)
+        plot_losses(args.lora, runs).savefig(args.figure, dpi=150, bbox_inches="tight")
+        print(f"\nloss figure: {args.figure}")
 
 
 if __name__ == "__main__":

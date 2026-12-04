@@ -11,6 +11,7 @@ Test sets (``TESTSET_COLUMNS``): ``snli-dev`` (in-domain reference, never traine
 
 import json
 import pickle
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -134,17 +135,38 @@ def read_llm_samples(run_dir: Path | str, system: str, testset: str = SAMPLES) -
     return out[PREDICTION_COLUMNS + [c for c in PROB_COLUMNS if c in out]]
 
 
-def adapter_system(settings: dict) -> str:
-    """System name of an Adapter from its ``finetune_nli.py`` settings (the seed is a replicate, not in the name)."""
-    name = f"{settings['model_name']}-lora-r{settings['r']}-{settings['targets']}-n{settings['n_train']}"
-    return name + (f"-steps{settings['max_steps']}" if settings.get("max_steps", -1) > 0 else "")
+@dataclass(frozen=True)
+class AdapterConfig:
+    """Everything in a ``finetune_nli.py`` run name except the seed: one System per distinct config."""
+
+    model: str
+    r: int
+    alpha: int
+    targets: str
+    n_train: int
+    lr: float
+    length: str
+
+    @classmethod
+    def from_settings(cls, settings: dict) -> "AdapterConfig":
+        """The config of a ``finetune_nli.py`` run from its saved settings."""
+        steps = settings["max_steps"]
+        return cls(model=settings["model_name"], r=settings["r"], alpha=settings["lora_alpha"] or 2 * settings["r"],
+                   targets=settings["targets"], n_train=settings["n_train"], lr=settings["lr"],
+                   length=f"steps{steps}" if steps > 0 else f"e{settings['epochs']}")
+
+    @property
+    def system(self) -> str:
+        """Readable System name."""
+        return (f"{self.model}-lora-r{self.r}-a{self.alpha}-{self.targets}-n{self.n_train}-lr{self.lr:g}"
+                f"-{self.length}")
 
 
 def read_adapter_run(run_dir: Path | str, lora_root: Path | str, testset: pd.DataFrame | None = None) -> pd.DataFrame:
     """An Adapter run as long rows (on the Samples unless ``testset`` given); replicate = 100 * seed + fold."""
     first = json.loads(next(Path(run_dir).glob("fold-*.json")).read_text())["settings"]
     meta = json.loads((Path(lora_root) / Path(first["adapter_path"]).parent.name / "meta.json").read_text())
-    system = adapter_system(meta["settings"])
+    system = AdapterConfig.from_settings(meta["settings"]).system
     out = read_llm_samples(run_dir, system) if testset is None else read_llm_run(run_dir, testset, system)
     return out.assign(replicate=100 * meta["settings"]["seed"] + out["replicate"])
 
