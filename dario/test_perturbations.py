@@ -54,6 +54,12 @@ def test_paraphrase_set_rejects_a_model_returning_the_wrong_count(source):
         pt.paraphrase_set(source, lambda hs: hs[:2])
 
 
+def test_paraphrase_set_drops_pairs_whose_paraphrases_collide(source):
+    same_premise = pd.concat([source, source.iloc[[0]].assign(id="snli-dev-4", hypothesis="The dog moves.")])
+    out = pt.paraphrase_set(same_premise, lambda hs: ["A dog moves." if "dog" in h else h for h in hs])
+    assert list(out["source_id"]) == ["snli-dev-2", "snli-dev-3"]
+
+
 def test_words_changed_is_the_share_of_source_words_missing_from_the_paraphrase():
     assert pt.words_changed("The dog is moving.", "A dog was moving.") == pytest.approx(0.5)
     assert pt.words_changed("Kids are outside!", "kids are outside") == 0.0

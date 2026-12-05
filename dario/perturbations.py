@@ -40,8 +40,17 @@ def tautology_set(source: pd.DataFrame, name: str = "snli-tautology") -> pd.Data
 
 
 def paraphrase_set(source: pd.DataFrame, paraphrase: Paraphraser, name: str = "snli-paraphrase") -> pd.DataFrame:
-    """Paraphrase Test set: every source hypothesis paraphrased by `paraphrase` (one batched call)."""
-    return derive(source, name, paraphrase(list(source["hypothesis"])))
+    """Paraphrase Test set: every source hypothesis paraphrased by `paraphrase` (one batched call).
+
+    Two hypotheses of one premise can get the same Paraphrase; those Pairs are dropped, as the gold Label is ambiguous.
+    """
+    hypotheses = paraphrase(list(source["hypothesis"]))
+    if len(hypotheses) != len(source):
+        raise ValueError(f"{name}: {len(hypotheses)} hypotheses for {len(source)} Pairs")
+    keep = ~pd.DataFrame({"p": list(source["premise"]), "h": hypotheses}).duplicated(keep=False).to_numpy()
+    if not keep.all():
+        print(f"{name}: dropped {(~keep).sum()} Pairs whose Paraphrases collide")
+    return derive(source[keep], name, [h for h, k in zip(hypotheses, keep) if k])
 
 
 def words(text: str) -> Counter[str]:
