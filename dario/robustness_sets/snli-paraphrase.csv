@@ -1,0 +1,601 @@
+id,premise,hypothesis,label,testset,source_id
+snli-paraphrase:snli-dev-3085,A young man with blond dreadlocks sits on a wall reading a newspaper as a woman and a young girl pass by.,The young man is sleeping while the Mom is taking her daughter to the park.,2,snli-paraphrase,snli-dev-3085
+snli-paraphrase:snli-dev-9748,"A firefighter, in full uniform, looks off into the distance.",This firefighter is engaged in combat.,0,snli-paraphrase,snli-dev-9748
+snli-paraphrase:snli-dev-7043,A man in a staff shirt break-dancing.,A man is dancing to impress other workers.,1,snli-paraphrase,snli-dev-7043
+snli-paraphrase:snli-dev-8975,A man in a beanie doing a bike trick.,The man is consuming alcohol.,2,snli-paraphrase,snli-dev-8975
+snli-paraphrase:snli-dev-8416,A woman with a beautiful dress and matching umbrella is walking down the street carrying a purse on her arm.,She is en route to her workplace.,1,snli-paraphrase,snli-dev-8416
+snli-paraphrase:snli-dev-4278,A girl in a hate with ear flaps and a sweater.,A girl showers in the nude .,2,snli-paraphrase,snli-dev-4278
+snli-paraphrase:snli-dev-7486,A young man sits at a workbench amidst a number of work tools including wire cutters working on what appears to be a large ornate necklace.,The man is of a senior age.,2,snli-paraphrase,snli-dev-7486
+snli-paraphrase:snli-dev-1456,A crowd gathers along the handrail of a boardwalk to watch young men leap into the air on the beach sand.,"At the beach, a group of young men were lying on their stomachs.",2,snli-paraphrase,snli-dev-1456
+snli-paraphrase:snli-dev-6766,A young boy in a red jacket and a child in a blue jacket sitting on the bank next to water.,A duo of boys are in the water.,2,snli-paraphrase,snli-dev-6766
+snli-paraphrase:snli-dev-825,A man and a girl are both looking at something of interest.,A man and girl share a common attraction.,0,snli-paraphrase,snli-dev-825
+snli-paraphrase:snli-dev-9802,A man in a black shirt painting a duplicate copy of another painting hanging in an art gallery.,A man is depicted in a Mona Lisa painting.,1,snli-paraphrase,snli-dev-9802
+snli-paraphrase:snli-dev-5071,A young woman with a ponytail and her back to the camera is taking a picture of what seems to be some sort of procession.,A girl has travelled back in time to photograph the first Macy's Thanksgiving Day parade.,2,snli-paraphrase,snli-dev-5071
+snli-paraphrase:snli-dev-5235,"Two men, two children, and a woman all sitting down near a stand filled with purses.",A group of people are seated together.,0,snli-paraphrase,snli-dev-5235
+snli-paraphrase:snli-dev-3778,"Little girl and older male, holding hands and walking on train tracks.",Father and daughter strolling together.,1,snli-paraphrase,snli-dev-3778
+snli-paraphrase:snli-dev-355,Two boys stand in an ocean as the sun sets.,Boys are standing up.,0,snli-paraphrase,snli-dev-355
+snli-paraphrase:snli-dev-4285,"Two women in a embrace of greetings, one of them is holding flowers and they are greeting each other of a kiss.",A pair of women hollering at each other as they walked down the street.,2,snli-paraphrase,snli-dev-4285
+snli-paraphrase:snli-dev-6592,A woman runs by in the foreground as other competitors stand on the sideline.,"Playing with her cat, a girl .",2,snli-paraphrase,snli-dev-6592
+snli-paraphrase:snli-dev-284,A man wearing a white shirt is playing the drums.,A musical instrument is being played by a man.,0,snli-paraphrase,snli-dev-284
+snli-paraphrase:snli-dev-6437,A skateboarder in the air straddling his upside-down skateboard.,In the air: A skateboarder straddling his upside down skateboard .,0,snli-paraphrase,snli-dev-6437
+snli-paraphrase:snli-dev-6718,The baby in a blue jean hat and sunglasses looks at the camera while being held.,"Holding the camera, the baby in a blue jean hat and sunglasses gazes at the camera after being called by his mother.",1,snli-paraphrase,snli-dev-6718
+snli-paraphrase:snli-dev-2663,"A cowboy clown wearing a shirt with Tax on it, red suspenders, and a white cowboy hat talks into a wireless microphone.",A wireless microphone is being used to communicate with a cowboy clown wearing a bowler hat.,2,snli-paraphrase,snli-dev-2663
+snli-paraphrase:snli-dev-58,An Indian woman is washing and cleaning dirty laundry at a lake and in the background is a kid who appears to have jumped into the lake.,The laundry of an Indian woman is being emptied into the machine.,2,snli-paraphrase,snli-dev-58
+snli-paraphrase:snli-dev-7883,A toddler is playing with colorful plastic building toys.,A humorous figure of speech.,1,snli-paraphrase,snli-dev-7883
+snli-paraphrase:snli-dev-9636,Rival female basketball teams are playing a game in front of an audience at an indoor arena.,Two women basketball teams are vying for victory.,0,snli-paraphrase,snli-dev-9636
+snli-paraphrase:snli-dev-6142,An older woman carrying two pails on a sunny day.,The elderly woman is dancing.,2,snli-paraphrase,snli-dev-6142
+snli-paraphrase:snli-dev-1751,Several people wait to checkout inside a store with a warehouse looking ceiling.,A large crowd of people is waiting in a store.,0,snli-paraphrase,snli-dev-1751
+snli-paraphrase:snli-dev-3757,Two entertainers on a stage performing acrobatic moves.,A pair of entertainers are acrobaticating in front of a never-before-seen audience.,1,snli-paraphrase,snli-dev-3757
+snli-paraphrase:snli-dev-8931,"Two men dressed in identical white jackets with green numbers and logo are studying something on a cellphone with great interest, while other men, identically dressed and standing in a group with these two, are interested in something to their right.",A bike race is being supported by three men wearing short sleeved shirts.,2,snli-paraphrase,snli-dev-8931
+snli-paraphrase:snli-dev-6439,A little red-haired boy runs down a grassy hill followed behind by two girls.,A walk up a hill with an adult ginger inside.,2,snli-paraphrase,snli-dev-6439
+snli-paraphrase:snli-dev-567,"Two women stand on a beach and perform stretches or yoga together, facing towards the water and away from the camera.",Two individuals are running on a path that traverses a tunnel.,2,snli-paraphrase,snli-dev-567
+snli-paraphrase:snli-dev-6493,A child rests on her mother lap exhausted from a day of sun and fun at the beach.,The child was on a trip.,1,snli-paraphrase,snli-dev-6493
+snli-paraphrase:snli-dev-1730,"At a little league baseball game, an umpire calls ""safe"" as a player crosses home.",A footballer scores a touchdown on the football field.,2,snli-paraphrase,snli-dev-1730
+snli-paraphrase:snli-dev-2003,The guys in white shirts horse around near a park.,Two men donning long sleeve white shirts show affection towards each other.,1,snli-paraphrase,snli-dev-2003
+snli-paraphrase:snli-dev-2881,A puppet show consisting of humans standing on tall sticks.,The workings of the puppet shows.,0,snli-paraphrase,snli-dev-2881
+snli-paraphrase:snli-dev-9416,A young woman with colorful clothes on.,She wears a bright outfit.,0,snli-paraphrase,snli-dev-9416
+snli-paraphrase:snli-dev-2691,A girl prepares herself for the swim meet.,The girls are sleeping at home.,2,snli-paraphrase,snli-dev-2691
+snli-paraphrase:snli-dev-4567,A band performing on the corner of the street.,The band is playing in the open air.,0,snli-paraphrase,snli-dev-4567
+snli-paraphrase:snli-dev-9077,A young man is using gloves to control a device with wires in it.,The remote control of an RC car is being operated by a young man wearing a glove.,1,snli-paraphrase,snli-dev-9077
+snli-paraphrase:snli-dev-2118,A woman is tugging on a white sheet and laughing,The woman is in the process of changing the sheets on her bed.,1,snli-paraphrase,snli-dev-2118
+snli-paraphrase:snli-dev-2537,Two woman are walking up to a brightly painted fire hydrant.,Two females are walking.,0,snli-paraphrase,snli-dev-2537
+snli-paraphrase:snli-dev-8769,man wearing a harmonica playing the guitar and singing,A distinguished musician with exceptional talents.,1,snli-paraphrase,snli-dev-8769
+snli-paraphrase:snli-dev-6841,A man in a blue jacket riding a bike,A yellow bike is being driven by a man.,1,snli-paraphrase,snli-dev-6841
+snli-paraphrase:snli-dev-4037,Young girls are running along in a park.,"In a park, a group of female competitors compete against each other in a race.",1,snli-paraphrase,snli-dev-4037
+snli-paraphrase:snli-dev-9262,"Two men sitting on horses one wearing a cowboy hat, the other in a baseball cap, with a big tree behind them.",Two men are riding a steed.,0,snli-paraphrase,snli-dev-9262
+snli-paraphrase:snli-dev-9057,"A young girl wearing a blue, flowered, spaghetti strap dress is eating marshmallows on a stick while sitting in a bucket of water.",A nonchalant girl entertains herself by playing near a water container.,1,snli-paraphrase,snli-dev-9057
+snli-paraphrase:snli-dev-7229,"Two young men sitting at the end of a long table eating; there are 3 plates full of food, two glasses with a yellow colored drink and a small orange case on the table.",A small orange utensil is placed on the table.,0,snli-paraphrase,snli-dev-7229
+snli-paraphrase:snli-dev-7687,Three adult bystanders and one child looking up toward the sky while standing on the sidewalk.,The skydiver is being observed by a child and his three aunts in the air.,1,snli-paraphrase,snli-dev-7687
+snli-paraphrase:snli-dev-3002,images are missing images are missing images are missing images are missing images are missing images are missing,There are no photographs available.,0,snli-paraphrase,snli-dev-3002
+snli-paraphrase:snli-dev-9809,Three young indian children play wiffle ball.,Three kids are weeping.,2,snli-paraphrase,snli-dev-9809
+snli-paraphrase:snli-dev-8322,"Eight women in bright dresses, embracing themselves, dance on stage while looking up at the camera.",They are individuals who perform as ballerinas.,1,snli-paraphrase,snli-dev-8322
+snli-paraphrase:snli-dev-75,A man in a white t-shirt takes a picture in the middle of the street with two public buses in the background.,A white shirt is being donned by a male.,0,snli-paraphrase,snli-dev-75
+snli-paraphrase:snli-dev-7888,"An African Boy Is Looking Out From A Wooden Enclosure, He Is Wearing A Chain Necklace.","Waiting for their captivity, the African boys peer through the wooden bars.",1,snli-paraphrase,snli-dev-7888
+snli-paraphrase:snli-dev-9408,Two elderly people are walking down the street on a sunny day.,The senior citizens are strolling outside.,0,snli-paraphrase,snli-dev-9408
+snli-paraphrase:snli-dev-3037,a snowboarder jumps over a barrel.,A snowboarder jumps to safety.,0,snli-paraphrase,snli-dev-3037
+snli-paraphrase:snli-dev-6089,A man in a suit and tie and a woman with luggage join others in waiting in the London Underground.,A couple is making their way to London to see their friends.,1,snli-paraphrase,snli-dev-6089
+snli-paraphrase:snli-dev-709,A black dog jumps over an obstacle.,A canine leaping off a wall.,1,snli-paraphrase,snli-dev-709
+snli-paraphrase:snli-dev-1623,"A man performs in an outdoor space, with a lot of onlookers.",Magic is being performed by the man.,1,snli-paraphrase,snli-dev-1623
+snli-paraphrase:snli-dev-2158,A woman playing with her cats while taking pictures.,A female individual is occupied with her feline companions.,0,snli-paraphrase,snli-dev-2158
+snli-paraphrase:snli-dev-7992,A boy in sandals is looking at a camera in a busy street.,"On his couch, a boy is enjoying himself by playing nintendo.",2,snli-paraphrase,snli-dev-7992
+snli-paraphrase:snli-dev-5998,"Dozens of street performers in fuchsia, red, yellow and black outfits are dancing and singing along a city street.",Silent mummers were taking place in the park.,2,snli-paraphrase,snli-dev-5998
+snli-paraphrase:snli-dev-918,Two older men standing in front of a store of sorts.,Two young male individuals engage in baseball games.,2,snli-paraphrase,snli-dev-918
+snli-paraphrase:snli-dev-4435,People cheer as a bicyclist rides his bike off a ramp,People are in hysterics as an athlete executes stunts.,0,snli-paraphrase,snli-dev-4435
+snli-paraphrase:snli-dev-5128,A man in a green shirt and black hat is smoothing concrete.,The sidewalk of a renowned thoroughfare is being resurfaced by someone.,1,snli-paraphrase,snli-dev-5128
+snli-paraphrase:snli-dev-5459,A man in a red sweater holds a child on top of his shoulders.,The man is sporting sunglasses.,1,snli-paraphrase,snli-dev-5459
+snli-paraphrase:snli-dev-8955,A man is playing with a baby on a deck.,A man cuddles with a canine companion.,2,snli-paraphrase,snli-dev-8955
+snli-paraphrase:snli-dev-8697,A smiling child is standing behind a tree.,A hotdog is being consumed by a man.,2,snli-paraphrase,snli-dev-8697
+snli-paraphrase:snli-dev-9669,A man and a woman are out walking their dogs.,A man and a woman are enjoying a walk with their dogs.,1,snli-paraphrase,snli-dev-9669
+snli-paraphrase:snli-dev-2982,A man playing a unique violin while looking up at the ceiling.,The man sits on the lap of Santa .,2,snli-paraphrase,snli-dev-2982
+snli-paraphrase:snli-dev-7852,A boy in dark blue clothes is kneeling while holding a toy.,The boy is savoring a pie.,2,snli-paraphrase,snli-dev-7852
+snli-paraphrase:snli-dev-7462,"There are four US military soldiers in this photo, only two have their faces in the picture, there is a pack of cigarettes by one of their boots, they appear to be fixing a motorcycle.",A group of men repairing a motorcyle.,0,snli-paraphrase,snli-dev-7462
+snli-paraphrase:snli-dev-1657,A young child is washing his hands with soap in the kitchen.,"In the kitchen, a child washes his hands before having dinner.",1,snli-paraphrase,snli-dev-1657
+snli-paraphrase:snli-dev-4957,"A smiling young girl with blond-hair, blue eyes, and a pink shirt, is holding a yellow flower towards the viewer outside.",A young girl with blonde hair and a cheerful smile on her face.,0,snli-paraphrase,snli-dev-4957
+snli-paraphrase:snli-dev-103,A view of the back of a woman having a beverage.,The lady indulges in a drink of water.,0,snli-paraphrase,snli-dev-103
+snli-paraphrase:snli-dev-8562,Young girl playing with chocolate milk powder.,The girl is a grandparent.,2,snli-paraphrase,snli-dev-8562
+snli-paraphrase:snli-dev-8809,A pedestrian adjusting shoes and accessories.,The person walking is modifying their footwear and accessories.,0,snli-paraphrase,snli-dev-8809
+snli-paraphrase:snli-dev-3719,A chef is giving a sample of food to a customer.,A chef demonstrates his expertise by presenting a sample.,1,snli-paraphrase,snli-dev-3719
+snli-paraphrase:snli-dev-1988,A child in winter gear is hiding inside a cave made of snow while it is snowing.,"A snowy cave is where a child is hiding from his friends, dressed in layers.",1,snli-paraphrase,snli-dev-1988
+snli-paraphrase:snli-dev-82,Women and children sitting outside in the shade while a group of younger children sitting inside in the shade.,The woman is on a run.,2,snli-paraphrase,snli-dev-82
+snli-paraphrase:snli-dev-1956,women in a hat a making selling goods.,"In a bar, a female individual is seen drinking beer.",2,snli-paraphrase,snli-dev-1956
+snli-paraphrase:snli-dev-3341,Young girl sitting on bleachers.,There is a girl who is cheering.,2,snli-paraphrase,snli-dev-3341
+snli-paraphrase:snli-dev-5238,Person doing a trick on a skateboard in a skate park while people watch.,leg presses at the local gym.,2,snli-paraphrase,snli-dev-5238
+snli-paraphrase:snli-dev-1756,"Many people are in a cafeteria or restaurant, there are two workers wearing white and black who are taking their orders.",A restaurant gets set up for a hectic day.,1,snli-paraphrase,snli-dev-1756
+snli-paraphrase:snli-dev-1586,People working digging a hole.,A hole is being dug by people outside.,0,snli-paraphrase,snli-dev-1586
+snli-paraphrase:snli-dev-3289,The elaborate Jesus shrine is being carried in a parade.,A bhudda shrine is being raised by a group of people.,2,snli-paraphrase,snli-dev-3289
+snli-paraphrase:snli-dev-4257,A group of Asian children are gathered around in a circle listening to an older male in a white shirt.,A story about the lion king is being told to Asian children by a male speaker.,1,snli-paraphrase,snli-dev-4257
+snli-paraphrase:snli-dev-5711,A man in a blue shirt and red hat is looking at a torch.,A man is dressed in clothing.,0,snli-paraphrase,snli-dev-5711
+snli-paraphrase:snli-dev-9524,Two men stand in an electric outdoor lift.,Two men are pictured outside in this picture.,0,snli-paraphrase,snli-dev-9524
+snli-paraphrase:snli-dev-1934,A well dressed man and woman wearing floral dress dancing.,The attire of the man is impeccably presented.,0,snli-paraphrase,snli-dev-1934
+snli-paraphrase:snli-dev-2723,Two boys in a field kicking a soccer ball.,Humans are moving in a physically active manner.,0,snli-paraphrase,snli-dev-2723
+snli-paraphrase:snli-dev-4267,A skater performs a stunt off a cement wall covered in graffiti.,A skater demonstrating their skating prowess.,0,snli-paraphrase,snli-dev-4267
+snli-paraphrase:snli-dev-8524,A man standing in a stairwell with a green strip on the wall.,The sidewalk is being swarmed by a man.,2,snli-paraphrase,snli-dev-8524
+snli-paraphrase:snli-dev-2048,A man with a dark shirt and light shorts is standing next to a person wearing a light shirt on a sidewalk.,"In a cafe, two men are seen standing.",2,snli-paraphrase,snli-dev-2048
+snli-paraphrase:snli-dev-2157,A woman playing with her cats while taking pictures.,A lady is having fun with her dolls.,2,snli-paraphrase,snli-dev-2157
+snli-paraphrase:snli-dev-2954,Two people watch TV from over a white ledge.,There are two people watching sports on TV.,1,snli-paraphrase,snli-dev-2954
+snli-paraphrase:snli-dev-1511,A young dark-haired woman crouches on the banks of a river while washing dishes.,A man shaves his hair.,2,snli-paraphrase,snli-dev-1511
+snli-paraphrase:snli-dev-6937,"People sitting down, walking around and, taking pictures outside of a building.",People are capturing images of all sorts of things.,1,snli-paraphrase,snli-dev-6937
+snli-paraphrase:snli-dev-7833,A little child is looking towards someone while their head is in a painting designed like a bean.,"At an art museum, a man is seen lifting a child who fell.",2,snli-paraphrase,snli-dev-7833
+snli-paraphrase:snli-dev-8503,man in white shirt and striped shorts playing organ being observed by man wearing yellow shirt,"In front of a person, a person dressed in clothing is performing a specific action.",0,snli-paraphrase,snli-dev-8503
+snli-paraphrase:snli-dev-8753,A group of kids sitting around a table while another person holds a circle blocking out light.,The kids are engaged in a game of card.,1,snli-paraphrase,snli-dev-8753
+snli-paraphrase:snli-dev-1477,a woman applies makeup to a woman in black.,The woman is wearing black makeup on her.,0,snli-paraphrase,snli-dev-1477
+snli-paraphrase:snli-dev-7982,Two elderly men having a conversation.,A pair of older men in a conversation.,0,snli-paraphrase,snli-dev-7982
+snli-paraphrase:snli-dev-9009,Two dogs playing on snow covered ground,Both dogs have a brown coat.,1,snli-paraphrase,snli-dev-9009
+snli-paraphrase:snli-dev-90,A little boy in a blue shirt holding a toy.,A boy dressed in red lighting things on fire.,2,snli-paraphrase,snli-dev-90
+snli-paraphrase:snli-dev-2137,these two ladies are reading a sign while shading themselves from the sun with their umbrellas.,A duo of females decipher a sign for directions.,1,snli-paraphrase,snli-dev-2137
+snli-paraphrase:snli-dev-8007,A lady wearing a red and white polka dot swim cap is swimming in a pool.,A woman engages in swimming activities in a pool.,0,snli-paraphrase,snli-dev-8007
+snli-paraphrase:snli-dev-2076,A group of people are gathered in the woods around trees and a ladder.,Individuals congregated in woodlands.,0,snli-paraphrase,snli-dev-2076
+snli-paraphrase:snli-dev-5354,A woman sitting down working with what looks like a kite.,A lady is positioned by the fountain.,2,snli-paraphrase,snli-dev-5354
+snli-paraphrase:snli-dev-6127,"A person wearing sunglasses, a visor, and a British flag is carrying 6 Heineken bottles.",Running naked and drunk with a flag across a field during a soccer match.,2,snli-paraphrase,snli-dev-6127
+snli-paraphrase:snli-dev-6953,A man in a kitchen leaning over a table sharpening a knife.,A man polishes his footwear.,2,snli-paraphrase,snli-dev-6953
+snli-paraphrase:snli-dev-5209,People are pulling a big green tractor.,The tractor is small and red in appearance.,2,snli-paraphrase,snli-dev-5209
+snli-paraphrase:snli-dev-1549,"A man walking in a crowd, draped in a Canadian flag.",A man walks through the football stadium while wearing a Canadian flag.,1,snli-paraphrase,snli-dev-1549
+snli-paraphrase:snli-dev-9495,A dog gnawing on a bone.,A dog stumbled upon a bone.,1,snli-paraphrase,snli-dev-9495
+snli-paraphrase:snli-dev-3136,A woman with a red and white piece of clothing draped over her arm rides a pink cruiser-style bicycle down a boardwalk.,A woman rides a bike to bask in the sunset on the beach.,1,snli-paraphrase,snli-dev-3136
+snli-paraphrase:snli-dev-9099,A man with a checkered shirt on is giving a powerpoint presentation to people.,The man is engaged in a conversation.,0,snli-paraphrase,snli-dev-9099
+snli-paraphrase:snli-dev-8668,A young boy wearing blue shorts is splashing is a blue kiddie pool.,The young male is attired in shorts that are red.,2,snli-paraphrase,snli-dev-8668
+snli-paraphrase:snli-dev-4999,A boy in an innertube in the pool splashing and smiling.,A young boy frolicking in the pool.,0,snli-paraphrase,snli-dev-4999
+snli-paraphrase:snli-dev-1688,A young girl in a pretty pink and white blouse and shorts is participating in a soccer game with other children.,"Running towards the camera, a girl kicks a soccer ball away from other children.",1,snli-paraphrase,snli-dev-1688
+snli-paraphrase:snli-dev-4176,young female in striped shirt holding baby boy with red striped outfit,A girl carrying a fruit basket .,2,snli-paraphrase,snli-dev-4176
+snli-paraphrase:snli-dev-8052,A person floating on a river near a metropolitan area.,A man dangling on a river in the middle of a city .,1,snli-paraphrase,snli-dev-8052
+snli-paraphrase:snli-dev-5320,Two men in a black in red vehicle on the beach.,The car is unoccupied.,2,snli-paraphrase,snli-dev-5320
+snli-paraphrase:snli-dev-9207,A brown dog carries a long stick on the green grass.,A stick is carried by a dog through the grass.,0,snli-paraphrase,snli-dev-9207
+snli-paraphrase:snli-dev-4275,A man on a bicycle stops for a rest with his leashed dogs.,The man is accompanied by three dogs.,1,snli-paraphrase,snli-dev-4275
+snli-paraphrase:snli-dev-9690,A boy is outside jumping over a flower bush on a skateboard.,A skateboarder who is a boy.,0,snli-paraphrase,snli-dev-9690
+snli-paraphrase:snli-dev-2144,"A woman, viewed through a window, sits at a restaurant table and puts down a red shopping bag.",A female patron at a food establishment.,0,snli-paraphrase,snli-dev-2144
+snli-paraphrase:snli-dev-9551,A woman huge a fluffy white dog.,The dog is hefty in stature.,1,snli-paraphrase,snli-dev-9551
+snli-paraphrase:snli-dev-1865,Four people in emergency suits and helmets spray water from behind a cement wall.,Safe and sound: Fire fighters battle a fire behind a cement wall .,1,snli-paraphrase,snli-dev-1865
+snli-paraphrase:snli-dev-2796,A male is placing an order in a deli.,A man procuring ice cream at the cinema.,2,snli-paraphrase,snli-dev-2796
+snli-paraphrase:snli-dev-3456,A woman in orange performs with puppets while a little boy in a monkey costume walks by.,The boy and the woman are observing through a telescope.,2,snli-paraphrase,snli-dev-3456
+snli-paraphrase:snli-dev-5048,A man standing on a boat in a yellow jumpsuit helping another man in a yellow jumpsuit climb up a ladder on a bigger ship.,Two male individuals on jet skis amidst a lake.,2,snli-paraphrase,snli-dev-5048
+snli-paraphrase:snli-dev-578,A man is walking away from tents with the word Camden on them.,The tents are devoid of any written content.,2,snli-paraphrase,snli-dev-578
+snli-paraphrase:snli-dev-1219,An older man looks over a younger man wielding an ax chopping wood in a fall setting.,A tree in Central Park was torn down by men for their own personal use.,1,snli-paraphrase,snli-dev-1219
+snli-paraphrase:snli-dev-1642,A fisherman with his friend is setting up his pole.,"For the first time in decades, two brothers were caught fishing together.",1,snli-paraphrase,snli-dev-1642
+snli-paraphrase:snli-dev-9446,A dog runs through the woods near a cottage.,The dog is roosting on the floor.,2,snli-paraphrase,snli-dev-9446
+snli-paraphrase:snli-dev-6728,"A man at the beach, building a sand castle.",A man is carrying buckets and a shovel.,1,snli-paraphrase,snli-dev-6728
+snli-paraphrase:snli-dev-1743,A young man in jogging slacks is checking information on his mobile devise while listening to something on a crowded commuter rail car.,The young man is observing his mobile phone.,0,snli-paraphrase,snli-dev-1743
+snli-paraphrase:snli-dev-8194,An old man wrapped in a gray cloth sitting against a wall.,"Due to poor health, an elderly man must lie down in bed.",2,snli-paraphrase,snli-dev-8194
+snli-paraphrase:snli-dev-902,"A man and a woman are jumping in midair and holding hands, a cloudy sky in the background.",The man and woman are in a marital relationship.,1,snli-paraphrase,snli-dev-902
+snli-paraphrase:snli-dev-8289,There are three ladies dress in blue stand cheering.,A group of women are in attendance at a football match.,1,snli-paraphrase,snli-dev-8289
+snli-paraphrase:snli-dev-5750,girl with helmet riding a brown horse,The girl is dressed in boots that are tall.,1,snli-paraphrase,snli-dev-5750
+snli-paraphrase:snli-dev-3899,A boy in a red shirt with arms outstretched on the side of hill.,"On a hillside, a girl is singing.",2,snli-paraphrase,snli-dev-3899
+snli-paraphrase:snli-dev-6715,A man on stage wearing a red shirt is zipping up his pants.,A shirt-clad man is seen on stage tucking into his pants.,0,snli-paraphrase,snli-dev-6715
+snli-paraphrase:snli-dev-7805,Two men holding their mouths open.,A pair of slobbery men.,2,snli-paraphrase,snli-dev-7805
+snli-paraphrase:snli-dev-7975,A woman in a purple dress talks on her cellphone and a man reads a book as a two-story bus passes by outside their window.,A lady converses on her cellular device.,0,snli-paraphrase,snli-dev-7975
+snli-paraphrase:snli-dev-3546,A man in jeans and a white shirt is standing near a rock formation with his back to the camera.,"A man sits atop a rock formation, taking in the view.",1,snli-paraphrase,snli-dev-3546
+snli-paraphrase:snli-dev-649,A girl is using an apple laptop with her headphones in her ears.,"At her Dell Window 7 computer, the girl communicated with her friend via speaker phone.",2,snli-paraphrase,snli-dev-649
+snli-paraphrase:snli-dev-9672,City workers in bright yellow and green safety suits haul a stack of traffic cones through the snow and past the tree trunk.,"Under a tree, the city workers are taking a break.",2,snli-paraphrase,snli-dev-9672
+snli-paraphrase:snli-dev-6314,Here is a picture of a woman and her husband in their car smiling and waving.,A woman and her husband are captured in a car with a smile on their faces.,0,snli-paraphrase,snli-dev-6314
+snli-paraphrase:snli-dev-800,The woman is holding up the line with the fish that she caught in the lake with her bamboo fishing pole.,The fish is of a very large size.,1,snli-paraphrase,snli-dev-800
+snli-paraphrase:snli-dev-2070,Four people dine at a restaurant.,Sleeping people are present at the motel.,2,snli-paraphrase,snli-dev-2070
+snli-paraphrase:snli-dev-5113,A mom is taking a picture with her two small daughters.,A family photo is being taken with Mom.,0,snli-paraphrase,snli-dev-5113
+snli-paraphrase:snli-dev-1436,A group of people in white uniforms doing a show in the middle of the street.,People are dressed in white uniforms.,0,snli-paraphrase,snli-dev-1436
+snli-paraphrase:snli-dev-3279,Two construction workers complete a task near the ground while a third worker looks on.,A supervisor observes the completion of a task by two men.,1,snli-paraphrase,snli-dev-3279
+snli-paraphrase:snli-dev-3803,A man tries to get himself into shape on a treadmill.,"Outside, there was a female.",2,snli-paraphrase,snli-dev-3803
+snli-paraphrase:snli-dev-1422,Man wearing a mask of an old man.,A man donning a green mask.,1,snli-paraphrase,snli-dev-1422
+snli-paraphrase:snli-dev-9498,A girl in sunglasses smiles.,A girl wearing sunglasses with a smile on her face.,0,snli-paraphrase,snli-dev-9498
+snli-paraphrase:snli-dev-8202,A little boy in a bathrobe sits on a bench near the shower in a bathroom.,The bench is chilly.,1,snli-paraphrase,snli-dev-8202
+snli-paraphrase:snli-dev-3174,The man and woman are both smiling.,A man and a woman are in close proximity.,1,snli-paraphrase,snli-dev-3174
+snli-paraphrase:snli-dev-7915,A woman with red dyed hair standing and walking with her purse among a group of seated people.,The woman is moving away from the group of people who are seated.,0,snli-paraphrase,snli-dev-7915
+snli-paraphrase:snli-dev-7604,"A young man dressed in a black t-shirt, blue jeans and a blue baseball cap performs a skateboarding trick on a granite bench in front of a pharmacy building.",The bench in front of a pharmacy is utilized by a skater as part of his routine.,0,snli-paraphrase,snli-dev-7604
+snli-paraphrase:snli-dev-4019,A little girl is sitting on a bench in a park.,"In a park, there is a young girl.",0,snli-paraphrase,snli-dev-4019
+snli-paraphrase:snli-dev-9102,"A couple dancing alfresco dressed in turquoise tops, the lady is held up in the air with her hands stretched upwards.",Individuals engaged in dancing.,0,snli-paraphrase,snli-dev-9102
+snli-paraphrase:snli-dev-6770,Interior scene of fairly full tour bus.,A large number of people are on the bus.,0,snli-paraphrase,snli-dev-6770
+snli-paraphrase:snli-dev-4689,An man wearing headphones observes an older man performing his guitar on a public street bench.,A man is listening to rap music while the older man is listening to rock music.,1,snli-paraphrase,snli-dev-4689
+snli-paraphrase:snli-dev-1922,A woman carrying a shopping bag in front of Fisher's Popcorn.,Fisher's popcorn is being purchased by a woman while shopping.,0,snli-paraphrase,snli-dev-1922
+snli-paraphrase:snli-dev-5426,An older man dressed in blue is sitting on the sidewalk surrounded by tools to polish shoes.,His profession was to make pizzas.,2,snli-paraphrase,snli-dev-5426
+snli-paraphrase:snli-dev-7100,A woman in brown boots talks on her cellphone and holds an umbrella.,A bench is where the woman is sleeping.,2,snli-paraphrase,snli-dev-7100
+snli-paraphrase:snli-dev-4205,a blond girl and brunette brown hanging by gymnastic ropes,Volleyball is being played by a group of girls.,2,snli-paraphrase,snli-dev-4205
+snli-paraphrase:snli-dev-2197,A blond woman is holding 2 golf balls while reaching down into a golf hole.,The woman with blonde hair is enjoying a round of golf.,1,snli-paraphrase,snli-dev-2197
+snli-paraphrase:snli-dev-9047,"While drinking a coupe of Red Stripe beers, a man with a gray t-shirt speaks to another man wearing a blue button up shirt.",A man dances while drinking beer with another man.,2,snli-paraphrase,snli-dev-9047
+snli-paraphrase:snli-dev-8890,"A woman dressed in a black sweater, blue jeans, and golden high heel boots is looking a merchandise in a storefront window.",A purse shopping window is being shopped by a woman.,1,snli-paraphrase,snli-dev-8890
+snli-paraphrase:snli-dev-5326,A woman in a red and white jacket riding a bicycle.,A lady on a bustling thoroughfare.,1,snli-paraphrase,snli-dev-5326
+snli-paraphrase:snli-dev-8272,Three young girls are walking hand in hand in a crowd of people.,A female walks alone through her local area.,2,snli-paraphrase,snli-dev-8272
+snli-paraphrase:snli-dev-9833,A man is performing an aerial skateboard trick on a ramp with several other people behind him.,A skateboard-wielding figure performs a trick on a ramp in front of some individuals.,0,snli-paraphrase,snli-dev-9833
+snli-paraphrase:snli-dev-6442,A man is doing a handstand in a park on a sunny day.,A sad man performs a handstand gesture in a park on a bright and sunny day.,1,snli-paraphrase,snli-dev-6442
+snli-paraphrase:snli-dev-4576,"Two people in leather jackets and jeans stand outside large, red, metal doors.","Outside red doors, there are three people sitting.",2,snli-paraphrase,snli-dev-4576
+snli-paraphrase:snli-dev-3048,A Black woman on the street is talking on her cellphone.,The police are being called by a black woman on her cell phone.,1,snli-paraphrase,snli-dev-3048
+snli-paraphrase:snli-dev-6349,"A man in a brown jacket, white shirt, and dark slacks is holding a book with his finger on the page while sitting on a wooden floor, and leaning against a yellow wall with a door on one side and cloths on hangers on the other side.","While resting against the wall, a man pauses from reading his book to reflect on what he just read.",1,snli-paraphrase,snli-dev-6349
+snli-paraphrase:snli-dev-2583,A boy in a blue shirt looks away from the camera as a girl in a pink and orange bathing suit stares into the camera in front of an RV.,"While a girl looks away, a boy gazes at the camera.",2,snli-paraphrase,snli-dev-2583
+snli-paraphrase:snli-dev-3419,Two dogs playing in the snow.,The two dogs are sleeping in close proximity to the fireplace.,2,snli-paraphrase,snli-dev-3419
+snli-paraphrase:snli-dev-33,"Man in a black suit, white shirt and black bowtie playing an instrument with the rest of his symphony surrounding him.",A person dressed in clothing.,0,snli-paraphrase,snli-dev-33
+snli-paraphrase:snli-dev-4458,A man on a bike under a large red umbrella gestures at a group of people.,A man is trying to persuade people to come out of the rain.,1,snli-paraphrase,snli-dev-4458
+snli-paraphrase:snli-dev-7700,A little girl with brown hair is blowing the petals off of a flower.,Sleep is the preferred state for a little girl.,2,snli-paraphrase,snli-dev-7700
+snli-paraphrase:snli-dev-8506,A man in a black shirt is standing behind a blue SUV.,A red minivan is situated beside a woman.,2,snli-paraphrase,snli-dev-8506
+snli-paraphrase:snli-dev-7249,Three people are standing on a pier between two boats.,A boat is about to be boarded by them.,1,snli-paraphrase,snli-dev-7249
+snli-paraphrase:snli-dev-4499,A young boy showing off a orange and white striped costume with a orange and white joker hat.,The boy is flying on his unicorn and eating a taco.,2,snli-paraphrase,snli-dev-4499
+snli-paraphrase:snli-dev-9648,A woman sits on a bed and puts on her red socks.,"On a bed, a woman is seen taking off her socks.",2,snli-paraphrase,snli-dev-9648
+snli-paraphrase:snli-dev-4352,Boy on a skateboard in midair at a skate park,A skater who is a boy.,0,snli-paraphrase,snli-dev-4352
+snli-paraphrase:snli-dev-1412,A man curls up in an orange blanket on the street.,"A man is wrapped in a blanket and outside, he is shivering.",1,snli-paraphrase,snli-dev-1412
+snli-paraphrase:snli-dev-3449,Men and women in swimsuits hangout on rocks above water.,Blue is the color of the bathing suits.,1,snli-paraphrase,snli-dev-3449
+snli-paraphrase:snli-dev-7873,Man standing on a tricycle riding in front of a crowd.,A bike ride is being taken by a man.,0,snli-paraphrase,snli-dev-7873
+snli-paraphrase:snli-dev-2100,"A woman with blond-hair and blue boots walks among a crowd of other pedestrians on a city street, looking up at something.",Lunch is being consumed by a woman in a cafe.,2,snli-paraphrase,snli-dev-2100
+snli-paraphrase:snli-dev-1724,Two girls on an amusement park ride smiling and laughing.,"During the amusement park ride, two girls were seen smiling and laughing.",0,snli-paraphrase,snli-dev-1724
+snli-paraphrase:snli-dev-2524,A young boy playing in a bubble playing in water.,The boy is in the process of taking a bath.,1,snli-paraphrase,snli-dev-2524
+snli-paraphrase:snli-dev-7634,A group of friends stand around at night while one in a brown coat blows bubbles from a blue container.,A group of friends are gathered around.,0,snli-paraphrase,snli-dev-7634
+snli-paraphrase:snli-dev-8341,A girl in a blue shirt leaps into the air.,The girl is leaping.,0,snli-paraphrase,snli-dev-8341
+snli-paraphrase:snli-dev-1927,A young boy chases away two Canadian geese.,The adolescent boy is in the open air.,0,snli-paraphrase,snli-dev-1927
+snli-paraphrase:snli-dev-4859,Several men on stage having a discussion.,They are discussing the preparation of the next performance.,1,snli-paraphrase,snli-dev-4859
+snli-paraphrase:snli-dev-8757,a lone motorcyclist jumping through the air in front of a large crowd.,The individual is on a horse.,2,snli-paraphrase,snli-dev-8757
+snli-paraphrase:snli-dev-664,A man is jumping unto his filthy bed.,The man is filthy.,1,snli-paraphrase,snli-dev-664
+snli-paraphrase:snli-dev-2636,A man is carrying a child while holding a red and blue umbrella.,An umbrella is held by a father carrying his child in case of rain.,1,snli-paraphrase,snli-dev-2636
+snli-paraphrase:snli-dev-7261,A small colorful race car on the track with people in the background in a roped off area.,A compact automobile navigates through the landscape.,0,snli-paraphrase,snli-dev-7261
+snli-paraphrase:snli-dev-6038,A woman is sitting at a desk near to a window that has a huge picture of a hand painted on it.,There are no individuals occupying a single seat.,2,snli-paraphrase,snli-dev-6038
+snli-paraphrase:snli-dev-2014,Someone is taking a brown canoe down to the lake.,Someone is taking a break from work.,1,snli-paraphrase,snli-dev-2014
+snli-paraphrase:snli-dev-2764,A man is sitting beside a bunch of material while sewing.,Sewing on a couch is a man's task.,1,snli-paraphrase,snli-dev-2764
+snli-paraphrase:snli-dev-6135,The girls in the red shirts are doing flips in the air.,Red is the color of choice for girls.,0,snli-paraphrase,snli-dev-6135
+snli-paraphrase:snli-dev-1661,A man is on the side of a mountain and hiking around huge rocks.,"While hiking, the man takes a nap.",2,snli-paraphrase,snli-dev-1661
+snli-paraphrase:snli-dev-1803,A woman in a wheelchair is talking to her friend while surrounded by other people walking in the park.,The woman is donning a beret.,1,snli-paraphrase,snli-dev-1803
+snli-paraphrase:snli-dev-892,A young man in black pants and a gray shirt holds a skateboard with colorful decals upright while sitting on a gray stone block.,The man is taking a break from the skateboarding competition.,1,snli-paraphrase,snli-dev-892
+snli-paraphrase:snli-dev-9803,A man in a black shirt painting a duplicate copy of another painting hanging in an art gallery.,"At the art gallery, the man is posing for a picture.",2,snli-paraphrase,snli-dev-9803
+snli-paraphrase:snli-dev-8937,Chef's working in a kitchen.,"Smoke alarms are heard in the kitchen as flames engulf the chef, leading to him running out of the kitchen.",2,snli-paraphrase,snli-dev-8937
+snli-paraphrase:snli-dev-4536,"Four people work in a green field, two wearing white and two wearing red, with green bushes and trees in the background.",A multitude of individuals are present outside.,0,snli-paraphrase,snli-dev-4536
+snli-paraphrase:snli-dev-3515,They are sitting with clothes on.,People dressed in clothing are seated.,0,snli-paraphrase,snli-dev-3515
+snli-paraphrase:snli-dev-8829,"A blond guitarist, dressed all in black, performs.",A person performs in front of a shrieking crowd of fans.,1,snli-paraphrase,snli-dev-8829
+snli-paraphrase:snli-dev-3724,"The crew shells are passing under marker 7, with the nearest shell in front by a good margin.",A number of shells go past a marker with the number 7 on it.,0,snli-paraphrase,snli-dev-3724
+snli-paraphrase:snli-dev-8107,A bald man in a red shirt and khaki shorts buys something from a woman wearing a visor in a store.,A snack is being purchased by a man dressed in khaki shorts.,1,snli-paraphrase,snli-dev-8107
+snli-paraphrase:snli-dev-4667,"A man wearing a green shirt and a leaf on his head, runs in a race with a bottle of water in his hand and his eyes closed.","The term ""man"" refers to a person who runs a marathon.",1,snli-paraphrase,snli-dev-4667
+snli-paraphrase:snli-dev-9556,An Asian woman mixing cucumbers.,A lady is in the midst of cooking.,0,snli-paraphrase,snli-dev-9556
+snli-paraphrase:snli-dev-3082,A white dog is walking on a rocky hillside.,A dog makes its way through a grassy area.,2,snli-paraphrase,snli-dev-3082
+snli-paraphrase:snli-dev-1942,A man is wearing a hard hat and orange jacket standing in front of a red ladder.,A ladder is positioned in front of a man.,0,snli-paraphrase,snli-dev-1942
+snli-paraphrase:snli-dev-3775,"Six men, all wearing identifying number plaques, are participating in an outdoor race.",A man sits in a chair to print out bib numbers.,2,snli-paraphrase,snli-dev-3775
+snli-paraphrase:snli-dev-2679,"AN older woman appears to read from a children's book in an indoor setting, while a seated gentleman in a service uniform looks on.","In the bathroom mirror, a solitary young woman gazes.",2,snli-paraphrase,snli-dev-2679
+snli-paraphrase:snli-dev-8691,"Performers wearing bright robes, one with a long necklace and some masks.",The people are the subject of a play.,1,snli-paraphrase,snli-dev-8691
+snli-paraphrase:snli-dev-1790,Excavation of the ruins of a ancient temple.,The temple is crowded with people waiting in line.,2,snli-paraphrase,snli-dev-1790
+snli-paraphrase:snli-dev-70,"A taxi SUV drives past an urban construction site, as a man walks down the street in the other direction.","While a man walks calmly in the opposite direction, a taxi SUV rushes to pick up some clients.",1,snli-paraphrase,snli-dev-70
+snli-paraphrase:snli-dev-358,Group yoga class exercising.,a group of people in different positions over a period of time.,1,snli-paraphrase,snli-dev-358
+snli-paraphrase:snli-dev-1471,A crowd of people walking on a pavement at night.,The crowd is running.,2,snli-paraphrase,snli-dev-1471
+snli-paraphrase:snli-dev-7000,People laying in massage chairs,Women engaging in jumping jacks.,2,snli-paraphrase,snli-dev-7000
+snli-paraphrase:snli-dev-6155,A man with dark hair and brown skin is in a dark room with his hands on some equipment.,A hairless man takes part in a street performance.,2,snli-paraphrase,snli-dev-6155
+snli-paraphrase:snli-dev-7256,Attractive military man with weapons and ammunition sitting on top of a netted armed vehicle.,A soldier sits on a weapon-carrying vehicle.,0,snli-paraphrase,snli-dev-7256
+snli-paraphrase:snli-dev-5509,A little girl wearing a tan sundress with a bow in the back holds a bouquet of flowers on the sidewalk.,"On the sidewalk, a girl holds flowers for her mother.",1,snli-paraphrase,snli-dev-5509
+snli-paraphrase:snli-dev-2180,"A man in a yellow outfit, fixing something on the corner of a house.","On the corner of the house, there was a man wearing a yellow outfit repairing something.",0,snli-paraphrase,snli-dev-2180
+snli-paraphrase:snli-dev-4400,A woman in a blue shirt and black workout pants practicing martial arts in front of a house.,A white shirt is being donned by a female.,2,snli-paraphrase,snli-dev-4400
+snli-paraphrase:snli-dev-9032,Two dogs play together on the bed.,Two canines grapple with a sheet on a bed.,0,snli-paraphrase,snli-dev-9032
+snli-paraphrase:snli-dev-2068,A man in a yellow excavator on a construction site.,The peeling process involves peeling the orange.,2,snli-paraphrase,snli-dev-2068
+snli-paraphrase:snli-dev-1871,A sports match is taking place between one team wearing the colors red and white and another team sporting the colors black and blue.,Two teams are declining to compete against each other in the buff.,2,snli-paraphrase,snli-dev-1871
+snli-paraphrase:snli-dev-1719,A horse and rider are in midair as they leap over an obstacle in a wooded area with another photographer snapping pictures.,A donkey leads a person through the desert's sand.,2,snli-paraphrase,snli-dev-1719
+snli-paraphrase:snli-dev-4387,A man in a blue shirt and blue jeans rides a dark brown horse with white feet at the rodeo.,The man is sleeping at home.,2,snli-paraphrase,snli-dev-4387
+snli-paraphrase:snli-dev-8575,People working together to plant flowers.,The garden of a single person is occupied with the cultivation of flowers.,2,snli-paraphrase,snli-dev-8575
+snli-paraphrase:snli-dev-5094,A man standing in front of a chalkboard points at a drawing.,A man draws out a drawing on the chalkboard.,0,snli-paraphrase,snli-dev-5094
+snli-paraphrase:snli-dev-7973,Four motorcycles are racing on a dirt track.,The grnad prix is being attended by them.,1,snli-paraphrase,snli-dev-7973
+snli-paraphrase:snli-dev-53,A man in a black shirt is playing golf outside.,The golfer in the black shirt is in the midst of playing golf.,0,snli-paraphrase,snli-dev-53
+snli-paraphrase:snli-dev-8700,Man biking in half pipe with graffiti on cement.,Half-skinned man riding a bike.,0,snli-paraphrase,snli-dev-8700
+snli-paraphrase:snli-dev-8020,A butterfly costumed girl waves at the crowd.,A group of people is being addressed by a girl.,0,snli-paraphrase,snli-dev-8020
+snli-paraphrase:snli-dev-4186,Male and female ballerinas dancing together and he is holding her slightly in air.,A group of male and female dancers.,0,snli-paraphrase,snli-dev-4186
+snli-paraphrase:snli-dev-4764,"Men in dark clothes and women in dark, decorative skirts are looking at books while another man is standing in front of them holding a circular object.",Individuals examining literary works.,0,snli-paraphrase,snli-dev-4764
+snli-paraphrase:snli-dev-9785,"Two men, one wearing a white hockey jersey and the other a red hockey jersey, playing hockey on an ice rink.",It's a hockey match.,0,snli-paraphrase,snli-dev-9785
+snli-paraphrase:snli-dev-9073,A marching band of kids while at a rodeo.,There exists a group of children.,0,snli-paraphrase,snli-dev-9073
+snli-paraphrase:snli-dev-5616,A little kid is jumping off a brick balcony.,A young boy jumps and falls down from a balcony.,1,snli-paraphrase,snli-dev-5616
+snli-paraphrase:snli-dev-1683,A brown dog is trying to retrive his orange ball that has fallen in a dirt hole.,A toy is being sought after by a dog.,0,snli-paraphrase,snli-dev-1683
+snli-paraphrase:snli-dev-1290,A welder is working outside by some concrete ruble,A person works on a slab of concrete.,1,snli-paraphrase,snli-dev-1290
+snli-paraphrase:snli-dev-9807,Three young indian children play wiffle ball.,Wiffle ball is played by three children.,0,snli-paraphrase,snli-dev-9807
+snli-paraphrase:snli-dev-3319,Here are a bunch of people enjoying dinner and chatting.,The group is enjoying the company dinner.,1,snli-paraphrase,snli-dev-3319
+snli-paraphrase:snli-dev-1575,Several men are sitting around a parking lot.,Tailgating is the behavior of the people.,1,snli-paraphrase,snli-dev-1575
+snli-paraphrase:snli-dev-8653,A child in green winter clothes is holding his or her hand up while two other children look at him or her.,The kids are outside in the frigid temperatures.,1,snli-paraphrase,snli-dev-8653
+snli-paraphrase:snli-dev-8813,A woman in red shorts is writing on a tablet.,A woman is spotted swimming in a pool.,2,snli-paraphrase,snli-dev-8813
+snli-paraphrase:snli-dev-6407,A person walking uphill from a construction zone.,The individual is wearing a helmet.,1,snli-paraphrase,snli-dev-6407
+snli-paraphrase:snli-dev-5259,A man does a jump trick on a bike.,He had just performed a prank on his bike.,0,snli-paraphrase,snli-dev-5259
+snli-paraphrase:snli-dev-9006,"Woman dressed in red holding two fans, one red and one black.",A red-wearing woman holds a red and black fan.,0,snli-paraphrase,snli-dev-9006
+snli-paraphrase:snli-dev-8057,A young boy falls off his skateboard into a pile of brown leaves in the road.,The leaves have a green hue.,2,snli-paraphrase,snli-dev-8057
+snli-paraphrase:snli-dev-3474,A man in a long-sleeved blue shirt and blue jeans has set up some name trains on the ground looking to sell his wares.,A large blue shirt is being donned by a man.,1,snli-paraphrase,snli-dev-3474
+snli-paraphrase:snli-dev-1362,A person is climbing and has nearly reached the sign at the top,An individual climbing over a sign to spray paint it.,1,snli-paraphrase,snli-dev-1362
+snli-paraphrase:snli-dev-8096,An Asian man attempting to repair a green bicycle outdoors while two other Asian men stand by.,The bike is being repaired by the man for his son's use.,1,snli-paraphrase,snli-dev-8096
+snli-paraphrase:snli-dev-8787,A young girl throws sand toward the ocean.,The girl has a strong aversion to the ocean.,1,snli-paraphrase,snli-dev-8787
+snli-paraphrase:snli-dev-6422,A group of people sitting in a grassy area under a pink and white blossoming tree.,A group of individuals are having a picnic.,1,snli-paraphrase,snli-dev-6422
+snli-paraphrase:snli-dev-9382,"From afar, a person walks down a path through a brown field.",A person walks across a meadow in the distance.,0,snli-paraphrase,snli-dev-9382
+snli-paraphrase:snli-dev-6111,Football players square off before a play.,"Outside, there are individuals engaging in a game of football.",0,snli-paraphrase,snli-dev-6111
+snli-paraphrase:snli-dev-7572,A goalie braces himself for the ball that's coming his way.,A player who played in the World Cup.,1,snli-paraphrase,snli-dev-7572
+snli-paraphrase:snli-dev-5405,Group of guys sitting in a circle.,They lack any female companions.,1,snli-paraphrase,snli-dev-5405
+snli-paraphrase:snli-dev-5273,A female dancer does a center leap across a stage.,The woman is seated in the audience.,2,snli-paraphrase,snli-dev-5273
+snli-paraphrase:snli-dev-2214,A man reading the paper at a cafe.,"While drinking coffee, a man reads the paper.",0,snli-paraphrase,snli-dev-2214
+snli-paraphrase:snli-dev-934,a man doing tricks on a motorcycle,A man performs stunts while riding a bike.,0,snli-paraphrase,snli-dev-934
+snli-paraphrase:snli-dev-7536,The black dog is running through water.,The black-haired canine dries in water.,0,snli-paraphrase,snli-dev-7536
+snli-paraphrase:snli-dev-1485,"A young boy in a Cookie Monster t-shirt sits on the ground on a fall day, holding a fallen leaf in his hand as an expression of joy lights up on his face.",Playing in a pile of leaves is a young boy.,0,snli-paraphrase,snli-dev-1485
+snli-paraphrase:snli-dev-4150,A family day at the beach.,"Today, the beach is off-limits to families.",2,snli-paraphrase,snli-dev-4150
+snli-paraphrase:snli-dev-5376,Young boy in swimsuit plays in sprinklers outside,A young boy rinsing off by a pool.,2,snli-paraphrase,snli-dev-5376
+snli-paraphrase:snli-dev-2078,A group of people are gathered in the woods around trees and a ladder.,Individuals slicing down apples.,1,snli-paraphrase,snli-dev-2078
+snli-paraphrase:snli-dev-1622,"A man performs in an outdoor space, with a lot of onlookers.",The man is putting on a show.,0,snli-paraphrase,snli-dev-1622
+snli-paraphrase:snli-dev-653,Several men in protective suits are rolling a man on a gurnee.,"On a gurney, a man is positioned.",0,snli-paraphrase,snli-dev-653
+snli-paraphrase:snli-dev-3276,Group sweeping away leakage while bystanders look on.,A lone solitary person walks through a solitary alley.,2,snli-paraphrase,snli-dev-3276
+snli-paraphrase:snli-dev-2391,Two children run up the street on the sidewalk near the building.,The kids are heading back to their homes.,1,snli-paraphrase,snli-dev-2391
+snli-paraphrase:snli-dev-107,A man with a shopping cart is studying the shelves in a supermarket aisle.,The man is in the process of deciding which cereal to eat.,1,snli-paraphrase,snli-dev-107
+snli-paraphrase:snli-dev-8861,A band of people playing brass instruments is performing outside.,There exist individuals who possess instruments.,0,snli-paraphrase,snli-dev-8861
+snli-paraphrase:snli-dev-4996,A group of men are on scaffolds painting a wall.,The men are involved in the production of paintings.,0,snli-paraphrase,snli-dev-4996
+snli-paraphrase:snli-dev-7881,A toddler is playing with colorful plastic building toys.,There is no one participating in the game.,2,snli-paraphrase,snli-dev-7881
+snli-paraphrase:snli-dev-2979,A group of women are trying to sell their vegetable harvest.,A group of women engage in fishing activities.,2,snli-paraphrase,snli-dev-2979
+snli-paraphrase:snli-dev-4103,A young boy in a black tee-shirt stands on the corner as two men parallel to him are engaged in some activity.,Two men are being sparsed by a boy.,1,snli-paraphrase,snli-dev-4103
+snli-paraphrase:snli-dev-6707,A girl in a white dress dancing in a field.,The girl is taking a break from her activities by swimming in water.,2,snli-paraphrase,snli-dev-6707
+snli-paraphrase:snli-dev-1470,A crowd of people walking on a pavement at night.,It's the night.,0,snli-paraphrase,snli-dev-1470
+snli-paraphrase:snli-dev-5225,A van with writing on it driving in front of a store.,A car making its way down the street.,0,snli-paraphrase,snli-dev-5225
+snli-paraphrase:snli-dev-9793,A man is herding horned cows on a horse.,A herd is being managed by someone who is herding cattle on their ranch.,1,snli-paraphrase,snli-dev-9793
+snli-paraphrase:snli-dev-3787,"The tops of a large number of balloons are visible behind a wall, with a large high rise building in the background.",The balloons have been positioned outside.,0,snli-paraphrase,snli-dev-3787
+snli-paraphrase:snli-dev-4864,A woman with big green glasses writing at a desk outside while looking confused.,A woman is perplexed by her writing abilities.,1,snli-paraphrase,snli-dev-4864
+snli-paraphrase:snli-dev-3225,A man in his skateboard jumping over a grocery cart as his friends in the back watch.,A motorcycle is being driven by the man.,2,snli-paraphrase,snli-dev-3225
+snli-paraphrase:snli-dev-2063,Man relaxing on a bench at the bus stop.,The man lounges on a bench.,0,snli-paraphrase,snli-dev-2063
+snli-paraphrase:snli-dev-9825,Two police officers are sitting on motorcycles in the road.,The law enforcement officials are on standby to conduct an interrogation.,1,snli-paraphrase,snli-dev-9825
+snli-paraphrase:snli-dev-281,A carefully balanced male stands on one foot near a clean ocean beach area.,"In the vicinity of the beach, a man and his wife stand on one foot.",1,snli-paraphrase,snli-dev-281
+snli-paraphrase:snli-dev-3424,"Three Oklahoma Sooners playing football against another team, one of the sooners with the ball in their possession.",A team of bears engages in a game of football.,2,snli-paraphrase,snli-dev-3424
+snli-paraphrase:snli-dev-7869,"A young girl in pink pants and a white top stands watering a group of household plants in her driveway, standing next to the family car.",The plants are being sprayed with pink by a girl to match her pants.,2,snli-paraphrase,snli-dev-7869
+snli-paraphrase:snli-dev-1650,"A young male child, wearing khaki pants and a red striped polo shirt, sitting on a steel slide in a public playground.",A youngster playing in the open air.,1,snli-paraphrase,snli-dev-1650
+snli-paraphrase:snli-dev-8067,Two men in yellow jackets and black pants have medals.,The bravery of these men is undeniable.,1,snli-paraphrase,snli-dev-8067
+snli-paraphrase:snli-dev-5854,A group of construction workers are walking.,The sharks are being devoured by flies.,2,snli-paraphrase,snli-dev-5854
+snli-paraphrase:snli-dev-4062,Man is chopping wood and is about to be pushed over by another person.,Wood is being chopped by a man.,0,snli-paraphrase,snli-dev-4062
+snli-paraphrase:snli-dev-5287,A man cutting a Woman's hair.,A man slapping a woman's hair.,0,snli-paraphrase,snli-dev-5287
+snli-paraphrase:snli-dev-666,A gentlemen dressed in a purple shirt with a red apron selling items to eat at a sport event held during the day in the summer time.,An individual is vending food in a high-end eatery.,2,snli-paraphrase,snli-dev-666
+snli-paraphrase:snli-dev-7775,Two people are walking down the street holding hands in the fall.,A couple is in the process of finding a place to live.,1,snli-paraphrase,snli-dev-7775
+snli-paraphrase:snli-dev-1883,a surfer is riding the waves whilst another surfer sits on his board waiting.,A surfer watches as his friend is devoured by a massive shark.,2,snli-paraphrase,snli-dev-1883
+snli-paraphrase:snli-dev-1088,Women are standing outside,Lunch is being enjoyed by the women in a bistro.,2,snli-paraphrase,snli-dev-1088
+snli-paraphrase:snli-dev-1785,A man in a green shirt is singing karaoke while a young woman with long brownish hair stands by and listens.,A male individual is singing a melody.,0,snli-paraphrase,snli-dev-1785
+snli-paraphrase:snli-dev-430,Two boys are holding red kites with water in the background.,A pair of boys are glued to the screen.,2,snli-paraphrase,snli-dev-430
+snli-paraphrase:snli-dev-2486,A man dressed in yellow rescue gear walks in a field.,The man is on the lookout for someone.,1,snli-paraphrase,snli-dev-2486
+snli-paraphrase:snli-dev-265,A man poses for a photo in front of a Chinese building by jumping.,The man is accompanied by a group of dancers as they dance around the building.,2,snli-paraphrase,snli-dev-265
+snli-paraphrase:snli-dev-7081,A child rides a unicycle while a crowd watches.,A bicycle is being used by a child on a street.,2,snli-paraphrase,snli-dev-7081
+snli-paraphrase:snli-dev-8632,A man rows a small dingy laden with green plants on a river.,A man is swaying with great speed.,1,snli-paraphrase,snli-dev-8632
+snli-paraphrase:snli-dev-8897,"A woman, whose face can only be seen in a mirror, is applying eyeliner in a dimly lit room.","In a room with limited lighting, a woman is wearing eyeliner.",0,snli-paraphrase,snli-dev-8897
+snli-paraphrase:snli-dev-6861,A young blond child wearing only a diaper sits on a large rock at the edge of a body of water while a large black dog stands in the water nearby.,A child wearing diapers sits on a rock while a dog takes a deep breath and ducks in the water.,0,snli-paraphrase,snli-dev-6861
+snli-paraphrase:snli-dev-7890,A woman in a black coat is riding her bike on a street as a man in shorts and a striped top looks at her as he passes her.,A woman is being observed by a man riding on her red bike.,0,snli-paraphrase,snli-dev-7890
+snli-paraphrase:snli-dev-7477,Girl laying atop floating dock.,"On the floor, there is a towel that has been kept warm.",2,snli-paraphrase,snli-dev-7477
+snli-paraphrase:snli-dev-3745,A little boy in green is kicking a soccer ball and 6 boys in referee shirts are following him.,The girls are wearing makeup in the room.,2,snli-paraphrase,snli-dev-3745
+snli-paraphrase:snli-dev-3102,A group of teenagers enjoying cooling off in a fountain of water.,Teenagers playing in a fountain .,0,snli-paraphrase,snli-dev-3102
+snli-paraphrase:snli-dev-9059,"A young girl wearing a blue, flowered, spaghetti strap dress is eating marshmallows on a stick while sitting in a bucket of water.",A girl dressed in a dress eats marshmallows.,0,snli-paraphrase,snli-dev-9059
+snli-paraphrase:snli-dev-2919,A woman with red-hair swings a pillow and laughs.,The trash is being cleared by a woman.,2,snli-paraphrase,snli-dev-2919
+snli-paraphrase:snli-dev-9313,Group of people waiting at the voting booths.,A line of people gathers at a polling station.,0,snli-paraphrase,snli-dev-9313
+snli-paraphrase:snli-dev-2671,Two wrestlers jump in a ring while an official watches.,There are two wrestlers in the ring.,0,snli-paraphrase,snli-dev-2671
+snli-paraphrase:snli-dev-6050,Four female athletes play beach volleyball at the London 2012 Olympics.,"On their way to the Olympics, they were involved in an accident.",2,snli-paraphrase,snli-dev-6050
+snli-paraphrase:snli-dev-2687,"A topless man with tattoos, black pants, and black boots is standing on a platform in front of a mirror.",The roof is where the man is located.,2,snli-paraphrase,snli-dev-2687
+snli-paraphrase:snli-dev-5325,A woman in a red and white jacket riding a bicycle.,The position of a woman sleeping on a chair is indistinguishable from resting on a chair.,2,snli-paraphrase,snli-dev-5325
+snli-paraphrase:snli-dev-9430,Three people are taking a photograph of a young woman sitting in the middle of the street.,A group of hundreds of squirrels are imitating a human photographer's tap dancing for a woman they believe is only a pile of acorns with a wig.,2,snli-paraphrase,snli-dev-9430
+snli-paraphrase:snli-dev-3758,Four men are standing outside near a white truck bed.,Maleficent positioned outside.,0,snli-paraphrase,snli-dev-3758
+snli-paraphrase:snli-dev-681,Taller runner in orange and smaller one in blue run side by side around track in crowded stadium.,A marathon is being run by the duo.,1,snli-paraphrase,snli-dev-681
+snli-paraphrase:snli-dev-931,A man in an orange vest is on the sidewalk playing a guitar and singing while others are walking down the sidewalk.,A man is cooking breakfast in his home while wearing a purple bathrobe.,2,snli-paraphrase,snli-dev-931
+snli-paraphrase:snli-dev-1430,A light brown dog with his tail in the air jumps of a pontoon toward the water.,A cat is leaping through the air.,2,snli-paraphrase,snli-dev-1430
+snli-paraphrase:snli-dev-5087,A train is being worked on buy three men.,The boat is being manned by the men.,2,snli-paraphrase,snli-dev-5087
+snli-paraphrase:snli-dev-4681,"Two professional soccer players compete in a stadium on AstroTurf during a soccer match, and one player is controlling the ball while the other is running after him trying to defend it.",The goal of both players is to control the ball.,0,snli-paraphrase,snli-dev-4681
+snli-paraphrase:snli-dev-5768,in a girls basketball game she is shooting a foul shot,The girl is taking additional pictures along the line.,0,snli-paraphrase,snli-dev-5768
+snli-paraphrase:snli-dev-8525,A man standing in a stairwell with a green strip on the wall.,"In a stairwell, a man is seen standing.",0,snli-paraphrase,snli-dev-8525
+snli-paraphrase:snli-dev-5451,A girl holds onto a rope above the water.,A young lady is floating on water.,0,snli-paraphrase,snli-dev-5451
+snli-paraphrase:snli-dev-1399,Two dancers in azure appear to be performing in an alleyway.,Two dancers are slumbering on the pavement.,2,snli-paraphrase,snli-dev-1399
+snli-paraphrase:snli-dev-1460,"A man with white tennis shoes and an orange jacket, is sitting in a lawn chair.",A woman is seated in a lawn chair.,2,snli-paraphrase,snli-dev-1460
+snli-paraphrase:snli-dev-8743,Young women on a retreat.,Women participating in a yoga retreat.,1,snli-paraphrase,snli-dev-8743
+snli-paraphrase:snli-dev-7902,"A man who appears to be homeless, sitting on the ground with a blue jacket on and a bald spot in the middle of his head.",The man is of a senior age.,1,snli-paraphrase,snli-dev-7902
+snli-paraphrase:snli-dev-8286,Three women and a man interacting on the street.,A group of individuals conversing at a festival.,1,snli-paraphrase,snli-dev-8286
+snli-paraphrase:snli-dev-582,Two women with badges are watching something.,A pair of eyes is on a subject.,0,snli-paraphrase,snli-dev-582
+snli-paraphrase:snli-dev-1203,2 people in blue and purple costumes are looking at each other with a hill in the background.,A pair of individuals gazing at each other.,0,snli-paraphrase,snli-dev-1203
+snli-paraphrase:snli-dev-4110,A young man moving aside to let a young woman pass by.,A man glances at a woman who passes him.,1,snli-paraphrase,snli-dev-4110
+snli-paraphrase:snli-dev-5661,A woman wearing a white shirt and jeans crosses a rope bridge in a wooded area.,A woman in a white shirt and jeans ventures over a rope bridge in a wooded area to meet her husband.,1,snli-paraphrase,snli-dev-5661
+snli-paraphrase:snli-dev-3615,One man is shirtless while the other two men work on construction,A group of three men are making their way to the summit of Mount Everest.,2,snli-paraphrase,snli-dev-3615
+snli-paraphrase:snli-dev-6624,People wait in line at bus stop.,There are already people waiting on the bus.,0,snli-paraphrase,snli-dev-6624
+snli-paraphrase:snli-dev-4183,An elderly man sleeping in a outdoor chair while another woman sits next to him.,"Outside, a man and his wife are enjoying their time together.",1,snli-paraphrase,snli-dev-4183
+snli-paraphrase:snli-dev-3677,Three individuals are wearing tight blue nylon suits with one instructor in all black with a ponytail assisting them with putting on harnesses.,"Outside, three people are dressed in tight blue nylon suits.",1,snli-paraphrase,snli-dev-3677
+snli-paraphrase:snli-dev-9097,A young man in a green sweatshirt holds a young boy with a blue backpack and a yellow sweatshirt in front of a run-down building.,The man is demonstrating to his son his place of origin.,1,snli-paraphrase,snli-dev-9097
+snli-paraphrase:snli-dev-7523,Women and children are walking down a cement dock to board a nearby cruise ship painted red and white.,The females are in the process of boarding a plane.,2,snli-paraphrase,snli-dev-7523
+snli-paraphrase:snli-dev-1568,Two cyclist a man and a woman enjoy a leisurely bike ride on the cobblestone path.,The two riders are positioned outside.,0,snli-paraphrase,snli-dev-1568
+snli-paraphrase:snli-dev-4174,A man without a shirt walking towards a gas station.,A man without a shirt enters a Wendy's.,2,snli-paraphrase,snli-dev-4174
+snli-paraphrase:snli-dev-2160,"A young woman dressed as a princess is waving to others from inside a ride where the carriage is a large replica of the Disney character, Dumbo.",The young lady is lying in bed.,2,snli-paraphrase,snli-dev-2160
+snli-paraphrase:snli-dev-2208,Two dogs shaking themselves dry on the sand.,The ocean is a place where dogs can be found swimming.,2,snli-paraphrase,snli-dev-2208
+snli-paraphrase:snli-dev-7077,A man wearing a black T-shirt and a tan jacket wrapped around his waist pulls a wheeled gray and black bag as he walks next to a building that has large glass windows.,Someone walking outside .,0,snli-paraphrase,snli-dev-7077
+snli-paraphrase:snli-dev-8168,Two people are in the ocean.,A peaceful lake is where the two individuals are situated.,2,snli-paraphrase,snli-dev-8168
+snli-paraphrase:snli-dev-2614,A guy on a waterskiing board is doing a stunt.,The man is executing a stunt.,0,snli-paraphrase,snli-dev-2614
+snli-paraphrase:snli-dev-608,A man is holding a both a sleeping toddler and a sleeping baby on his lap.,A father holds his two children who are sleeping.,1,snli-paraphrase,snli-dev-608
+snli-paraphrase:snli-dev-2284,"There is a woman throwing daggers at a target, which is a carrot.",A female skier is on the slopes.,2,snli-paraphrase,snli-dev-2284
+snli-paraphrase:snli-dev-7739,Very young boy in a green shirt laying face down on a white bed.,The little boy is in the act of bathing.,2,snli-paraphrase,snli-dev-7739
+snli-paraphrase:snli-dev-5884,"A group of people wearing blue shirts, standing in the grass.",naked people sitting around in the grass.,2,snli-paraphrase,snli-dev-5884
+snli-paraphrase:snli-dev-8094,An Asian man attempting to repair a green bicycle outdoors while two other Asian men stand by.,A bicycle is all that and sun.,2,snli-paraphrase,snli-dev-8094
+snli-paraphrase:snli-dev-571,A child holds a football and runs from other children.,There are a number of children .,0,snli-paraphrase,snli-dev-571
+snli-paraphrase:snli-dev-6298,Three boys are standing on the ledge outside of a building.,The number of boys is limited to two.,2,snli-paraphrase,snli-dev-6298
+snli-paraphrase:snli-dev-2661,"A cowboy clown wearing a shirt with Tax on it, red suspenders, and a white cowboy hat talks into a wireless microphone.","During a rodeo, a cowboy clown is recorded speaking into a microphone.",1,snli-paraphrase,snli-dev-2661
+snli-paraphrase:snli-dev-2077,A group of people are gathered in the woods around trees and a ladder.,Collecting coal is a challenging task for miners.,2,snli-paraphrase,snli-dev-2077
+snli-paraphrase:snli-dev-4379,"Two men, one wearing a red shirt and another wearing a blue shirt, are inspecting a small tree while others are at work in the background.",Two jack-o-lanterns converse about how to prune a tree.,1,snli-paraphrase,snli-dev-4379
+snli-paraphrase:snli-dev-4703,"An older man sitting on a bench, on the sidewalk, reading a book.",A girl stands at a bus station.,2,snli-paraphrase,snli-dev-4703
+snli-paraphrase:snli-dev-1781,Two kids begin to make a snowman on a sunny winter day.,A snowman crafted by two penguins.,2,snli-paraphrase,snli-dev-1781
+snli-paraphrase:snli-dev-5144,"A white-haired conductor is standing in front of an orchestra which is also standing, instruments in hand.",The conductor and orchestra are not in a seated position as the crowd is cheering.,1,snli-paraphrase,snli-dev-5144
+snli-paraphrase:snli-dev-2024,Man laying on a platform outside on some rocks.,The man is worn out after running 3 miles.,1,snli-paraphrase,snli-dev-2024
+snli-paraphrase:snli-dev-8319,Race team in black t-shirt service their red and white car.,The car is being worked on by the race team.,0,snli-paraphrase,snli-dev-8319
+snli-paraphrase:snli-dev-1652,A cyclist is performing a jump next to a black advertising banner.,A person engaging in a bicycle jump.,0,snli-paraphrase,snli-dev-1652
+snli-paraphrase:snli-dev-3851,A man playing a banjo near a tree at an outdoor event.,"At an event, the man is demonstrating a musical instrument.",0,snli-paraphrase,snli-dev-3851
+snli-paraphrase:snli-dev-9358,"A man in a blue plaid shirt and blue jeans, wearing a black helmet, pauses to drink water next to a large blue steel corrugated tube.",Water is being drank by the man inside.,1,snli-paraphrase,snli-dev-9358
+snli-paraphrase:snli-dev-3769,A band performing with a girl singing and a guy next to her singing as well while playing the guitar,A musical ensemble is present.,0,snli-paraphrase,snli-dev-3769
+snli-paraphrase:snli-dev-1358,A woman sits in a chair under a tree and plays an acoustic guitar.,"While her husband looks on, a woman plays a country song on her guitar.",1,snli-paraphrase,snli-dev-1358
+snli-paraphrase:snli-dev-595,"Two basketball players in black and white outfits are standing on a basketball court, talking.",The two basketball players are conversing about a forthcoming plan.,1,snli-paraphrase,snli-dev-595
+snli-paraphrase:snli-dev-8646,A person with dark hair is standing on the sidewalk in front of an orange and white truck.,The individual gets behind the wheel of the white truck.,0,snli-paraphrase,snli-dev-8646
+snli-paraphrase:snli-dev-7341,Three girls fell on top of one another and are laughing histerically.,A group of three girls had a laugh while falling on each other due to their clumsiness.,0,snli-paraphrase,snli-dev-7341
+snli-paraphrase:snli-dev-8112,A bulldog is running through a grassy park while people stand in the background.,A bulldog perched on a massive oak tree.,2,snli-paraphrase,snli-dev-8112
+snli-paraphrase:snli-dev-5624,A group of kids are playing on a tire swing.,A duck is being chased by a group of dogs.,2,snli-paraphrase,snli-dev-5624
+snli-paraphrase:snli-dev-3239,Two girls riding an amusement park ride.,"At the zoo, there are two girls.",2,snli-paraphrase,snli-dev-3239
+snli-paraphrase:snli-dev-4052,"Two women behind a net check their cellphones, while two men sitting on a curb chat to each other.","The two women are sleeping, and the two men are driving.",2,snli-paraphrase,snli-dev-4052
+snli-paraphrase:snli-dev-6762,A boy in an orange shirt sells fruit from a street cart.,A young boy engages in the business of selling fruit on his father's street vendor stall.,1,snli-paraphrase,snli-dev-6762
+snli-paraphrase:snli-dev-5691,A little girl plays in the ocean on the beach.,The sand is causing a girl's fear.,1,snli-paraphrase,snli-dev-5691
+snli-paraphrase:snli-dev-3540,A boy falls off of his scooter during an obstacle course.,A boy on a scooter loses his balance and falls off during an obstacle course.,1,snli-paraphrase,snli-dev-3540
+snli-paraphrase:snli-dev-7594,The room full of youths reacts emotionally as they spectate.,A display of children performing in a dance hall.,2,snli-paraphrase,snli-dev-7594
+snli-paraphrase:snli-dev-38,Two women having drinks and smoking cigarettes at the bar.,A group of women celebrate at a bar.,1,snli-paraphrase,snli-dev-38
+snli-paraphrase:snli-dev-1643,A fisherman with his friend is setting up his pole.,Two gentlemen get set to fish.,0,snli-paraphrase,snli-dev-1643
+snli-paraphrase:snli-dev-4649,"Two men, one with a black shirt and the other with a white shirt, are kicking each other without making contact.",A girl is the subject of a heated argument between two men.,1,snli-paraphrase,snli-dev-4649
+snli-paraphrase:snli-dev-7860,A woman in a poky dot jacket jumping in the snow with shopping bags on both of her wrists a city.,A woman donning a jacket is leaping.,0,snli-paraphrase,snli-dev-7860
+snli-paraphrase:snli-dev-4691,A man in a straw hat and another man in a striped shirt who are both drinking from cups and making funny faces.,The men are not consuming any beverage.,2,snli-paraphrase,snli-dev-4691
+snli-paraphrase:snli-dev-2986,A dark-skinned man smoking a cigarette near a green trashcan.,"Standing near the trashcan, the man smoked and stood up.",0,snli-paraphrase,snli-dev-2986
+snli-paraphrase:snli-dev-1630,"Several toddlers in a room with many toys, a yellow lamp, a window, gray carpeting and paintings.",Two giraffes engage in a song exchange.,2,snli-paraphrase,snli-dev-1630
+snli-paraphrase:snli-dev-9234,A group of people walking in a line through the snow toward a mountain.,Individuals jogging.,2,snli-paraphrase,snli-dev-9234
+snli-paraphrase:snli-dev-822,A male soccer player has his foot extended as if he has just kicked the soccer ball while the ball flies through the air.,The man is lying on the recliner.,2,snli-paraphrase,snli-dev-822
+snli-paraphrase:snli-dev-4446,The player from the black team is telling something to the player of the red team.,The two teams are taking a break before the match.,1,snli-paraphrase,snli-dev-4446
+snli-paraphrase:snli-dev-5753,"Elegantly dressed in black, a man and woman embrace in dance.",Two individuals are seated.,2,snli-paraphrase,snli-dev-5753
+snli-paraphrase:snli-dev-5015,Jet flying low over a field with a woman in the field.,A female observes a jet passing by behind her.,1,snli-paraphrase,snli-dev-5015
+snli-paraphrase:snli-dev-2165,A young woman holding a newborn in her arms while still wearing her hospital bracelet laying on a hospital bed.,A baby is being held by a woman.,0,snli-paraphrase,snli-dev-2165
+snli-paraphrase:snli-dev-1464,Three women in festive dresses are dancing in a large city street while a large crowd is behind them holding up a banner.,"In front of people, three men tap dance.",2,snli-paraphrase,snli-dev-1464
+snli-paraphrase:snli-dev-3944,A girl jumping on pavement.,A young lady resting in her bed.,2,snli-paraphrase,snli-dev-3944
+snli-paraphrase:snli-dev-2133,Two boys are swimming underwater in a pool and a girl is swimming in the background.,The picture displays a group of children.,0,snli-paraphrase,snli-dev-2133
+snli-paraphrase:snli-dev-1598,Two men play basketball.,Two individuals are engaged in a game of dodge ball.,2,snli-paraphrase,snli-dev-1598
+snli-paraphrase:snli-dev-5253,Man and a woman walking on the street,"In the street, a man and woman are engaging in intimate acts.",2,snli-paraphrase,snli-dev-5253
+snli-paraphrase:snli-dev-9529,Leaving the amusement park with lots of prizes.,Departing from the amusement park.,0,snli-paraphrase,snli-dev-9529
+snli-paraphrase:snli-dev-9383,"From afar, a person walks down a path through a brown field.",A person is strolling.,1,snli-paraphrase,snli-dev-9383
+snli-paraphrase:snli-dev-7460,Four people are bandaging a head wound.,People are covering an injured head with bandages.,0,snli-paraphrase,snli-dev-7460
+snli-paraphrase:snli-dev-3363,Flaming are shooting from the rear of a race car.,The front of a race car is lit up with flames.,2,snli-paraphrase,snli-dev-3363
+snli-paraphrase:snli-dev-8678,A man wearing a black t-shirt is preparing a meal following directions from a recipe book.,The t-shirt is colored blue.,2,snli-paraphrase,snli-dev-8678
+snli-paraphrase:snli-dev-7958,Backside view of a South America street vendor tending to her upright oven with a second woman looking away.,A photograph depicts a South American street vendor tending to her vehicle from the side.,2,snli-paraphrase,snli-dev-7958
+snli-paraphrase:snli-dev-1882,a surfer is riding the waves whilst another surfer sits on his board waiting.,Surfing is being contested by individuals.,1,snli-paraphrase,snli-dev-1882
+snli-paraphrase:snli-dev-8998,A father with a red shirt and beard is cuddling with his two children in a chair.,The father's decision to drown his two children is a result of his hatred towards his life.,2,snli-paraphrase,snli-dev-8998
+snli-paraphrase:snli-dev-8492,A young child is looking at a commuter train station from the train seat.,The child sits on a train seat .,0,snli-paraphrase,snli-dev-8492
+snli-paraphrase:snli-dev-2560,Row of plastic horses that form a childrens ride with one child riding.,"If a child is married, what happens?",1,snli-paraphrase,snli-dev-2560
+snli-paraphrase:snli-dev-1008,A photographer snaps a midair action shot of a snowboarder.,The aerial shot aims at a snowshoe.,2,snli-paraphrase,snli-dev-1008
+snli-paraphrase:snli-dev-8192,Small boys in sports jerseys play with a yellow ball.,A pee-wee football team practicing.,1,snli-paraphrase,snli-dev-8192
+snli-paraphrase:snli-dev-1465,Three women in festive dresses are dancing in a large city street while a large crowd is behind them holding up a banner.,Protesters witness three women dancing in front of them.,1,snli-paraphrase,snli-dev-1465
+snli-paraphrase:snli-dev-5403,Two men are carrying nets near a pier.,Men strolling by the river's shore.,1,snli-paraphrase,snli-dev-5403
+snli-paraphrase:snli-dev-7300,A large competition sailboat is surrounded by three small boats in the middle of the water.,Four boats are positioned in the center of the water.,0,snli-paraphrase,snli-dev-7300
+snli-paraphrase:snli-dev-2894,a large group of people standing behind a podium on the stairs of a congress building.,A building is frequented by a large number of people.,0,snli-paraphrase,snli-dev-2894
+snli-paraphrase:snli-dev-8294,"Three middle-age women are on a stage, one singing and the other two cheerleading in blue uniforms.",The older females are singing.,1,snli-paraphrase,snli-dev-8294
+snli-paraphrase:snli-dev-2020,Several people wearing foil crowns gathered around a table eating.,Mud soup is being consumed by a group of individuals.,1,snli-paraphrase,snli-dev-2020
+snli-paraphrase:snli-dev-2234,"A man wearing black pants, a black shirt, and an orange hat is using a nail gun to attach tar paper to a roof.",The building he is standing on is of blue hue.,1,snli-paraphrase,snli-dev-2234
+snli-paraphrase:snli-dev-2741,Boy wearing a blue hoodie jumps over a stair railing.,The bench was where the girl sat.,2,snli-paraphrase,snli-dev-2741
+snli-paraphrase:snli-dev-7518,Man observes a wavelength given off by an electronic device.,The man is conducting an experiment.,1,snli-paraphrase,snli-dev-7518
+snli-paraphrase:snli-dev-8705,A maintenance worker walking past a statue.,A worker is seen walking by a statue.,0,snli-paraphrase,snli-dev-8705
+snli-paraphrase:snli-dev-1000,Two people are looking at something in New York City.,A pair observing the city of New York.,1,snli-paraphrase,snli-dev-1000
+snli-paraphrase:snli-dev-1237,"The tiny girl dressed in a butterfly ballet costume, waves her wand near a nutcracker statue.",Ballet is performed by a young girl.,0,snli-paraphrase,snli-dev-1237
+snli-paraphrase:snli-dev-8222,"a child is playing with a green, white and red spinning toy that turning on the ground.","A green, white, and red spinning toy is being played with by a child, and it is rotating on the ground.",0,snli-paraphrase,snli-dev-8222
+snli-paraphrase:snli-dev-5371,A man with a bald head and wearing eyeglasses is carving a turkey.,A large turkey is being sculpted by a man.,1,snli-paraphrase,snli-dev-5371
+snli-paraphrase:snli-dev-9734,An elderly woman wearing sunglasses stands and looks at something.,A senior woman stops to inspect a sales booth.,1,snli-paraphrase,snli-dev-9734
+snli-paraphrase:snli-dev-4383,Two hikers are climbing through a rocky and snowy passage in the mountains.,Two individuals embark on a hike.,0,snli-paraphrase,snli-dev-4383
+snli-paraphrase:snli-dev-7197,A man with a mustache is playing ice hockey with snow in the background.,A frozen lake is where a man can be found.,1,snli-paraphrase,snli-dev-7197
+snli-paraphrase:snli-dev-8141,View of a soccer ball being kicked into a goal net,A soccer ball rebounds in a muddie on the street.,2,snli-paraphrase,snli-dev-8141
+snli-paraphrase:snli-dev-6028,The couple are wearing glasses intended for 3D movies.,A pair of accessories are seen on the left and right.,0,snli-paraphrase,snli-dev-6028
+snli-paraphrase:snli-dev-1712,A person with an electric drill doing something to a toy animal.,The toy is injecting electricity into a person.,2,snli-paraphrase,snli-dev-1712
+snli-paraphrase:snli-dev-2361,"A brunette baby wearing a red and gray striped shirt, jeans, and a bib with fruit characters on it is sitting on a decorative blanket.",A 50-year-old man is keeping a secret from the child.,2,snli-paraphrase,snli-dev-2361
+snli-paraphrase:snli-dev-5248,Several young African Americans giving an outdoor dance performance,A festival sees a group of dancers performing tribal dance.,1,snli-paraphrase,snli-dev-5248
+snli-paraphrase:snli-dev-3777,"Little girl and older male, holding hands and walking on train tracks.",Individuals positioned outside.,0,snli-paraphrase,snli-dev-3777
+snli-paraphrase:snli-dev-1469,A crowd of people walking on a pavement at night.,The crowd is en route to a sports event.,1,snli-paraphrase,snli-dev-1469
+snli-paraphrase:snli-dev-5396,It's Summer time and two girls play with bubbles near a boat dock.,The water has a cool temperature.,1,snli-paraphrase,snli-dev-5396
+snli-paraphrase:snli-dev-137,A long-beaked bird in mid-flight.,A bird in flight.,0,snli-paraphrase,snli-dev-137
+snli-paraphrase:snli-dev-5498,Two girls and one women stand in the pouring rain.,Waiting for a bus in the rain are the people.,1,snli-paraphrase,snli-dev-5498
+snli-paraphrase:snli-dev-8353,A young Asian woman wearing modern clothing leans against a cast iron fence in front of a brick building.,This woman is anticipating the arrival of her father.,1,snli-paraphrase,snli-dev-8353
+snli-paraphrase:snli-dev-2765,A man is sitting beside a bunch of material while sewing.,A canvas is being portrayed by a male artist.,2,snli-paraphrase,snli-dev-2765
+snli-paraphrase:snli-dev-9344,A small group of people listen to a man in a blue shirt in front of a natural stone two-story structure with five steps leading to a white door on the lower level.,An eagle rests on a tree.,2,snli-paraphrase,snli-dev-9344
+snli-paraphrase:snli-dev-8047,A small boat carrying at least one passenger floats in the water near a dock around sunset.,A passenger is being transported by a boat.,0,snli-paraphrase,snli-dev-8047
+snli-paraphrase:snli-dev-5931,A man kneeling and a woman standing next to him.,The man is in close proximity to a woman.,0,snli-paraphrase,snli-dev-5931
+snli-paraphrase:snli-dev-3028,"As part of a manicure, a person has their nails filed to the proper length and shape.",Individuals who engage in fishing.,2,snli-paraphrase,snli-dev-3028
+snli-paraphrase:snli-dev-6342,man smiling outside in blue shirt.,The shirt-wearing individual is beaming with joy.,0,snli-paraphrase,snli-dev-6342
+snli-paraphrase:snli-dev-1696,The kid is wearing a blue jacket and standing in shallow beach water.,The blue jacket is a life vest.,1,snli-paraphrase,snli-dev-1696
+snli-paraphrase:snli-dev-7979,A cute puppy fetches a yellow ring chew toy in the yard.,An aged canine rests at its abode.,2,snli-paraphrase,snli-dev-7979
+snli-paraphrase:snli-dev-4862,Four people are in the process of creating colorful lanterns in their lantern shop.,The people are putting in effort to bake a cake.,2,snli-paraphrase,snli-dev-4862
+snli-paraphrase:snli-dev-4602,A kid with his head shaved sitting and holding a lit cigarette.,The child sits with a cigarette in their hand.,0,snli-paraphrase,snli-dev-4602
+snli-paraphrase:snli-dev-361,Four girls are dancing in matching outfits at a street festival.,The street festival is being attended by the four girls.,0,snli-paraphrase,snli-dev-361
+snli-paraphrase:snli-dev-1823,"A man in a pink shirt is stealing an old couples bike, the possibility he is a loan shark collecting his dues are high.",A bike belonging to a couple is being stolen.,0,snli-paraphrase,snli-dev-1823
+snli-paraphrase:snli-dev-6398,A man is standing in front of a building holding heart shaped balloons and a woman is crossing the street.,Someone is holding a heavy object outside.,2,snli-paraphrase,snli-dev-6398
+snli-paraphrase:snli-dev-6858,Dirt biker number 52 making a high jump while riding his trail,The individual is on a bicycle.,0,snli-paraphrase,snli-dev-6858
+snli-paraphrase:snli-dev-7114,A woman is exercising in a tropical setting.,"In a warm environment, a woman is engaged in an exercise.",0,snli-paraphrase,snli-dev-7114
+snli-paraphrase:snli-dev-2002,The guys in white shirts horse around near a park.,Lunch is served at the park by the girls.,2,snli-paraphrase,snli-dev-2002
+snli-paraphrase:snli-dev-6744,A man with a gray beard and an apron smiles.,Baking with a grandfather's smile on his face.,1,snli-paraphrase,snli-dev-6744
+snli-paraphrase:snli-dev-1635,Two race car drivers smile on a stage next to a female spokes model wearing a white dress and white and blue boots.,The stage is occupied by two race car drivers.,0,snli-paraphrase,snli-dev-1635
+snli-paraphrase:snli-dev-8208,A young women dips her feet into a natural spring in an outdoor setting.,The woman dips her toes into the pool below.,2,snli-paraphrase,snli-dev-8208
+snli-paraphrase:snli-dev-7895,Woman helps bride into dress.,The act of a man brushing his hair is done.,2,snli-paraphrase,snli-dev-7895
+snli-paraphrase:snli-dev-3844,A girl in a pink shirt is teaching a young man in a striped sweater how to knit.,A yellow shirt is being worn by the girl.,2,snli-paraphrase,snli-dev-3844
+snli-paraphrase:snli-dev-1411,A young girl in red pants looks at a window mannequin as people walk past.,A young lady is positioned in front of a window.,0,snli-paraphrase,snli-dev-1411
+snli-paraphrase:snli-dev-4073,a woman in green stands with her hands on her hips.,A mother is furious.,1,snli-paraphrase,snli-dev-4073
+snli-paraphrase:snli-dev-3003,images are missing images are missing images are missing images are missing images are missing images are missing,It is possible to view all the pictures without any difficulty.,2,snli-paraphrase,snli-dev-3003
+snli-paraphrase:snli-dev-2809,A man is singing on stage with his fingers in a stuffed bear's nose.,"The man on stage, with his fingers in a bear's nose, is unable to hear.",1,snli-paraphrase,snli-dev-2809
+snli-paraphrase:snli-dev-98,A girl swings high in the air.,The swing is being turned by a girl who is gaining momentum to flip it upside down.,1,snli-paraphrase,snli-dev-98
+snli-paraphrase:snli-dev-896,"A toddler dressed only in a pamper is sitting on the floor playing with 4 ""car"" pieces to a train set.",A youngster plots out his upcoming railroad venture.,1,snli-paraphrase,snli-dev-896
+snli-paraphrase:snli-dev-2108,Two bikers a riding along a street in a marathon as the passersby clap for them.,A pair of bikers engages in a marathon race to raise funds for a good cause.,1,snli-paraphrase,snli-dev-2108
+snli-paraphrase:snli-dev-8748,A little girl is walking over a path of numbers.,"Outside, there is a girl.",1,snli-paraphrase,snli-dev-8748
+snli-paraphrase:snli-dev-4229,People getting ready to cut a birthday cake.,Their lunch consisted of dogs.,2,snli-paraphrase,snli-dev-4229
+snli-paraphrase:snli-dev-1584,A woman in a blue jacket is drinking tea from a cup.,Tea is being consumed by a woman dressed in a blue jacket and black pants.,1,snli-paraphrase,snli-dev-1584
+snli-paraphrase:snli-dev-4753,A beautiful woman puts on a look of amazement while she wears native clothing.,The woman is unclothed.,2,snli-paraphrase,snli-dev-4753
+snli-paraphrase:snli-dev-9166,A man in a wetsuit surfing.,A hamburger is being consumed by the man wearing a wetsuit on the beach.,2,snli-paraphrase,snli-dev-9166
+snli-paraphrase:snli-dev-339,A boy in overalls blows bubbles.,"In the park, a man is grappling.",2,snli-paraphrase,snli-dev-339
+snli-paraphrase:snli-dev-3888,Three young men are cleaning up a classroom.,"During class, three females are seen walking around with coffee in hand.",2,snli-paraphrase,snli-dev-3888
+snli-paraphrase:snli-dev-9021,Elderly woman with green sweater picking out produce in outdoor market.,"At the market, there is an elderly woman.",0,snli-paraphrase,snli-dev-9021
+snli-paraphrase:snli-dev-2096,Two dogs run around inside a fence.,A pair of puppies play and run around inside a fence.,1,snli-paraphrase,snli-dev-2096
+snli-paraphrase:snli-dev-2026,A woman is sitting in a man's lap in a brown armchair.,The woman is being held tightly by the man around her waist.,1,snli-paraphrase,snli-dev-2026
+snli-paraphrase:snli-dev-1653,A cyclist is performing a jump next to a black advertising banner.,A hammock is being used as a sleeping space for someone.,2,snli-paraphrase,snli-dev-1653
+snli-paraphrase:snli-dev-7858,The police officer riding a horse is talking to a man riding a bike.,A man is being penalized by the police officer on a horse.,1,snli-paraphrase,snli-dev-7858
+snli-paraphrase:snli-dev-9310,A woman in a college t-shirt walking quickly carrying two shopping bags.,Bags are being carried by a college student.,1,snli-paraphrase,snli-dev-9310
+snli-paraphrase:snli-dev-4157,A man in a black long-sleeved tee-shirt is walking down the street with a cane.,A male individual heading towards the store.,1,snli-paraphrase,snli-dev-4157
+snli-paraphrase:snli-dev-4301,A little girl in pink boots runs down the street.,"Outside, a human is running.",0,snli-paraphrase,snli-dev-4301
+snli-paraphrase:snli-dev-4316,A young puppy suckles from his mother.,A young puppy rests on its mother's stomach.,0,snli-paraphrase,snli-dev-4316
+snli-paraphrase:snli-dev-8788,Older lady checking out her goods at the check-out counter.,The woman is positioned on her bed.,2,snli-paraphrase,snli-dev-8788
+snli-paraphrase:snli-dev-1666,A little girl in a blue dress is sitting on a red you tractor.,A female occupies a vehicle.,0,snli-paraphrase,snli-dev-1666
+snli-paraphrase:snli-dev-3111,Blond woman wearing a red shirt and white pants stands on a garbage can as she holds a camera.,"During a photo session, a model is positioned on a garbage can.",1,snli-paraphrase,snli-dev-3111
+snli-paraphrase:snli-dev-1132,A man with a gray shirt is rehearsing in front of a empty drum set.,The singer of the band rehearses.,1,snli-paraphrase,snli-dev-1132
+snli-paraphrase:snli-dev-7367,A child walking towards a bridge waving a flag.,A child strolls with a flag in hand.,0,snli-paraphrase,snli-dev-7367
+snli-paraphrase:snli-dev-6660,A small dog wearing a green sweater and a backpack walks through snow.,A colossal canine in revealing clothing runs through the yard.,2,snli-paraphrase,snli-dev-6660
+snli-paraphrase:snli-dev-5634,A man is throwing water on a woman in front of a brick building while two men and another woman watch.,A song is sung by two males and one female.,2,snli-paraphrase,snli-dev-5634
+snli-paraphrase:snli-dev-5065,Two dogs running in the dirt,Two canines run around in an unsanitary setting.,0,snli-paraphrase,snli-dev-5065
+snli-paraphrase:snli-dev-950,"A man with a Union Jack bag walks briskly past two windows with the words ""Mooch Art"" on them.",He is on his way to a massage and is running late.,1,snli-paraphrase,snli-dev-950
+snli-paraphrase:snli-dev-9629,A woman wearing sunglasses is holding a pink cellphone to her ear.,An operation is being carried out on a woman.,2,snli-paraphrase,snli-dev-9629
+snli-paraphrase:snli-dev-5150,"Man in white t-shirt, black shorts, walking along side female with a white tank top, beige shorts, and an older woman with black hair, white shirt, black shorts.",The moon has been reached by three individuals.,2,snli-paraphrase,snli-dev-5150
+snli-paraphrase:snli-dev-5796,A gymnast in a blue and pink leotard is standing on her right foot with her left foot in the air and waving a ribbon.,A gymnast is straining before the match.,1,snli-paraphrase,snli-dev-5796
+snli-paraphrase:snli-dev-4030,An older woman wearing blue and a rag on her head holding a young child.,The grandma is in the company of an older woman.,1,snli-paraphrase,snli-dev-4030
+snli-paraphrase:snli-dev-2516,"People mingling in the foreground and background, two of them are walking towards those in the background that are positioned nearby of a building that is overshadowed by a large number of trees, while the two in the foreground are tending to a horse drawn carriage.",The station is reached by a bus that pulls in.,2,snli-paraphrase,snli-dev-2516
+snli-paraphrase:snli-dev-4237,A man in a brown hat with a beard is holding up a twig.,A man holds onto a twig.,0,snli-paraphrase,snli-dev-4237
+snli-paraphrase:snli-dev-3831,A woman is walking down the street with a brown bookbag on her back.,The street is being walked through by a woman.,0,snli-paraphrase,snli-dev-3831
+snli-paraphrase:snli-dev-2818,"Two dogs, one lying down, play in a yard.",They are situated in the open air.,0,snli-paraphrase,snli-dev-2818
+snli-paraphrase:snli-dev-877,Woman being photographed near a bicycle.,The model is depicted in a bicycle advertisement.,1,snli-paraphrase,snli-dev-877
+snli-paraphrase:snli-dev-1387,"Two people, one in light jeans and a striped shirt, are playing pool.",The individuals in the group engage in pool as a pastime.,1,snli-paraphrase,snli-dev-1387
+snli-paraphrase:snli-dev-1521,A woman in a yellow dress transporting picked food from the fields to wherever it may need to go.,A woman removes her crops from the fields.,0,snli-paraphrase,snli-dev-1521
+snli-paraphrase:snli-dev-459,Three men with blue jerseys try to score a goal in soccer against the other team in white jerseys and their goalie in green.,"The goalkeeper is among the best, and it is a struggle for the men on the other side to score goals.",1,snli-paraphrase,snli-dev-459
+snli-paraphrase:snli-dev-6992,A crowd standing in a room with their backs to the camera.,A group of individuals are present in a room.,0,snli-paraphrase,snli-dev-6992
+snli-paraphrase:snli-dev-4476,"A snowboarder is grinding on a rail in a snowy, mountainous area.","Outside, there is a snowboarder.",0,snli-paraphrase,snli-dev-4476
+snli-paraphrase:snli-dev-8431,"A man in a black, white, and red uniform is holding yellow ski poles and racing or preparing to race.",A man is seen carrying ski poles in yellow.,0,snli-paraphrase,snli-dev-8431
+snli-paraphrase:snli-dev-8458,Two women are riding motorized bicycles through a street.,Motorized bicycles are being ridden by women.,0,snli-paraphrase,snli-dev-8458
+snli-paraphrase:snli-dev-6221,"a group of men are fighting in front of a bar in a European city, one of them hitting another with a stick.",A group of males engaged in a physical altercation outside of a European court.,0,snli-paraphrase,snli-dev-6221
+snli-paraphrase:snli-dev-5002,a shepherd breed dog running on the beach,A canine is sleeping at home.,2,snli-paraphrase,snli-dev-5002
+snli-paraphrase:snli-dev-3988,A white dog with brown ears runs down a gravel path with a ball in its mouth.,A green ball is used by a dog to run along a path.,1,snli-paraphrase,snli-dev-3988
+snli-paraphrase:snli-dev-5747,A man wearing a blue sweatshirt and a white hard hat is working on a construction project.,The individual works in the field of construction.,0,snli-paraphrase,snli-dev-5747
+snli-paraphrase:snli-dev-868,"A young couple sit on the couch, the woman wearing a blue work shirt, her eyes half closed, while the man sits with his arm around her, looking towards the camera, in a gray shirt.",The couch is occupied by a couch and a couple.,0,snli-paraphrase,snli-dev-868
+snli-paraphrase:snli-dev-672,a couple is walking down the sidewalk with their dog.,A couple and their dog are seen outside together.,0,snli-paraphrase,snli-dev-672
+snli-paraphrase:snli-dev-6217,Two men working on something in a shop.,Two acquaintances are engaged in their work.,1,snli-paraphrase,snli-dev-6217
+snli-paraphrase:snli-dev-3693,This wildly dressed couple are walking past a poster.,The twosome is strolling.,0,snli-paraphrase,snli-dev-3693
+snli-paraphrase:snli-dev-7735,3 women and 2 men waiting by a wall in the park talking,The wall was being surrounded by people in a state of anticipation.,0,snli-paraphrase,snli-dev-7735
+snli-paraphrase:snli-dev-8263,A group of men riding bicycles in a line.,This group of people lacks the ability to ride a bike.,2,snli-paraphrase,snli-dev-8263
+snli-paraphrase:snli-dev-4815,The person and the dog are sitting on the yellow canoe.,The water is where the canoe is located.,1,snli-paraphrase,snli-dev-4815
+snli-paraphrase:snli-dev-9247,Two men are on a boat trying to fish for food during a sunset.,Fishing is not being attempted by anyone.,2,snli-paraphrase,snli-dev-9247
+snli-paraphrase:snli-dev-2481,Riot police are standing in the background while a young man with a red scarf covering his face is walking.,A riot occurred.,1,snli-paraphrase,snli-dev-2481
+snli-paraphrase:snli-dev-3487,a man with a blue jacket look at items.,A man surveys the items on the pavement at a flea market.,1,snli-paraphrase,snli-dev-3487
+snli-paraphrase:snli-dev-920,Two women playing field hockey on AstroTurf.,Women taking part in a game on artificial turf.,1,snli-paraphrase,snli-dev-920
+snli-paraphrase:snli-dev-9076,A young man is using gloves to control a device with wires in it.,The electrical wiring of a new factory is being worked on by a young man.,1,snli-paraphrase,snli-dev-9076
+snli-paraphrase:snli-dev-8807,A couple of friends have a drink.,A pair of men are spotted at a bar.,1,snli-paraphrase,snli-dev-8807
+snli-paraphrase:snli-dev-9432,Three people are taking a photograph of a young woman sitting in the middle of the street.,Photographers striving to capture the ideal image before the sun goes down.,1,snli-paraphrase,snli-dev-9432
+snli-paraphrase:snli-dev-7510,A woman with a crescent tattoo on her shoulder is painting an image of a face onto a wall.,A female artist engages in the act of painting.,0,snli-paraphrase,snli-dev-7510
+snli-paraphrase:snli-dev-2688,"A topless man with tattoos, black pants, and black boots is standing on a platform in front of a mirror.",A male individual is standing in a certain way.,0,snli-paraphrase,snli-dev-2688
+snli-paraphrase:snli-dev-1950,"Photographed from below, a somewhat husky man wearing a white and black windowpane-plaid shirt and dark trousers is holding a little boy who is wearing orange pants and a navy-blue shirt.",The man is holding his daughter in his arms.,2,snli-paraphrase,snli-dev-1950
+snli-paraphrase:snli-dev-9302,Seven women stand and sit around a waters edge and one of them women sitting in the middle with her bare feet in the water drinks from a water bottle.,A woman is seen drinking from a water bottle while her feet are submerged in the water.,0,snli-paraphrase,snli-dev-9302
+snli-paraphrase:snli-dev-3520,Two women with long hair are walking on a sidewalk under an overpass.,The models are making their way to the photoshoot.,1,snli-paraphrase,snli-dev-3520
+snli-paraphrase:snli-dev-9650,A woman sits on a bed and puts on her red socks.,Dressing: A woman sits on her bed before going to work .,1,snli-paraphrase,snli-dev-9650
+snli-paraphrase:snli-dev-9275,A boy wearing a yellow jersey is accepting the baton from a female wearing a yellow jersey in a relay race.,A race where a boy is given a baton by his mother.,1,snli-paraphrase,snli-dev-9275
+snli-paraphrase:snli-dev-9481,Two guys dressed for hockey and are raising there arms in the air.,Two males are attired in hockey attire.,0,snli-paraphrase,snli-dev-9481
+snli-paraphrase:snli-dev-5215,Four girls in shorts walk down the street.,This picture displays a group of girls.,0,snli-paraphrase,snli-dev-5215
+snli-paraphrase:snli-dev-3862,A young boy and girl playing baseball in a grassy field.,Baseball is a sport that is popular among children.,0,snli-paraphrase,snli-dev-3862
+snli-paraphrase:snli-dev-6680,There are two people sitting and eating ice cream while others in the background are walking.,Individuals are sitting and consuming ice cream.,0,snli-paraphrase,snli-dev-6680
+snli-paraphrase:snli-dev-7357,Girl in pink bathing suit with right arm in air behind a seagull on the beach near the water.,The seagull is being fed by the girl.,1,snli-paraphrase,snli-dev-7357
+snli-paraphrase:snli-dev-7998,Rugby player in blue dives to tackle the ball carrier in white.,"In rugby, a player tackles a rival team that is on the verge of winning the game.",1,snli-paraphrase,snli-dev-7998
+snli-paraphrase:snli-dev-4222,A young boy in a green shirt and blue pants is playing with a blue toy train on a wooden track.,A wooden train is being used by a young boy to play.,0,snli-paraphrase,snli-dev-4222
+snli-paraphrase:snli-dev-1454,A crowd gathers along the handrail of a boardwalk to watch young men leap into the air on the beach sand.,A group of ten young men perform an interpretive dance on the beach.,1,snli-paraphrase,snli-dev-1454
+snli-paraphrase:snli-dev-2633,Man in red shirt about to have a barbecue,A person dressed in a red shirt will be enjoying a barbecue.,0,snli-paraphrase,snli-dev-2633
+snli-paraphrase:snli-dev-1965,Two boys sitting and eating ice cream.,The boys are having a meal.,0,snli-paraphrase,snli-dev-1965
+snli-paraphrase:snli-dev-7190,A person on a brown horse in a prairie in front of tall mountains.,The horse's rider is portrayed as a cat perched on top of a steed.,2,snli-paraphrase,snli-dev-7190
+snli-paraphrase:snli-dev-7780,Two children are sleeping while someone is fingering through a book of music.,The kids are weary.,0,snli-paraphrase,snli-dev-7780
+snli-paraphrase:snli-dev-9574,A man in an orange kayak and a man in a blue kayak paddle around a beautiful lake.,Two men are jogging on a lake.,1,snli-paraphrase,snli-dev-9574
+snli-paraphrase:snli-dev-8708,A very young child in a red plaid coat and pink winter hat makes a snowball in a large pile of snow.,A snowball is formed by a child wearing a red plaid coat and pink winter hat in a massive snowpack.,0,snli-paraphrase,snli-dev-8708
+snli-paraphrase:snli-dev-6853,Man walking barefoot on the beach on what seems to be a very cloudy day.,The forecast predicts rain to arrive soon.,1,snli-paraphrase,snli-dev-6853
+snli-paraphrase:snli-dev-840,Two people work construction on the inside of a house.,The male individuals are intimate companions.,1,snli-paraphrase,snli-dev-840
+snli-paraphrase:snli-dev-3591,A man is throwing a big stick into the water so his two dogs and go fetch it.,An alligator is being devoured by a squirrel.,2,snli-paraphrase,snli-dev-3591
+snli-paraphrase:snli-dev-8011,One woman with blond-hair smiles in the foreground while another prepares to blow a noisemaker in the background.,There is no one with a smile on their face.,2,snli-paraphrase,snli-dev-8011
+snli-paraphrase:snli-dev-5237,Person doing a trick on a skateboard in a skate park while people watch.,Someone is on a skateboard.,0,snli-paraphrase,snli-dev-5237
+snli-paraphrase:snli-dev-8238,Several horsemen are riding past each other carrying flags.,The men are racing their horses to the finish line.,1,snli-paraphrase,snli-dev-8238
+snli-paraphrase:snli-dev-9709,Four girls look at objects under a microscope.,A group of four dejected girls examine objects through a microscope.,1,snli-paraphrase,snli-dev-9709
+snli-paraphrase:snli-dev-7741,A participant in a dog sled race passes onlookers.,The individual is currently at the top of the leaderboard.,1,snli-paraphrase,snli-dev-7741
+snli-paraphrase:snli-dev-2358,A baby wearing a bib makes a funny face at the camera.,The bib of a young child is spittled all over it.,2,snli-paraphrase,snli-dev-2358
+snli-paraphrase:snli-dev-7910,"Music can be created, through winded instruments, by winded instruments, and they are all enjoyed by different peoples, throughout the world.",Fire is the element that composes the instruments.,2,snli-paraphrase,snli-dev-7910
+snli-paraphrase:snli-dev-9638,Rival female basketball teams are playing a game in front of an audience at an indoor arena.,Two female basketball teams are seated in a building to compete against each other.,0,snli-paraphrase,snli-dev-9638
+snli-paraphrase:snli-dev-9346,Four cheerleaders performing a cheer on court at UCLA.,players in the locker room.,2,snli-paraphrase,snli-dev-9346
+snli-paraphrase:snli-dev-2571,A young man standing on a plank of wood and using a large saw to cut it.,The act of a young man sawing wood.,0,snli-paraphrase,snli-dev-2571
+snli-paraphrase:snli-dev-9297,A small dark-haired boy climbing in a large tree.,An individual is ascending outside.,0,snli-paraphrase,snli-dev-9297
+snli-paraphrase:snli-dev-1212,A man is navigating a boat.,A watercraft is being driven by a man.,0,snli-paraphrase,snli-dev-1212
+snli-paraphrase:snli-dev-2181,A happy little girl rides on the merry-go-round.,The girl was in complete disarray.,2,snli-paraphrase,snli-dev-2181
+snli-paraphrase:snli-dev-7697,Two people are sitting under a tent while another stands.,A cake is baked by one person while two others are seated under a tent.,2,snli-paraphrase,snli-dev-7697
+snli-paraphrase:snli-dev-6114,Two dogs play,The dogs are enjoying themselves.,0,snli-paraphrase,snli-dev-6114
+snli-paraphrase:snli-dev-8080,Two men are on a cherry picker proceeding to perform work at a construction site.,A pair of construction workers on a cherry picker helping out other workers at a construction site.,1,snli-paraphrase,snli-dev-8080
+snli-paraphrase:snli-dev-2452,A man wearing a white shirt and an orange shirt jumped into the air.,The sofa is where a man is located.,2,snli-paraphrase,snli-dev-2452
+snli-paraphrase:snli-dev-4869,A man is flexing his biceps while standing on a rooftop with multiple chimneys in the background.,A ladder is being climbed by the man.,2,snli-paraphrase,snli-dev-4869
+snli-paraphrase:snli-dev-7458,Four people are bandaging a head wound.,An injured individual is being aided by medical personnel.,1,snli-paraphrase,snli-dev-7458
+snli-paraphrase:snli-dev-3947,A woman reaching for candy bars that are on a shelf.,The candy bars are placed on top of the woman's head.,1,snli-paraphrase,snli-dev-3947
+snli-paraphrase:snli-dev-8502,man in white shirt and striped shorts playing organ being observed by man wearing yellow shirt,The growth of a flower in front of a lawm.,2,snli-paraphrase,snli-dev-8502
+snli-paraphrase:snli-dev-5668,A skateboarder goes down a railing.,A skater glides down a railing.,0,snli-paraphrase,snli-dev-5668
+snli-paraphrase:snli-dev-3394,A man in a black jacket is talking with two blond women as they stand near a car in the sunshine.,A man converses.,0,snli-paraphrase,snli-dev-3394
+snli-paraphrase:snli-dev-6340,A blond woman talking on her cellphone as her hair blows,A woman conversing on her mobile phone.,0,snli-paraphrase,snli-dev-6340
+snli-paraphrase:snli-dev-342,Two children playing on the floor with toy trains.,"The floor was where the girls slept, right next to the toys.",2,snli-paraphrase,snli-dev-342
+snli-paraphrase:snli-dev-9729,An old woman in a green and blue plaid shirt is standing on a crowded sidewalk smiling.,A female undergoing the removal of a cavity.,2,snli-paraphrase,snli-dev-9729
+snli-paraphrase:snli-dev-1222,A man in a hard hat and orange safety vest works on a machine in smoky air.,A man works on a machine .,0,snli-paraphrase,snli-dev-1222
+snli-paraphrase:snli-dev-6983,A child is looking at some colorful dresses.,A person is examining a set of brightly-lit robes.,0,snli-paraphrase,snli-dev-6983
+snli-paraphrase:snli-dev-5973,A man in a lab coat looking into a microscope with containers in the background.,A woman's blood is taken by a man wearing a lab coat.,2,snli-paraphrase,snli-dev-5973
+snli-paraphrase:snli-dev-885,Several bicycles parked and a couple walking together.,There are some bicycles with two people in close proximity.,0,snli-paraphrase,snli-dev-885
+snli-paraphrase:snli-dev-8079,Two men are on a cherry picker proceeding to perform work at a construction site.,A pair of men working on a cherry picker in the open air.,0,snli-paraphrase,snli-dev-8079
+snli-paraphrase:snli-dev-782,"There are three men in this picture, two are on motorbikes, one of the men has a large piece of furniture on the back of his bike, the other is about to be handed a piece of paper by a man in a white shirt.",Three men are riding motorcycles.,2,snli-paraphrase,snli-dev-782
+snli-paraphrase:snli-dev-5298,An asian man wearing a blue shirt is kicking up water.,Dirt is being kicked up by the man.,2,snli-paraphrase,snli-dev-5298
+snli-paraphrase:snli-dev-4473,Two tanned men wearing shorts are pulling a fishing net along a beach shore.,The man is hauling in tuna fish.,1,snli-paraphrase,snli-dev-4473
+snli-paraphrase:snli-dev-4538,A woman sits in a blue chair outside a brick house.,The weather is being enjoyed by the woman.,1,snli-paraphrase,snli-dev-4538
+snli-paraphrase:snli-dev-27,Families waiting in line at an amusement park for their turn to ride.,The restaurant is of a very poor quality.,2,snli-paraphrase,snli-dev-27
+snli-paraphrase:snli-dev-8857,This car is leaving a dust trail as it travels along a dirt road in a wooded area.,A car is driving along a dirt road.,0,snli-paraphrase,snli-dev-8857
+snli-paraphrase:snli-dev-3110,A father and son kicking a ball at a park.,Kicking a ball was taught to the boy by his father.,1,snli-paraphrase,snli-dev-3110
+snli-paraphrase:snli-dev-8886,A man hanging outside with a rope harness paints a structure's exterior wall with blue paint.,"Outside, a man creating a painting.",0,snli-paraphrase,snli-dev-8886
+snli-paraphrase:snli-dev-8150,Men are running and jumping and twisting in the air as a crowd of people watches.,A live performance featuring men performing gymnastics moves.,1,snli-paraphrase,snli-dev-8150
+snli-paraphrase:snli-dev-2953,Two people watch TV from over a white ledge.,A duo is watching TV.,0,snli-paraphrase,snli-dev-2953
+snli-paraphrase:snli-dev-5336,A group packs food into boxes in a cold field.,The hot field is where the group is situated.,2,snli-paraphrase,snli-dev-5336

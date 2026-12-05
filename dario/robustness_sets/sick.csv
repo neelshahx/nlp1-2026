@@ -1,0 +1,601 @@
+id,premise,hypothesis,label,testset
+sick-test-2150,There is no man cutting a paper plate,The man is cutting a paper plate,2,sick
+sick-test-98,A family is watching a little boy who is hitting a baseball,A boy is hitting a baseball,0,sick
+sick-test-4332,A big white dog is running across a lawn,A brown and white dog with a brown and black bandanna is running very fast,1,sick
+sick-test-3071,There is no young child wearing a white coat and playing a game,A young child is wearing a white coat and playing a game,2,sick
+sick-test-358,Two dogs of different breeds are looking angrily at each other across a street,"A dog, which is black, and a white one are staring at each other in the street",1,sick
+sick-test-2905,The girl is not carrying a sign and no group of people is following her,A young girl in a blue shirt is walking on the sidewalk and holding up a pink sign,2,sick
+sick-test-3208,A horse and its rider are not leaping over a barrier,A horse is leaping a hurdle and has a rider on its back,2,sick
+sick-test-1432,There is no man riding a mechanical bull,A man is riding a mechanical bull,2,sick
+sick-test-3759,The blonde girl with the pink top is smiling and wearing funny glasses with a large nose attached,The blonde girl with the pink top is not smiling and not wearing funny glasses with a large nose attached,2,sick
+sick-test-12,A skilled person is riding a bicycle on one wheel,A person is riding the bicycle on one wheel,0,sick
+sick-test-4028,Some young dirt bikers are getting a dirt bike up a sandy hill,A young man is pushing a motocross bike up a dirt hill,1,sick
+sick-test-2079,There is no man playing an electronic keyboard,A man is playing an electronic keyboard,2,sick
+sick-test-1170,A man is pouring a plate of cheese which is shredded into a pot of sauce,The lady is adding cheese to the sauce,0,sick
+sick-test-2973,A group of racing dogs is wearing striped uniforms and is running down a track,A group of dogs are racing and have muzzles on their noses,1,sick
+sick-test-3506,The man is standing on the sidewalk,A man is standing on a sidewalk,0,sick
+sick-test-2145,There is no man cutting a paper plate,A man is cutting a paper plate,2,sick
+sick-test-3144,A man is putting down an electronic device,A man is holding up an electronic device,2,sick
+sick-test-175,A man is pointing at a silver sedan,A man is pointing at a car,0,sick
+sick-test-4376,A man and a woman are standing in front of an art gallery and are looking at a map,A couple is looking at a map,0,sick
+sick-test-3933,A young girl is sitting in swimming gear,"A young girl is wearing a blue patterned swim suit, a black and yellow swim cap and has blue swimming goggles on her head",1,sick
+sick-test-1368,The woman is playing an electric guitar,The woman is not playing an electric guitar,2,sick
+sick-test-3993,The yellow dog is drinking water from a bottle,The yellow dog is drinking water from a pot,2,sick
+sick-test-1759,Someone is boiling okra in a pot,Someone is being boiled with okra in a pot,1,sick
+sick-test-2959,A black and white dog is holding a baseball in its mouth,A baseball is being held in its mouth by a black and white dog,0,sick
+sick-test-415,"A girl from Asia, in front of a brick window, doesn't look surprised","A girl from Asia, in front of a brick window, looks surprised",2,sick
+sick-test-4066,A horse is racing,A horse is running,0,sick
+sick-test-1595,A man is sitting in the woods,The man is hiking in the woods,1,sick
+sick-test-1555,A woman is applying cosmetics to her eyelid,A woman is removing cosmetics from her eyelid,2,sick
+sick-test-4740,A shirtless woman is leading a horse that is pulling a carriage,A shirtless man is leading a horse that is pulling a carriage,2,sick
+sick-test-2368,A man is playing an electronic keyboard,There is no man playing an electronic keyboard,2,sick
+sick-test-1452,The girl is applying makeup to her face,A woman is putting on makeup,1,sick
+sick-test-1471,The man is eating a banana by a tree,There is no man eating a banana,2,sick
+sick-test-4558,A woman is skiing down a hill and over a red obstacle,A man is skiing down a hill and over a red obstacle,1,sick
+sick-test-831,A woman is peeling the potato,One woman is peeling a potato,0,sick
+sick-test-1756,A person is jotting something with a pencil,A person is writing,0,sick
+sick-test-679,The lady isn't measuring the ankle of another woman,The lady is measuring the ankle of another woman,2,sick
+sick-test-4548,A black dog and a yellow dog are playing with each other,Two dogs are playing with each other,0,sick
+sick-test-3701,The person who rides bikes is looking at an accident of another bike rider,A person is looking at a motocross bike that is lying on its side and another is racing by,1,sick
+sick-test-4165,A girl is carrying a lot of colorful scarves on the beach,A young woman is carrying a lot of colorful scarves on the beach,1,sick
+sick-test-1196,Somebody is cutting a tomato,The lady is slicing a tomato,0,sick
+sick-test-4280,Four people are walking on a bridge over a body of water,Several people are walking in line across a bridge,1,sick
+sick-test-817,A guy is cheerfully playing with a footbag,The man is austerely playing a piano,1,sick
+sick-test-650,A man is sitting,A man is walking outside,1,sick
+sick-test-4608,A kid is splashing in the ocean,A kid is splashing in the water,0,sick
+sick-test-27,Two women are sparring in a kickboxing match,Two people are fighting and spectators are watching,1,sick
+sick-test-4269,A young couple is lying on a bed together,A couple is lying on a bed together,0,sick
+sick-test-4850,People are sitting against a wall,A woman is wearing a blue shirt with a white vest and a white cap and is talking and marching,1,sick
+sick-test-2502,The woman is poking holes in the potato,The woman is poking a potato,0,sick
+sick-test-447,A lot of people are in an ice skating park,There aren't many people in the ice skating park,2,sick
+sick-test-2661,A woman is not cutting broccoli,A man is cutting tomatoes,1,sick
+sick-test-3910,A dog is playing in the green field,A dog is playing on the green grass,0,sick
+sick-test-4359,A man is walking in a city street,A woman is wearing a long black jacket and a brown hat and is walking past a park with a lot of blooming trees,1,sick
+sick-test-2616,The man is putting chicken into the box,A man is putting some food in a box,0,sick
+sick-test-581,A man is playing a piano at a concert,A man is playing a piano,0,sick
+sick-test-3574,A man is wearing a long sleeved blue shirt and jeans and is riding a unicycle down a street,A man is wearing a blue checkered shirt and cheerfully riding a unicycle in the street,1,sick
+sick-test-3863,A dog is running towards a ball,A dog is running through a field and is chasing a toy,1,sick
+sick-test-2288,A man is carving a hole in a piece of wood,A man is drilling a hole in a piece of wood,1,sick
+sick-test-1079,The man is setting up the camera and taking sunset pictures at the beach,The picture of a camera set up is being taken by a man on the beach at the sunset,0,sick
+sick-test-3722,A man in a red jacket is standing next to a yellow kayak on some rocks by the ocean,There is no man in a red jacket standing next to a yellow kayak on some rocks by the ocean,2,sick
+sick-test-75,Nobody is practicing water safety and wearing preservers,This group of people is practicing water safety and wearing preservers,2,sick
+sick-test-4582,A group of people is walking down the street and a person in a green hat is on the phone,A group of people is not walking down the street and a person in a green hat is on the phone,2,sick
+sick-test-355,One man is doing a bicycle trick in midair,The cyclist is performing a trick in the air,0,sick
+sick-test-2692,The woman is using a sledgehammer to break a concrete block that is on another man,The man is using a sledgehammer to break a concrete block that is on another man,1,sick
+sick-test-2084,People are singing and a clown is dancing,A clown is singing and people are dancing,1,sick
+sick-test-1549,The man is fasting,The man is eating,2,sick
+sick-test-610,Two boys are talking on the phone,Two boys are not talking on the phone,2,sick
+sick-test-53,Four girls are doing backbends and playing outdoors,Four girls are doing backbends and playing indoors,1,sick
+sick-test-2201,There is no girl brushing her hair,A girl is brushing her hair,2,sick
+sick-test-2715,There is no man cutting a boot with a sword,A man is severing the toe of an empty leather boot with a sword,2,sick
+sick-test-4616,Two dogs on the grass are playing with a plastic toy,Two dogs on a lawn are playing with a plastic toy,0,sick
+sick-test-4883,The rhino is being fed on the grass,The young boys are playing outdoors and the man is smiling nearby,1,sick
+sick-test-2282,A man is cutting a thick rope with a sword,A man is cutting a cord with a sword,0,sick
+sick-test-2121,A man is drawing,The man is drawing,0,sick
+sick-test-1712,There is no person buttering a tray,A person is buttering a tray,2,sick
+sick-test-2386,The man is exercising,A man is doing exercises,0,sick
+sick-test-20,A man with a jersey is dunking the ball at a basketball game,The player is missing the basket and a crowd is in background,1,sick
+sick-test-1855,Several swimmers are jumping out of the water,Swimmers are racing in a lake,1,sick
+sick-test-711,There is no man screaming,A man is screaming,2,sick
+sick-test-4364,Dirt bikers are not riding on a trail,Dirt bikers are riding on a trail,2,sick
+sick-test-1706,A woman is deboning a fish,A woman is freeing a fish,2,sick
+sick-test-3449,A small girl is riding in a toy car,There is no child sitting in a red and yellow toy car,2,sick
+sick-test-3129,A dog with long hair and a red vest is running in the grass,The dog in the red vest is not running in the field,1,sick
+sick-test-3479,The black dog is climbing on a rock,A rock is being climbed by the black dog,0,sick
+sick-test-3346,The man with brown hair is not wearing sunglasses and is not sitting at a table with cans of soda and other drinks,The man with brown hair is wearing sunglasses and is sitting at a table with cans of soda and other drinks,2,sick
+sick-test-487,Two young kids are fasting,"Two toddlers are eating corndogs in a wagon, which is really small",1,sick
+sick-test-1604,The lady is stirring meat in a bowl,The woman is stirring meat in a bowl,0,sick
+sick-test-677,A boy is spanking a man with a plastic sword,A boy is whacking a man with a sword,0,sick
+sick-test-618,A man is slicing a bun,A man is cutting a bun,0,sick
+sick-test-1520,The woman and the man are travelling by car,The woman and the man are travelling by automobile,0,sick
+sick-test-4552,Two women with dogs are walking on a forest path,Two girl with dogs are walking on a forest path,0,sick
+sick-test-4161,Five people are standing in the grass with no dogs,Five people are standing in the grass with three dogs,2,sick
+sick-test-1391,There is no guinea pig eating a carrot,A guinea pig is eating a carrot,2,sick
+sick-test-827,There is no girl jumping into the car,One girl is jumping on the car,2,sick
+sick-test-4895,"A badger, which is shrewd, is digging the earth",A woman is slicing tofu,1,sick
+sick-test-3862,A dog is running through a field and is chasing a ball,There is no dog running through a field and chasing a ball,2,sick
+sick-test-3184,A pet dog is standing on the bank and is looking at another brown dog in the pond,The tan dog is watching a brown dog that is swimming in a pond,1,sick
+sick-test-10,There is no man in a black jacket doing tricks on a motorbike,A person in a black jacket is doing tricks on a motorbike,2,sick
+sick-test-3782,A surfer is riding a big wave across dark green water,A big wave is being ridden by a surfer across dark green water,0,sick
+sick-test-2721,A chef is getting a bowl of soup dirty,A man is wiping the edge of a bowl,1,sick
+sick-test-1834,Runners are racing down a track,Racers are running down a track,0,sick
+sick-test-1781,A man is practicing the drum,A man is playing the drums,0,sick
+sick-test-3100,A person is riding a bike,A bike rider in a black and red uniform is standing on a dirt bike,1,sick
+sick-test-2178,A rhino is grazing in a field,There is no rhino grazing in a field,2,sick
+sick-test-1491,A man in a suit is standing at a microphone and singing,The man on stage is passionately singing into the microphone,1,sick
+sick-test-1537,Some women are cheerfully dancing,Some women are dancing,0,sick
+sick-test-887,A flute is being played in a lovely way by a girl,One woman is playing a flute,0,sick
+sick-test-2208,The doctor is not helping the patient,The doctor is helping the patient,2,sick
+sick-test-2354,There is no person slicing an onion,A person is slicing an onion,2,sick
+sick-test-596,A woman is not boiling shrimps,A woman is boiling shrimps,2,sick
+sick-test-1943,The men are not fist fighting in a ring,Two men are fist fighting in a ring,2,sick
+sick-test-3043,A large group of cheerleaders is walking in a parade,"The cheerleaders are parading and wearing uniforms which are black, pink and white",1,sick
+sick-test-3614,A man and a young boy are jumping off of a yellow kayak,A man and a child are kayaking through gentle waters,1,sick
+sick-test-3949,A young boy in a helmet is riding a bike on the road,The little boy is riding a bicycle in a race,1,sick
+sick-test-231,A lady is surfing and riding a wave,A woman is surfing,0,sick
+sick-test-251,There is no child holding a squirt gun,A laughing child is holding a water gun and getting sprayed with water,2,sick
+sick-test-212,Two men are taking a break from a trip on a snowy road,Two men are taking a break from a trip on a road covered by snow,0,sick
+sick-test-987,A person is taking away the meat in the skillet,A person is putting meat into a skillet,1,sick
+sick-test-2408,The military officer is barking at the recruits,The military officer is not barking at the recruits,2,sick
+sick-test-1351,A capsicum is being cut into pieces by a person,The person is slicing a clove of garlic into pieces,1,sick
+sick-test-2312,A monkey is practicing martial arts,There is no monkey practicing martial arts,2,sick
+sick-test-2941,A woman in jeans is sitting on the saddle of a horse,The woman in jeans is sitting on the saddle of a horse,0,sick
+sick-test-2023,The panda bear is resting on the logs,A cute panda is lying down,1,sick
+sick-test-1470,The woman is penciling on eyeshadow,A woman is putting cosmetics on her eyelid,0,sick
+sick-test-3520,A young boy is jumping in the air with his knees bent and arms spread,"A boy, who is young, is jumping in the air with his knees bent and arms spread",0,sick
+sick-test-3311,The kids are chasing each other in the sand,There is no little boy running on the ground and playing with a little girl,1,sick
+sick-test-91,People are walking outside a building that has many murals on it,Several people are in front of a colorful building,1,sick
+sick-test-2083,There is no clown singing and people are not dancing,A clown is singing and people are dancing,2,sick
+sick-test-2234,A man is emptying a plastic container,A man is filling a plastic container,2,sick
+sick-test-1974,The woman is putting down the kangaroo,The woman is picking up the kangaroo,2,sick
+sick-test-1110,The man is being knocked off of a horse,The man is not knocked off of a horse,2,sick
+sick-test-1297,There is no man playing a bamboo flute,The man is playing a flute,1,sick
+sick-test-644,A man is shaking a drink,A man is mixing,1,sick
+sick-test-1565,There is no monkey kicking at the gloved hand of a person,A monkey is kicking at the gloved hand of a person,2,sick
+sick-test-2830,A woman is boiling noodles in water,Nobody is stirring noodles in the water,1,sick
+sick-test-1319,The woman is dicing onions,A woman is cutting an onion,0,sick
+sick-test-1034,There is no cat playing with a device,A cat is playing with a device,2,sick
+sick-test-1680,Someone is writing,Someone is typing on a keyboard,1,sick
+sick-test-2604,A man is riding a motorbike,A man is riding a scooter,1,sick
+sick-test-4867,The person is slicing a vegetable,A man is playing a violin,1,sick
+sick-test-4438,Two kids are not sticking out blue and green colored tongues,Two kids are sticking out blue and green colored tongues,2,sick
+sick-test-1234,Some people are singing,Some persons are singing,0,sick
+sick-test-2545,A woman is placing food in a pot of hot water,A woman is placing food in a pot of cold water,2,sick
+sick-test-211,A group of explorers are walking through the grass,Some people are walking,0,sick
+sick-test-3696,Some men are playing rugby,The bunch of men are playing with the mud on a rugby field,1,sick
+sick-test-3412,"A biker with a blue jacket, black pants and a white helmet is parking on dirt and people are not watching","A biker with a blue jacket, black pants and a white helmet is driving on dirt and people are watching",2,sick
+sick-test-4567,A skateboarder is jumping in the air,No skateboarder is jumping in the air,2,sick
+sick-test-2600,A man is playing a large flute,A man is playing a flute,0,sick
+sick-test-1983,A man is breaking a wooden hand against a board,A man is breaking wooden boards with his hand,1,sick
+sick-test-2196,The woman is not pouring oil into the pan,The woman is pouring oil into the pan,2,sick
+sick-test-1215,A man at the keyboard is playing with his nose,A man is playing the keyboard with his nose,0,sick
+sick-test-4305,Several people are sitting around a fire at night,People are clustered around a bonfire at night,0,sick
+sick-test-3083,A waterfall is flowing into a shallow pool,The people are not walking on the road beside a beautiful waterfall,1,sick
+sick-test-2578,There is no man slicing potatoes,A man is slicing potatoes,2,sick
+sick-test-2278,A man is playing a keyboard,There is no man playing a harp,1,sick
+sick-test-1866,The woman is taking up and holding a baby kangaroo,A woman is picking up and holding a baby kangaroo in her arms,0,sick
+sick-test-4544,A man is wearing a clear plastic cap and a face mask,A woman by a brick wall is wearing a mask around her mouth and a hair net,1,sick
+sick-test-4652,A black dog and a tan dog are sleeping,A black dog and a tan dog are fighting,1,sick
+sick-test-2182,A rhino is grazing in a field,The rhino is grazing on the grass,0,sick
+sick-test-842,Some oil is being poured on the tomatoes by the man,The man is pouring oil on a few tomatoes,0,sick
+sick-test-3528,A woman in a shirt dyed in black is sitting next to a fluorescent green bag,A woman in a black shirt is sitting next to a fluorescent green bag,0,sick
+sick-test-1316,The lady is dicing onions,A woman is cutting an onion,0,sick
+sick-test-2262,A man is driving a car,A car is being driven by a man,0,sick
+sick-test-4520,A shirtless man is jumping over a log,A guy is leaping into the air in a wooded area,1,sick
+sick-test-3592,Small kids are climbing a statue in a park,Small children are climbing a statue in a park,0,sick
+sick-test-2640,A woman is cooking fish,There is no woman cooking fish,2,sick
+sick-test-1896,The man is not riding a horse by a creek,The man is riding a horse by a creek,2,sick
+sick-test-4339,A child is not wearing a coat and is carrying a red sled behind a child in a green and black coat,A child is wearing a coat and is carrying a red sled behind a child in a green and black coat,2,sick
+sick-test-521,A woman is wearing sunglasses of large size and is holding newspapers in both hands,A newspaper is featuring a woman with large sized hands holding sunglasses and wearing a coat,1,sick
+sick-test-2730,A person is eating at a table,A person is not eating at a table,2,sick
+sick-test-3526,A dog is catching a ball in mid air,A brown and white dog is leaping in the air with a tennis ball in its mouth,1,sick
+sick-test-4342,A child is wearing a coat and is carrying a red sled behind a child in a green and black coat,A little girl in a green coat and a boy holding a red sled are lying in the snow,1,sick
+sick-test-2565,A bunny is playing with a stuffed bunny,There is no bunny playing with a stuffed bunny,2,sick
+sick-test-1643,A person is kicking a soccer ball between their feet,The person who is playing soccer is kicking the ball between somebody's legs,0,sick
+sick-test-4232,A group of rollerbladers is lining up on the road,Rollerbladers are rolling in formation down a hill,1,sick
+sick-test-117,There is no motorcyclist riding a motorbike along a roadway,A motorcyclist with a red helmet is riding a blue motorcycle down the road,2,sick
+sick-test-2330,The girl is standing on the couch and crocheting,The girl is sitting on the couch and is crocheting,1,sick
+sick-test-2955,A dog in a colored coat is running across the yard,A brown and black dog is resting in the leaves,1,sick
+sick-test-3497,Two little boys are not wearing tuxedos,Two little boys are wearing tuxedos,2,sick
+sick-test-1940,The men are fist fighting in a ring,The men are not fist fighting in a ring,2,sick
+sick-test-4426,Two dogs are playing on the beach,Two dogs are playing on a beach,0,sick
+sick-test-4168,A young woman is carrying a lot of colorful scarves on the beach,A girl in gold and purple is holding a rainbow afghan,1,sick
+sick-test-2853,The woman is not seasoning the oil,The woman is seasoning the oil,2,sick
+sick-test-3062,A white dog is wearing a Christmas reindeer headband and is playing with a brown dog in the grass,The white dog is not wearing reindeer ears and isn't near a brown dog,2,sick
+sick-test-4602,The players is maneuvering for the soccer ball,The players is maneuvering for the basket ball,1,sick
+sick-test-885,There is no woman playing a flute,One woman is playing a flute,2,sick
+sick-test-2031,There are no kids jumping on a trampoline,Several kids are jumping on a trampoline,2,sick
+sick-test-3758,The blonde girl with the pink top is smiling and wearing funny glasses with a large nose attached,The blonde girl with the pink top is happily smiling and wearing funny glasses with a large nose attached,0,sick
+sick-test-351,The air is tricking a performing cyclist,The cyclist is performing a trick in the air,1,sick
+sick-test-255,Two cats are playing with a red ball,Two brown dogs are fighting over a red ball and are playing in the grass,1,sick
+sick-test-2457,A potato is being cut by a man,A man is slicing a potato,0,sick
+sick-test-497,There is no horse tossing the cowboy in red and blue pants,A horse is tossing the cowboy wearing pants of blue and red color,2,sick
+sick-test-2046,A woman is cutting a vegetable,A woman is slicing a vegetable,0,sick
+sick-test-3641,A small child is showing excitement on a swing set at the park,The girl is standing behind the little woman who is swinging,1,sick
+sick-test-1100,A man is sprinkling seasoning on several sliced and buttered loaves of bread,A person is sprinkling seasoning on several sliced and buttered loaves of bread,0,sick
+sick-test-3204,A horse and its rider are leaping quickly over a barrier,A horse and its rider are leaping over a barrier,0,sick
+sick-test-3398,A white dog is standing on the leaves on the ground,A white dog is standing on fallen leaves,0,sick
+sick-test-3266,Two people in two chairs are reading,Some people are sitting in lawn chairs and are reading books,1,sick
+sick-test-1278,There is no little girl playing a grand piano on stage,A little girl is playing a grand piano on stage,2,sick
+sick-test-3909,A man dressed in black and white is dropping the tennis racket and is waiting for the ball,A tennis player in mid game is holding a racquet,1,sick
+sick-test-4131,Two men are looking out and one is holding binoculars,Two men are looking out and one is holding a spyglass,1,sick
+sick-test-2698,A dog is swimming after a tennis ball,A dog is swimming after a ball,0,sick
+sick-test-3076,A surfer is leaning on a surfboard,There is no surfer leaning on a surfboard,2,sick
+sick-test-4614,A model is wearing a purple shirt and black leather chaps and is posing for the camera,The man dressed in leather chaps and a purple shirt is standing in front of someone lookers,1,sick
+sick-test-1304,A tiger is aimlessly walking around,A tiger is walking around a cage,1,sick
+sick-test-1390,The woman is walking the dog down the street,The woman is walking the dog,0,sick
+sick-test-368,A man and a woman are sitting comfortably on the bench,Nobody is sitting comfortably on the bench,2,sick
+sick-test-1732,A person is dancing,A man is thinking,1,sick
+sick-test-2798,A boy is talking to a leaf,A cat is jumping into a box,1,sick
+sick-test-627,A woman is peeling a potato,There is no woman peeling a potato,2,sick
+sick-test-309,The children aren't playing in front of a large door,The children are playing in front of a large door,2,sick
+sick-test-3004,The crowd is watching two cars designed for racing that are leaving the starting line,The crowd is watching two racing cars that are leaving the starting line,0,sick
+sick-test-1894,A man is riding a horse,A horse is being ridden by a man,0,sick
+sick-test-2369,A band is playing some instruments,There is no man playing an electronic keyboard,1,sick
+sick-test-3609,A smiling boy in winter clothes is waving his mittened hands outside a building in the snow,A young child dressed for cold weather is standing outside,0,sick
+sick-test-2527,A woman is pulling some sticky goo out of a bowl,Pasta is being put into a dish by a woman,1,sick
+sick-test-3716,A woman in a purple top is walking a bicycle between two stone columns,"A stone woman and bicycle are on top of two purple columns, between which people are walking",1,sick
+sick-test-1771,A squirrel is running around in circles,A squirrel is spinning around in circles,0,sick
+sick-test-731,A man is spitting,There is no man spitting,2,sick
+sick-test-2146,A paper plate is being cut by the man,The man is cutting a paper plate,0,sick
+sick-test-798,There is no badger shrewdly digging the earth,A badger is shrewdly digging the earth,2,sick
+sick-test-4163,Five people are standing in the grass with three dogs,Five people are running with three dogs in the green field beside the road,2,sick
+sick-test-36,Children covered by leaves are playing with red shirts,Three kids are jumping in the leaves,1,sick
+sick-test-1529,Nobody is brushing a cat,A person is combing the fur of a cat,2,sick
+sick-test-1375,The woman is storing away the eggs,The lady is breaking raw eggs into a bowl,1,sick
+sick-test-4624,People in costumes are walking around in the street,Two people dressed in green and red costumes are outside near the street,1,sick
+sick-test-2859,There is no woman slicing potatoes,A woman is slicing potatoes,2,sick
+sick-test-3221,There is no woman with black hair standing in front of a plywood wall,Two women with black hair are standing in front of a plywood wall,2,sick
+sick-test-2239,Some men are fighting,There are no men fighting,2,sick
+sick-test-3069,The child is delightedly playing with toys outdoors,The child is playing with toys outdoors,0,sick
+sick-test-1888,The woman with the knife is not slicing a pepper,A woman is slicing a green pepper,1,sick
+sick-test-1843,A toy train is violently striking a toy car,A toy train is striking a toy car,0,sick
+sick-test-3387,There is no family posing by the mantel and the Christmas tree,A happy family is posing by the fireplace,2,sick
+sick-test-1436,A man is riding a mechanical bull,The man is riding a mechanical bull,0,sick
+sick-test-1508,The puppy is playing with a plastic container,The dog is not playing with a plastic container,2,sick
+sick-test-3893,A man in a suit is not being surrounded by photographers,A man in a suit is being surrounded by photographers,2,sick
+sick-test-1201,Runners are competing in a race,Runners are not taking part in the race,2,sick
+sick-test-3502,Two small boys dressed in tuxedos are sitting on a red carpeted floor,Two little boys are not wearing tuxedos,2,sick
+sick-test-242,A man is performing a trick on a green bicycle,There is no man performing a trick on a green bicycle,2,sick
+sick-test-2554,Somebody is folding a piece of paper,Someone is folding a piece of paper,0,sick
+sick-test-1984,A man is breaking boards made of wood with his hand,A man is breaking tiles with his hands,1,sick
+sick-test-1589,A young boy is playing a wind instrument,A kid is playing an instrument,0,sick
+sick-test-3433,A dog with a black coat is standing in shallow water,A black dog is standing in shallow water,0,sick
+sick-test-2541,A tiger is walking around,A tiger is strolling around,0,sick
+sick-test-2022,A cute panda is lying down,A panda that is cute is lying down,0,sick
+sick-test-3655,A blue ball is being caught by the dog,The dog is catching a blue ball,0,sick
+sick-test-1005,"The woman is playing a guitar, which is acoustic, and singing",A person is playing a guitar and singing,0,sick
+sick-test-214,Two men are holding bikes and standing on the side of a road covered of snow,Two men with bikes are on the side of a snowy road,0,sick
+sick-test-4573,There is no snowboarder grinding down a long concrete rail,A person is doing a trick on a snowboard,1,sick
+sick-test-4264,A group of people are looking at sound equipment,A group of people are standing around a sound mixing console,0,sick
+sick-test-4351,A dog is catching a black frisbee,A large wet yellow cat is retrieving a toy,1,sick
+sick-test-2996,A cold cyclist is celebrating,Something is being celebrated by a cold cyclist,0,sick
+sick-test-3971,"The girl has red hair and eyebrows, several piercings in a ear and a drawing on the back",A girl with red hair and red eyebrows is in midspeech,1,sick
+sick-test-4275,People are crossing a rope bridge over a rocky stream,Three people are walking across a rope and wood bridge over a river,1,sick
+sick-test-3907,A tennis player in mid game is not holding a racquet,A man dressed in black and white is holding up the tennis racket and is waiting for the ball,1,sick
+sick-test-582,A man is playing a piano,There is no man playing a piano,2,sick
+sick-test-401,"A woman, who is old, is near a white dog",A woman and a dog are standing near a tree stump,1,sick
+sick-test-2506,A man is pouring cleaner into the sink,A man is cleaning the sink,0,sick
+sick-test-1594,The man is cheerfully hiking in the woods,A man is trekking in the woods,0,sick
+sick-test-3742,A young boy is playing in the park with his mother,There is no young boy playing in the park with his mother,2,sick
+sick-test-3805,Two dogs are looking at something that is splashing in the water,Two cats are looking at something that is splashing in the water,1,sick
+sick-test-4195,A dirty tan dog is rolling in the water and looking right at the camera,A dirty tan dog is rolling in the dirt and looking right at the camera,1,sick
+sick-test-506,An adult is in the amphitheater and is talking to a boy,"The man and the boy are standing at the top of the stairs, which are outdoors",1,sick
+sick-test-1788,The man is doing floor exercises,A man doing exercises is being floored,1,sick
+sick-test-992,One small child is drinking water from the cup,The kitten isn't eagerly drinking some milk from the bowl,1,sick
+sick-test-3178,The bicyclist is speeding on a city street,The bicyclist is riding on a city street,0,sick
+sick-test-1793,A monkey is riding a bike,A monkey is riding a bicycle,0,sick
+sick-test-1789,The man is not doing floor exercises,A man is doing exercises,1,sick
+sick-test-3409,The motocross rider is wearing blue and black pants,The motocross rider is standing naked,1,sick
+sick-test-2061,A person is slicing a piece of bread,Nobody is slicing a piece of bread,2,sick
+sick-test-9,A person in a black jacket is doing tricks on a motorbike,A man in a black jacket is doing tricks on a motorbike,0,sick
+sick-test-3946,A black and white dog is playing with a ruined volleyball in a brown field,A black and white dog is playing with a broken volleyball,0,sick
+sick-test-1509,A man is jumping onto a wall which is low,A man is jumping onto a low wall,0,sick
+sick-test-955,A person is singing and playing a guitar,A person is singing and playing the guitar,0,sick
+sick-test-976,A chimp is angrily kicking a target,A chimp is missing the target,2,sick
+sick-test-2752,There is no man playing with a skull,The man is playing with a skull,2,sick
+sick-test-3295,"The player in purple, white and black is not playing near the end of the field",A man is wearing a sports uniform and is running down the field,1,sick
+sick-test-141,A man is on a rock high above some trees and is standing in an uncomfortable position,A man is on a rock high above some trees and is standing in a strange position,0,sick
+sick-test-901,A cheetah is chasing its prey across a field,A cheetah is quickly running behind its prey.,0,sick
+sick-test-1757,There is no person writing,The person is writing with a pencil,2,sick
+sick-test-4211,An old man with a grey beard is riding a bike,The bicycle is being ridden by a man wearing a beret on a recreation trail,1,sick
+sick-test-4390,A boy in blue shirt is looking at his hand near a stack of blocks on table,A boy is playing a game with steel blocks,1,sick
+sick-test-4273,A young couple is lying in bed,A young couple is lying on a bed together,0,sick
+sick-test-4187,A man is standing on a black jeep on a dirt hill,A man is standing on a dirt hill next to a black jeep,0,sick
+sick-test-1518,There is no man pouring oil into a pan,A man is pouring oil into a skillet,2,sick
+sick-test-1884,A woman is slicing a green pepper,There is no woman slicing a green pepper,2,sick
+sick-test-4348,A boy is sitting in a seat,A toddler is standing up,1,sick
+sick-test-559,A man is opening a package that contains headphones,A man is opening a package that doesn't contain headphones,2,sick
+sick-test-1474,Different teams are playing football on the field,Different teams are playing football on a field,0,sick
+sick-test-80,A wild deer is jumping a fence,A deer is jumping a fence,0,sick
+sick-test-1245,A man is putting a trumpet away,The man is playing a guitar,1,sick
+sick-test-82,A wild deer is jumping a fence,A deer is jumping over a fence,0,sick
+sick-test-463,"The man is on ground which is mostly barren, filming a wheelie done with a motorcycle.",A man in a blue jumpsuit is courageously performing a wheelie on a motorcycle,1,sick
+sick-test-665,There is no man frying a tortilla,A man is frying a tortilla,2,sick
+sick-test-2610,The drums are being played by a man,A man is playing the drums,0,sick
+sick-test-921,Some bells are ringing near a cook slicing peppers,The person is dicing up a pepper which is orange,1,sick
+sick-test-1088,A woman is cracking an egg into a bowl,A woman is placing a bowl with a crack near an egg,1,sick
+sick-test-3480,The black dog is climbing on a rock,The black dog is not climbing on a rock,2,sick
+sick-test-2871,The man is standing on a rocky mountain and gray clouds are in the background,The man is not standing on a rocky mountain and gray clouds are not in the background,2,sick
+sick-test-304,A white and brown dog is walking through the water with difficulty,A brown and white coat is floating across shallow water near a trotting dog,1,sick
+sick-test-1785,A man is lazing,A man is doing exercises,1,sick
+sick-test-2761,A man is shooting a shotgun,There is no man shooting a shotgun,2,sick
+sick-test-2516,A man is petting two dogs,Two dogs are being petted by a man,0,sick
+sick-test-2511,A woman is deep frying food,Food is being deep fried by a woman,0,sick
+sick-test-1467,There is no woman penciling on eyeshadow,The woman is penciling on eyeshadow,2,sick
+sick-test-2683,A boy is playing on a toy phone,The man is drawing a gun,1,sick
+sick-test-3773,A great dog is climbing a steep hill,A great dog is getting down a steep hill,2,sick
+sick-test-2818,A woman is dancing near a fire,There is no woman dancing near a fire,2,sick
+sick-test-3747,One little boy with brown hair is jumping off of the brown chair onto the floor,A little boy with brown hair is jumping off of a brown chair onto the floor,0,sick
+sick-test-2181,There is no rhino grazing in a field,The rhino is grazing on the grass,2,sick
+sick-test-4027,Some young dirt bikers are getting a dirt bike up a sandy hill,A young man is getting a motocross bike up a dirt hill,1,sick
+sick-test-1162,A woman is slicing a carrot,There is no woman slicing a carrot,2,sick
+sick-test-4680,Two race cars are on a road in front of a grassy parking area,No race car is on a road in front of a grassy parking area,2,sick
+sick-test-342,A young climber is making a rock wall for the boys,The young boy is climbing the wall made of rock,1,sick
+sick-test-2590,Someone is playing piano,A person is playing a keyboard,0,sick
+sick-test-3956,A family is purchasing something at the vending machine,A family is buying something at the vending machine,0,sick
+sick-test-1076,A man is taking pictures of a lake,A man is attentively taking pictures of a lake,0,sick
+sick-test-42,Two children are lying in the snow and are making snow angels,Nobody in snowsuits is lying in the snow and making snow angels,2,sick
+sick-test-2347,There is no woman riding on an elephant,A woman is riding on an elephant,2,sick
+sick-test-1911,A man is rising from a swamp,A man is coming out of the water,0,sick
+sick-test-1670,The woman is slicing herbs,A woman is slicing herbs,0,sick
+sick-test-2773,A cow is not eating hay,A cow is eating hay,2,sick
+sick-test-118,A motorcyclist with a red helmet is riding a blue motorcycle down the road,A motorcyclist is riding a motorbike along a roadway,0,sick
+sick-test-3096,A bike is being ridden by a person,A person is riding a bike,0,sick
+sick-test-1123,The man is eating cereal,There is no man eating cereal,2,sick
+sick-test-137,The woman is not wearing glasses or a headdress,A woman is wearing an Egyptian headdress,2,sick
+sick-test-2898,A dog with golden fur is in the water,A dog with golden fur is out of the water,2,sick
+sick-test-1064,There is no baby playing with a dog,A baby is playing with a dog,2,sick
+sick-test-2878,A dog is furiously chasing a ball through dirt,A dog is chasing a ball through dirt,0,sick
+sick-test-1985,A man is breaking a wooden hand against a board,A man is breaking tiles with his hands,1,sick
+sick-test-2069,The animal with big eyes is sleeping,The animal with big eyes is eating,2,sick
+sick-test-2390,There is no man carrying a woman,A man is carrying a woman,2,sick
+sick-test-979,The woman isn't pouring oil into a skillet,The woman is pouring oil into a skillet,2,sick
+sick-test-1160,A person is cutting an onion,One person is cutting an onion,0,sick
+sick-test-1920,The girl is exercising,A girl is exercising,0,sick
+sick-test-2559,A girl is using sign language,A girl is communicating with sign language,0,sick
+sick-test-108,A motorcycle rider is standing up on the seat of a white motorcycle,A motorcycle is riding standing up on the seat of the vehicle,0,sick
+sick-test-1970,A man is climbing up a rope,The man is not climbing up a rope,2,sick
+sick-test-1505,The dog is not playing with a plastic container,The dog is playing with a plastic container,2,sick
+sick-test-3835,There is no person riding a bike along a muddy trail,A person is riding a dirt bike down a dirt hill,1,sick
+sick-test-193,There is no dog chasing another or holding a stick in its mouth,Two dogs are running and carrying an object in their mouths,1,sick
+sick-test-2790,A woman is cracking eggs,A man is talking to a boy,1,sick
+sick-test-2140,A shoe is being tied by a man,A man is tying a shoe,0,sick
+sick-test-877,A man is pushing the buttons of a microwave,The buttons of a microwave are being pushed by a man,0,sick
+sick-test-3141,A blond boy is sliding down a dune of sand on a skateboard,A woman is snowboarding down an incline and another woman is standing behind her,1,sick
+sick-test-4640,A man on a green bike is performing tricks on a dirt ramp,A man on a green car is performing tricks on a dirt ramp,1,sick
+sick-test-1787,The man is not doing floor exercises,The man is doing floor exercises,2,sick
+sick-test-182,"A man, a woman and two girls are walking on the beach",A group of people is near the sea,0,sick
+sick-test-4289,A toddler is playing with a plastic scooter toy,A young child is riding a three wheeled scooter down the sidewalk,1,sick
+sick-test-2729,Someone is stirring chili in a kettle,Someone is stirring a pot of chili with a spoon,1,sick
+sick-test-3269,The brown dog is sniffing the back of a small black dog,There is no large brown dog and small grey dog standing on a rocky surface,1,sick
+sick-test-4198,An Arabic man isn't wearing a white hat,An Arabic man is wearing a white hat,2,sick
+sick-test-3503,Two small boys dressed in tuxedos are sitting on a red carpeted floor,Two little boys are wearing tuxedos,0,sick
+sick-test-4706,A golden retriever is running,A golden retriever is not running,2,sick
+sick-test-1372,The lady is breaking raw eggs into a bowl,The lady isn't breaking raw eggs into a bowl,2,sick
+sick-test-2802,There is no man cutting a fish,A man is cutting a fish,2,sick
+sick-test-1004,"The woman is playing a guitar, which is acoustic, and singing",One person is playing the guitar and singing,0,sick
+sick-test-1623,There is no boy hanging a fishing rod and running in front of a fish,A boy is hanging a fishing rod and running in front of a fish,2,sick
+sick-test-1193,The man is slicing a potato,The man is slicing the potato,0,sick
+sick-test-2372,A person is exercising,A man is dancing,1,sick
+sick-test-3016,A policeman is sitting on a motorcycle,A policeman is getting off of a motorcycle,2,sick
+sick-test-585,A woman is removing ingredients from a bowl,A woman is adding ingredients to a bowl,2,sick
+sick-test-3464,A woman and three men are posing for a photo,Three men and a woman are running away from a picture,2,sick
+sick-test-93,A child is hitting a baseball,A child is missing a baseball,2,sick
+sick-test-2342,A little boy is playing a guitar,A guitar is being played by a boy,0,sick
+sick-test-4466,Two little boys are playing outside with a soccer ball on the green grass,There are no little boys playing outside with a soccer ball on the green grass,2,sick
+sick-test-1211,A man is racing,A man is running down the road,1,sick
+sick-test-4441,There is no dog standing on the side of a mountain,A dog is standing on the side of a mountain,2,sick
+sick-test-1536,A woman is chopping broccoli,The woman is chopping garlic,1,sick
+sick-test-3772,A light brown dog is running up a street,There is no light brown dog running up a street,2,sick
+sick-test-1779,A man is playing the drums,There is no man playing the drums,2,sick
+sick-test-3362,There is no snowboarder doing a flip over a mound of snow,Somebody is jumping in the air on a board,1,sick
+sick-test-3999,A woman is looking down and is wearing a wedding veil,A boy is looking down and wearing a wedding veil,1,sick
+sick-test-4775,Two young boys are looking up at the camera and one is sticking out his tongue,Two kids are looking up at the camera and one is sticking out his tongue,0,sick
+sick-test-3273,A black dog in the snow is jumping off the ground and catching a stick,A black dog in the snow is leaping off the ground and catching a stick,0,sick
+sick-test-1492,A man in a suit is standing at a microphone and singing,The man is staging a microphone and is singing,0,sick
+sick-test-4535,A man is standing at the wheel of a classic American car that has its door and trunk open,The man in blue is posing for a picture next to a car,1,sick
+sick-test-768,A woman is cutting broccoli,A woman is slicing vegetables,0,sick
+sick-test-4308,An animal is swimming in a body of water,A brown dog is standing in a lake,1,sick
+sick-test-1171,The lady is adding cheese to the sauce,A man is taking a plate of shredded cheese off of a pot of sauce,1,sick
+sick-test-1615,A kitten is playing with a blue rope toy,A kitten is playing with a toy made of blue rope,0,sick
+sick-test-2593,A man is diving into a pool,A man is diving into the water,0,sick
+sick-test-902,There is no lion pacing tiredly in a pen,A lion is pacing tiredly in a pen,2,sick
+sick-test-1393,There is no small guinea pig gnawing and eating a piece of carrot on the floor,A guinea pig is eating a carrot,2,sick
+sick-test-3237,There is no one climbing on the grotto with a pink interior,"Four middle eastern children, three girls and one boy, are climbing on the grotto with a pink interior",2,sick
+sick-test-686,There is no man making a phone call,A man is making a call on a cell phone,2,sick
+sick-test-3513,A dog with a muzzle and a blue jacket is running around the yard,A dog with a blue muzzle is running around the yard with a jacket,1,sick
+sick-test-4228,The people are standing at a parade,A group of people is gathering at a stand at the fair,1,sick
+sick-test-701,A person is playing the keyboard,There is no man playing a keyboard,1,sick
+sick-test-2462,A woman is frying something in a pan,There is no woman frying something in a pan,2,sick
+sick-test-2822,A man is diving off a rock,A man is diving off a cliff,1,sick
+sick-test-3864,A dog is running through a field and is chasing a ball,A dog is running towards a toy,0,sick
+sick-test-3834,A person is riding a dirt bike down a dirt hill,A person is riding a bike along the trail,1,sick
+sick-test-4689,A group of children in a building's basement is playing maracas and tambourines,A group of children is playing tambourines,0,sick
+sick-test-1754,The person is not writing with a pencil,The person is writing with a pencil,2,sick
+sick-test-1224,A baby rhino is following an adult rhino,"A rhino, which is a youngling, is walking around a pen with its mother",0,sick
+sick-test-523,An old woman is shirtless and is clumsily dropping two newspapers,An old woman is wearing a rose patterned shirt and is clumsily carrying two newspapers,2,sick
+sick-test-3246,A small child in a pink sweater is climbing a concrete staircase,There is no small child in a pink sweater climbing a concrete staircase,2,sick
+sick-test-1307,The monkey is brushing a bull dog,The monkey is not brushing a bull dog,2,sick
+sick-test-15,A person is riding the bicycle on one wheel,A person in a black jacket is doing tricks on a motorbike,1,sick
+sick-test-2512,A woman is not frying some food,A woman is deep frying food,2,sick
+sick-test-2628,A woman is peeling food,A man is passionately playing a guitar in front of an audience,1,sick
+sick-test-1889,A woman is slicing a pepper which is green,The woman with a knife is slicing a pepper,0,sick
+sick-test-2557,Someone is folding a piece of paper,A person is not folding a piece of paper,2,sick
+sick-test-4603,A man in green is kicking a soccer ball and a man in purple and white is rising up,A man in green is kicking a soccer ball and a man in purple and white is falling down,2,sick
+sick-test-3445,A child is sitting in a red and yellow toy car,A child is sitting in a toy car colored in red and yellow,0,sick
+sick-test-2766,There is no famous singer dancing on the ceiling,A famous singer is dancing on the ceiling,2,sick
+sick-test-410,"Two people are in the snow not wearing clothes, which provides camouflage.","Two people are in the snow, wearing clothes that provide camouflage",2,sick
+sick-test-1573,A man is powerfully kicking a soccer ball,A man is kicking a soccer ball,0,sick
+sick-test-395,The kid is sliding in the snow,A boy on a red and black slide is wearing a jacket and a hat and has knees which are covered in snow,1,sick
+sick-test-3336,A dog is running alongside a fence on a dirt track,A dog is running alongside a fence on a track full of dirt,0,sick
+sick-test-258,The black and white dog is running and a person stands behind it,The black and white dog isn't running and there is no person standing behind,2,sick
+sick-test-1861,There is no boy looking at a calendar,A boy is studying a calendar,2,sick
+sick-test-2943,A woman in jeans is sitting on the saddle of a horse,There is no person wearing jeans sitting on top of a horse saddle,2,sick
+sick-test-1908,A man is stopping in the middle of a road,The man is walking along a path through the wilderness,1,sick
+sick-test-1593,The man is hiking in the woods,The man is not hiking in the woods,2,sick
+sick-test-64,Five children are standing in front of a wooden hut,Five children are standing in front of a hut made of wood,0,sick
+sick-test-1761,A man is dancing,A man is standing still,1,sick
+sick-test-1521,The woman and the man are not travelling by car,The woman and the man are travelling by car,2,sick
+sick-test-1045,A boy in his teens is talking to a girl with a webcam,One man is chatting with a girl with an internet camera,1,sick
+sick-test-3713,A girl is getting a tattoo on her hand,A tattoo is being drawn by the woman in the white sweater on the hand of a teenager,1,sick
+sick-test-3801,There is no man squatting in brush and taking a photograph,A man is crouching and holding a camera,1,sick
+sick-test-4600,A person with a red hooded jacket and a black backpack is walking near a rocky wall,A person with a red hooded jacket and a black backpack is moving near a rocky wall,0,sick
+sick-test-2162,The men are having a conversation,The men are talking,0,sick
+sick-test-4117,A girl in a white dress is running,A little girl is smiling and running inside,1,sick
+sick-test-4409,A young girl in a bikini is jumping on the beach,A girl with a bikini is playing in the sand,1,sick
+sick-test-285,A woman is sitting and looking at the waterfall,Somebody is sitting at the waterfall and looking at a woman,1,sick
+sick-test-1131,The woman is adding sugar to the meat,The woman is not adding sugar to the meat,2,sick
+sick-test-4057,A boy is wearing sunglasses,A girl is wearing sunglasses,1,sick
+sick-test-1583,A kid is practicing with an instrument,A kid is playing an instrument,0,sick
+sick-test-973,The driver's car is parked by a man,The windows are being cleaned by a man,1,sick
+sick-test-586,A woman is cracking some eggs into a bowl,A woman is cracking some eggs into a container,0,sick
+sick-test-2740,A small dog is lying on the bed,A small dog is lying on a bed,0,sick
+sick-test-1218,A man is idling,The man is playing the piano with his nose,1,sick
+sick-test-4013,A black dog is running across a rocky landscape,A black cat is walking along rocky terrain,1,sick
+sick-test-1174,Some cameras are being burned by a person with a blow torch,A person is burning some cameras with a blow torch,0,sick
+sick-test-734,A man is spitting on the ground,A man is talking,1,sick
+sick-test-120,There is no dog leaping in the air,A dog is leaping high in the air and another is watching,2,sick
+sick-test-1165,The oriental lady is cutting a carrot into thin pieces,A carrot is being sliced by a woman,0,sick
+sick-test-3067,A woman in a red dress is putting away an instrument,A woman in a red dress is playing an instrument,2,sick
+sick-test-1895,There is no man riding a horse,A man is riding a horse,2,sick
+sick-test-1742,A dog is walking away from a baby,A dog is licking a baby,1,sick
+sick-test-3927,Two men are carrying colorful baskets and blankets and walking near a building,Two people are walking with laden baskets and blankets,0,sick
+sick-test-612,A woman is talking on a telephone,Two boys are not talking on the phone,1,sick
+sick-test-2525,A boy is saying a word,A baby is talking,1,sick
+sick-test-18,A man who is playing dunks the basketball into the net and a crowd is in background,The player is dunking the basketball into the net and a crowd is in background,0,sick
+sick-test-462,The man is doing a wheelie with a motorbike in a field which is mostly barren,A man in a blue jumpsuit is courageously performing a wheelie on a motorcycle,1,sick
+sick-test-524,An old woman is shirtless and is clumsily dropping two newspapers,A woman is wearing sunglasses of large size and is holding newspapers in both hands,1,sick
+sick-test-1256,A woman is dancing in a cage,There is no woman dancing in a cage,2,sick
+sick-test-3189,A small bee is landing on a bunch of yellow flowers,There is no small bee landing on a bunch of yellow flowers,2,sick
+sick-test-3167,The goal is being guarded by a hockey player in a yellow jersey,A hockey player in a yellow jersey is guarding the goal,0,sick
+sick-test-3350,"A woman is wearing a shirt, which is blue, with a white vest and a white cap and is talking and marching",A woman is wearing a blue shirt with a white vest and a white cap and is talking and marching,0,sick
+sick-test-3573,There is no man wearing a long sleeved blue shirt and jeans and riding a unicycle down a street,A man is wearing a long sleeved blue shirt and jeans and is riding a unicycle down a street,2,sick
+sick-test-2371,A woman is exercising,A person is exercising,0,sick
+sick-test-4053,A dog is running on the beach,The dog is moving through the wet sand,1,sick
+sick-test-3571,The man in the straw hat is not smoking a cigarette,A man is wearing a straw hat and smoking a cigarette,2,sick
+sick-test-2714,A man is cutting a boot with a sword,There is no man cutting a boot with a sword,2,sick
+sick-test-804,The man is typing on a machine used for stenography,A man is typing on a machine used for stenography,0,sick
+sick-test-632,The hungry woman is eating,The woman is eating,0,sick
+sick-test-1205,The runners are racing impetuously around a track,Runners are competing in a race,0,sick
+sick-test-2605,A man is riding a scooter,A man is not riding a scooter,2,sick
+sick-test-3476,The black dog is walking through the tall grass,The black dog is not running through the grass,0,sick
+sick-test-2185,A man and a woman are running together and holding hands,A couple is running and holding hands,0,sick
+sick-test-4061,Kids are being dressed in costumes and playing a game,Kids are not dressed in costumes and playing a game,2,sick
+sick-test-2279,A man is playing a harp,A man is playing a keyboard,1,sick
+sick-test-1751,The person is writing,A person is writing,0,sick
+sick-test-424,A person in biking gear is standing steadily in front of some mountains,There is no person in bike gear standing steadily in front of the mountains,2,sick
+sick-test-2907,The girl is carrying a sign and a group of people is following her,There is no young girl in a blue shirt walking on the sidewalk and holding up a pink sign,2,sick
+sick-test-1659,An airplane is flying through the air,An airplane is being stationed on the ground,2,sick
+sick-test-4422,A blond kid is going down a slide and throwing up his arms,A blond child is going down a slide and throwing up his arms,0,sick
+sick-test-1406,A woman is cooking an egg in a skillet,A woman is pouring a mixture into a bowl and mixing it,1,sick
+sick-test-4658,A cluster of four brown dogs are playing in a field of brown grass,There is no dog playing in a field of brown grass,2,sick
+sick-test-473,"A bubble blew, dyeing the girl's shirt red.",The girl in the red shirt is blowing a bubble,1,sick
+sick-test-157,A man is playing a guitar on stage,A person has blonde and flyaway hair and is playing a guitar,1,sick
+sick-test-171,A group of people is near the ocean,A group of children in uniforms is standing at a gate and one is kissing the mother,1,sick
+sick-test-124,The dancer is dancing in front of the sound equipment,The blond girl is dancing in front of the sound equipment,1,sick
+sick-test-202,A white and tan dog is running through a field,A brown and white dog is running through the tall grass,1,sick
+sick-test-2805,A man is slicing a fish,There is no man cutting a fish,2,sick
+sick-test-2314,There is no monkey practicing martial arts,A monkey is kicking a person,1,sick
+sick-test-2750,The man is not playing the guitar,The man is playing the guitar,2,sick
+sick-test-1542,There is no man sitting on the floor and playing a guitar,A man is sitting on the floor and is playing a guitar,2,sick
+sick-test-2394,A baby is not crawling happily,A baby is crawling happily,2,sick
+sick-test-1532,The woman is chopping garlic,The woman is not chopping garlic,2,sick
+sick-test-2351,A boy is playing a guitar,A kid is playing guitar,0,sick
+sick-test-305,A white and brown dog is walking through the water with difficulty,A dog that has a brown and white coat is trotting through shallow water,1,sick
+sick-test-3943,A black and white dog is playing with a new volleyball,A black and white dog is playing with a broken volleyball,1,sick
+sick-test-2099,There is no woman chopping up an octopus,A woman is chopping up an octopus,2,sick
+sick-test-125,The blond girl is dancing behind the sound equipment,The blond girl is dancing in front of the sound equipment,1,sick
+sick-test-3631,A tan dog is jumping up and catching a tennis ball,A red dog is sitting and dropping a tennis ball from its mouth,1,sick
+sick-test-3161,The sun is shining on the face of the girl who is in a yellow dress,A girl in a brown dress is being surrounded by children and is closing her eyes,1,sick
+sick-test-1878,A woman is scrubbing a zucchini with a vegetable brush,The person is scrubbing a zucchini,0,sick
+sick-test-2019,Some food is being eaten by a man,A man is eating some food,0,sick
+sick-test-2897,There is no brown dog standing in the water,A brown dog is standing in the water,2,sick
+sick-test-4778,The large dog is walking outside and is carrying a colorful toy in its mouth,The large dog is walking outside and is holding a colorful toy in its mouth,0,sick
+sick-test-4484,A woman in a black dress is pulling a cart and is standing near two men who are seated on a park bench,A lady is wearing a black dress and is carrying a white cross,1,sick
+sick-test-3422,A female wearing pink gloves and a brown jacket is smiling in the snow,There is no young Asian woman with pink gloves standing in the snow,1,sick
+sick-test-911,A flute is being played by a man,The flute is being played by one man,0,sick
+sick-test-3360,There is nobody jumping in the air on a board,Somebody is jumping in the air on a board,2,sick
+sick-test-3634,The bearded man is not sitting on a train,The bearded man is sitting on a train,2,sick
+sick-test-4109,A black dog is jumping from a dock into the water,A black animal is jumping from a dock into the water,0,sick
+sick-test-3420,A young Asian woman with pink gloves is standing in the snow,A female wearing pink gloves and a brown jacket is not smiling in the snow,1,sick
+sick-test-2507,The man is not playing the drums,The man is playing the drums,2,sick
+sick-test-2375,A woman is cutting potatoes,There is no woman cutting potatoes,2,sick
+sick-test-288,A woman is sitting and looking at the waterfall,The man in a grey t-shirt is sitting on a rock in front of the waterfall,1,sick
+sick-test-1716,One woman is handing volleyballs to another woman,One woman is denying the volleyballs to another woman,1,sick
+sick-test-2117,The man is drawing,The man is not drawing,2,sick
+sick-test-4346,A toddler is sitting in a seat,A toddler is sitting down,0,sick
+sick-test-2515,A woman is deep frying food,A woman is frying some food,0,sick
+sick-test-24,Two people are kickboxing and spectators are watching,Two people are fighting and spectators are watching,0,sick
+sick-test-1309,A monkey is brushing the dog,A bull dog is brushing the monkey,1,sick
+sick-test-1817,Four young men are running away and a car is staying put behind them,The boys are standing in front of the burning car,1,sick
+sick-test-737,A woman is slicing meat with a sharp knife,A woman is slicing meat with a knife,0,sick
+sick-test-716,A woman is cutting shrimps,A man is chopping butter into a container,1,sick
+sick-test-3163,A group of women are wearing pink bunny ears and are pointing to the right,Several women are wearing pink bunny ears and are pointing to the right,0,sick
+sick-test-1887,The pepper is being sliced by a woman with a knife,A woman is slicing a green pepper,0,sick
+sick-test-3035,"A dog, which has a black coat, is running in the grass and its tongue is hanging out",A black dog is running in the grass and its tongue is hanging out,0,sick
+sick-test-3406,A boy and a girl are playing on the outdoor gym,Some children are playing on a playground,0,sick
+sick-test-1451,A girl is applying makeup to her face,A lady is putting on makeup,0,sick
+sick-test-1580,The man is cutting the tape on the box,The man is not cutting the tape on the box,2,sick
+sick-test-2884,A boy has a blue face and dirt on the shirt,A boy in a blue shirt has dirt on his face,1,sick
+sick-test-4033,An older man and a woman are riding bikes on the boardwalk near the water,A middle aged man and woman are riding bikes down a road beside the water,0,sick
+sick-test-4765,A motorcycle racer is riding a red and black bike,The motorcycle racer is riding a red and black bike,0,sick
+sick-test-664,A man is frying a tortilla,A man is frying food,0,sick
+sick-test-3658,The dog is catching a blue ball,A dog is chasing a ball,1,sick
+sick-test-1758,The person is writing with a pencil,A person is writing,0,sick
+sick-test-2760,A man is shooting a shotgun,A man is shooting a weapon,0,sick
+sick-test-3341,There is no young girl in a winter coat jumping off a boulder into the sand at a beach,A young girl in a winter coat is jumping off a boulder into the sand at a beach,2,sick
+sick-test-239,Two children are hanging on a large branch,Two children and an adult are not standing next to a tree limb,1,sick
+sick-test-403,A dog is excitedly playing with water in the grass,There is no dog excitedly playing with water in the grass,2,sick
+sick-test-3429,A rollerblader is performing a trick on a ramp,A man on inline skates is skating at a park built for skating,1,sick
+sick-test-1173,The lady is adding cheese to the sauce,A man is pouring a plate of shredded cheese into a pot of sauce,1,sick
+sick-test-4294,Three men are sitting on a hill and looking at the mountains and sky,Three men are sitting on a hill and looking at the sea,1,sick
+sick-test-1209,A man is running,A man is standing still,1,sick
+sick-test-1847,The person is not slicing onions,A person is peeling an onion,1,sick
+sick-test-1998,The man is throwing knives at a tree,A man is outside and is throwing blades at a target which is close,1,sick
+sick-test-4291,The young child is riding a three wheeled scooter down the sidewalk,A toddler is riding a plastic scooter toy,0,sick
+sick-test-1929,The women are dancing outside,A few people are dancing,0,sick
+sick-test-3187,A young girl is standing on one leg,A young girl is standing on both legs,2,sick
+sick-test-1682,A woman is absently peeling a potato,A woman is peeling a potato,0,sick
+sick-test-2874,A topless person with a back pack is in front of a pile of rocks and clouds are in the background,"The man is standing on a mountain, which is rocky, and gray clouds are in the background",1,sick
+sick-test-4647,A woman is sitting wearing swim gear,A young swimmer is sitting in a bathing suit and waiting for the next race,1,sick
+sick-test-3509,A man is standing on a sidewalk,A man is standing tiredly next to a bus,1,sick
+sick-test-3546,The man is doing a wheelie on a mountain bike,A man on a bicycle is riding on one wheel only,0,sick
+sick-test-2113,A woman is slicing a tomato,A woman is cutting a tomato,0,sick
+sick-test-1183,A person is slicing a carrot into pieces,A carrot is being sliced into pieces by a person,0,sick
+sick-test-3962,A female cheerleader is sitting on the knee of a male cheerleader,A female cheerleader is sitting on the knee of a man,0,sick
+sick-test-3092,The dark skinned male is standing on one hand in front of a yellow building,A black man is skillfully break dancing on the pavement,1,sick
+sick-test-1835,There are no racers running down a track,Men are running a race,1,sick
+sick-test-4245,Three children are running down a grassy hillside,Three children are running down hill,0,sick
+sick-test-4623,People in costumes are sitting in the street,Two people dressed in green and red costumes are outside on the sidewalk,1,sick
+sick-test-3331,A couple of white dogs are running and jumping along a beach,Two white dogs are running and jumping along a beach,0,sick
+sick-test-465,A woman is being kissed by a man,A lady is being kissed by a man,0,sick
+sick-test-2127,There is no dog barking,A dog is barking,2,sick
+sick-test-3108,Two adults are sitting in the chairs and are watching the ocean,Some adults are sitting in the chairs and are watching the ocean,0,sick
+sick-test-1969,A man is being roped before climbing,A man is climbing a rope,1,sick
+sick-test-3852,A dog is jumping at a shiny blue soccer ball in a field of dry leaves,An animal is jumping at a shiny blue soccer ball in a field of dry leaves,0,sick
+sick-test-4410,A young girl in a bikini is jumping on the beach,No girl with a bikini is playing in the dunes,1,sick
+sick-test-301,A white man is walking a dog through brown water with difficulty,A dog that has a brown and white coat is trotting through shallow water,1,sick
+sick-test-2385,The man is not exercising,A man is doing pull-ups,2,sick
+sick-test-2466,A man is playing the piano,There is no man playing the piano,2,sick
+sick-test-2587,The piano is being played by someone,Someone is playing piano,0,sick
+sick-test-2333,A man is sitting in the rain,A man is dancing in the rain,1,sick
+sick-test-1336,The lady is carefully slicing up the meat,The lady is cracking an egg for the mixer,1,sick
+sick-test-3838,A man in a blue cowboy hat is riding a black horse,A man in a blue cowboy hat is riding a white horse,1,sick
+sick-test-3777,People are not walking through a crowded street,People are walking through a crowded street,2,sick
+sick-test-2709,There is no man spitting,A man is spitting,2,sick
+sick-test-1321,A man with a hard hat is dancing,A man is wearing a hat which is hard and is dancing,0,sick
+sick-test-906,A lion is pacing tiredly in a pen,There is no lion walking,2,sick
+sick-test-4694,An elderly man is sitting on a bench,An old person is sitting on a bench,0,sick
+sick-test-2021,A pizza is being eaten by a man,A man is eating some food,0,sick
+sick-test-2482,A man is riding a water toy in the water,A man is playing with a water toy in the water,0,sick
+sick-test-221,There is no man standing near the water and holding fishing poles,Two men are standing near the water and are holding fishing poles,2,sick
+sick-test-272,"The woman wearing silver pants, pink bellbottoms and a pink scarf isn't riding a bike","The woman wearing silver pants, pink bellbottoms and a pink scarf is riding a bike",2,sick
+sick-test-3728,A river is being crossed by a dog on a bridge made from a fallen tree,A dog is crossing a river on a bridge made from a fallen tree,0,sick
+sick-test-2919,A dog is chasing the tail of an animal in the grass,A small dog is chasing a large brown cow,1,sick
+sick-test-4498,No person is hiking,The person is hiking,2,sick
+sick-test-1684,A woman is cleaning a shrimp,There is no woman cleaning a shrimp,2,sick
+sick-test-3523,A person with a green shirt is jumping high over the grass,A young boy is jumping in the air with his knees bent and arms spread,1,sick
+sick-test-2982,The boy and the girl are not playing and wearing arm floats,A boy and a girl in swimsuits are wearing arm floats,1,sick
+sick-test-2560,There is no girl communicating with sign language,A girl is communicating with sign language,2,sick
+sick-test-1374,The lady is breaking raw eggs into a bowl,Eggs are being cracked into a bowl by the woman,0,sick
+sick-test-730,A man is spitting on the ground,A man is spitting,0,sick
+sick-test-4114,A bride in a white dress is running,A girl in a white dress is running,0,sick
+sick-test-2903,A young girl in a blue shirt is walking on the sidewalk and holding up a pink sign,There is no young girl in a blue shirt walking on the sidewalk and holding up a pink sign,2,sick
+sick-test-3223,Two young women with folded arms are looking away from the screen,Two young women with folded arms are looking at the screen,2,sick
+sick-test-1606,The lady is stirring meat in a bowl,A lady is mixing a meat mixture in a bowl,0,sick
+sick-test-1355,The man is gracefully singing and playing the guitar,A man is playing a guitar,0,sick
+sick-test-1642,The soccer player is not kicking the ball between somebody's legs,The soccer player is kicking the ball between somebody's legs,2,sick
+sick-test-1811,The woman is handling a frog,A person is holding a frog,0,sick
+sick-test-220,Two men are standing near the water and are holding fishing poles,Two men are standing near the water and are holding tools used for fishing,0,sick
+sick-test-4155,The person is going into the water,The person is not going into the water,2,sick
+sick-test-2807,A person is not frying,A person is frying some food,2,sick
+sick-test-4222,A girl is hitting a little tee with a baseball,A little girl is hitting a baseball off a tee,1,sick
+sick-test-501,The cowboy in blue and red pants is being tossed by a horse,A man is falling off a horse on a track and is laid in the wild,1,sick
+sick-test-2051,A dog is playing with a toy,There is no dog playing with a toy,2,sick
+sick-test-2694,The man is using a sledgehammer to break a concrete block that is on another man,A man is breaking a block of concrete with a sledge hammer,0,sick
+sick-test-1059,The cat is licking a shallow dish full of milk,The cat is licking milk from a saucer,1,sick
+sick-test-946,The parrot is talking into the microphone,The parrot is speaking,0,sick
+sick-test-968,The windows are being cleaned by a man,The man has a window of time to clean himself,1,sick
+sick-test-1166,The oriental lady is cutting a carrot into thin pieces,A woman is slicing a carrot,0,sick
+sick-test-3822,A man on a motorcycle is riding on a track and waving,The person on the motorcycle is not holding up an arm,2,sick

@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "model_name": "llama-1b-instruct",
+    "r": 16,
+    "lora_alpha": null,
+    "lora_dropout": 0.05,
+    "targets": "all",
+    "n_train": 50000,
+    "n_heldout": 600,
+    "epochs": 1.0,
+    "max_steps": -1,
+    "lr": 0.0002,
+    "batch_size": 32,
+    "eval_every": 50,
+    "seed": 0,
+    "eval_path": "data/snli_cv_sets.pkl",
+    "output_dir": "lora",
+    "wandb_project": "neel-shah-uva/nlp1-project3",
+    "print_name": false
+  },
+  "run": "llama-1b-instruct_r16_a32_all_n50000_lr0.0002_e1.0_seed0",
+  "hf_model_id": "meta-llama/Llama-3.2-1B-Instruct",
+  "trainable_params": 11272192,
+  "total_params": 1247086592,
+  "train_pairs": 49998,
+  "train_tokens": 6817670,
+  "steps": 1563,
+  "train_seconds": 593.0,
+  "peak_gpu_mem_gb": 27.98,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "final_heldout_loss": 0.1699020117521286
+}

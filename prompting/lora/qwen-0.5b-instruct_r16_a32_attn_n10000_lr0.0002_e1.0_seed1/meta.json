@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "model_name": "qwen-0.5b-instruct",
+    "r": 16,
+    "lora_alpha": null,
+    "lora_dropout": 0.05,
+    "targets": "attn",
+    "n_train": 10000,
+    "n_heldout": 600,
+    "epochs": 1.0,
+    "max_steps": -1,
+    "lr": 0.0002,
+    "batch_size": 32,
+    "eval_every": 50,
+    "seed": 1,
+    "eval_path": "data/snli_cv_sets.pkl",
+    "output_dir": "lora",
+    "wandb_project": "neel-shah-uva/nlp1-project3",
+    "print_name": false
+  },
+  "run": "qwen-0.5b-instruct_r16_a32_attn_n10000_lr0.0002_e1.0_seed1",
+  "hf_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "trainable_params": 2162688,
+  "total_params": 496195456,
+  "train_pairs": 9999,
+  "train_tokens": 1144323,
+  "steps": 313,
+  "train_seconds": 63.8,
+  "peak_gpu_mem_gb": 18.39,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "final_heldout_loss": 0.190952867269516
+}

@@ -1,0 +1,6748 @@
+{
+  "settings": {
+    "model_name": "llama-1b-instruct",
+    "framing": "yesno",
+    "instruction": "expert",
+    "k": 2,
+    "order": "interleaved",
+    "decoding": "greedy",
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "num_samples": 1,
+    "cot": false,
+    "max_new_tokens": null,
+    "retries": 0,
+    "folds": null,
+    "limit": null,
+    "seed": 2,
+    "batch_size": 16,
+    "device": "cuda",
+    "input_path": "data/snli_cv_sets.pkl",
+    "output_path": "predictions/snli",
+    "adapter_path": null,
+    "tag": null
+  },
+  "metrics": {
+    "accuracy": 0.5833333333333334,
+    "macro_f1": 0.5262968585495601,
+    "f1_per_class": {
+      "entailment": 0.6703703703703703,
+      "neutral": 0.18532818532818532,
+      "contradiction": 0.7231920199501246
+    },
+    "invalid_rate": 0.0,
+    "confusion": [
+      [
+        181,
+        8,
+        11,
+        0
+      ],
+      [
+        131,
+        24,
+        45,
+        0
+      ],
+      [
+        28,
+        27,
+        145,
+        0
+      ]
+    ],
+    "invalid_rate_before_retries": 0.0
+  },
+  "demos": [
+    {
+      "premise": "A dog catching a ball in a snowy field.",
+      "hypothesis": "A dog plays in the snow.",
+      "label": 0
+    },
+    {
+      "premise": "A young man in shorts and a polo shirt is carrying a garbage bag out of an empty lot with another man following him.",
+      "hypothesis": "The young man is picking up trash.",
+      "label": 1
+    },
+    {
+      "premise": "A man in sunglasses clapping his hands in front of a large group of young people surrounding him.",
+      "hypothesis": "The boy claps for himself",
+      "label": 2
+    },
+    {
+      "premise": "A dog running in the sand, grass in the background.",
+      "hypothesis": "A dog runs into sand while there is grass in the background.",
+      "label": 0
+    },
+    {
+      "premise": "A man in a long black coat with a walking stick is walking next to a bus where the passenger is resting his head on his hand.",
+      "hypothesis": "A man is walking next to a bus a night time.",
+      "label": 1
+    },
+    {
+      "premise": "A man is sitting on the ground welding something.",
+      "hypothesis": "A man stands as he lights a candle.",
+      "label": 2
+    }
+  ],
+  "example_prompt": [
+    {
+      "role": "system",
+      "content": "You are an expert annotator for natural language inference. The premise describes a scene in a photo. Answer Yes if the hypothesis is definitely true of that scene, No if it is definitely false, and Maybe if it might be true.\nRespond with only one word: Yes, No or Maybe."
+    },
+    {
+      "role": "user",
+      "content": "Premise: A dog catching a ball in a snowy field.\nHypothesis: A dog plays in the snow.\nIs the hypothesis true given the premise?\nAnswer:"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes"
+    },
+    {
+      "role": "user",
+      "content": "Premise: A young man in shorts and a polo shirt is carrying a garbage bag out of an empty lot with another man following him.\nHypothesis: The young man is picking up trash.\nIs the hypothesis true given the premise?\nAnswer:"
+    },
+    {
+      "role": "assistant",
+      "content": "Maybe"
+    },
+    {
+      "role": "user",
+      "content": "Premise: A man in sunglasses clapping his hands in front of a large group of young people surrounding him.\nHypothesis: The boy claps for himself\nIs the hypothesis true given the premise?\nAnswer:"
+    },
+    {
+      "role": "assistant",
+      "content": "No"
+    },
+    {
+      "role": "user",
+      "content": "Premise: A dog running in the sand, grass in the background.\nHypothesis: A dog runs into sand while there is grass in the background.\nIs the hypothesis true given the premise?\nAnswer:"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes"
+    },
+    {
+      "role": "user",
+      "content": "Premise: A man in a long black coat with a walking stick is walking next to a bus where the passenger is resting his head on his hand.\nHypothesis: A man is walking next to a bus a night time.\nIs the hypothesis true given the premise?\nAnswer:"
+    },
+    {
+      "role": "assistant",
+      "content": "Maybe"
+    },
+    {
+      "role": "user",
+      "content": "Premise: A man is sitting on the ground welding something.\nHypothesis: A man stands as he lights a candle.\nIs the hypothesis true given the premise?\nAnswer:"
+    },
+    {
+      "role": "assistant",
+      "content": "No"
+    },
+    {
+      "role": "user",
+      "content": "Premise: A group of children play together in a fenced yard as an adult watches.\nHypothesis: The children are not being supervised.\nIs the hypothesis true given the premise?\nAnswer:"
+    }
+  ],
+  "records": [
+    {
+      "premise": "A group of children play together in a fenced yard as an adult watches.",
+      "hypothesis": "The children are not being supervised.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman with reddish hair applies mascara to her eyelashes.",
+      "hypothesis": "A woman is going for a jog.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young man gets ready to kick a soccer ball.",
+      "hypothesis": "A young man is near a ball.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man performs a skateboard trick.",
+      "hypothesis": "The man is riding a bike.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The light brown dog and dark brown dog are running in the green grass.",
+      "hypothesis": "Two dogs run together while chasing a frisbee.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "An older man with a plaid shirt is looking through a microscope.",
+      "hypothesis": "A woman is working in a lab",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Band playing in front of a small crowd outside.",
+      "hypothesis": "The band is playing in a gazebo.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A golfer wearing a striped red polo shirt and white pants watches his drive after swinging.",
+      "hypothesis": "The golfer's ball reaches the fairway.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "the man is pushing a cart full of art.",
+      "hypothesis": "The person is pushing a cart full of paintings",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A smiling child stands looking at pigeons.",
+      "hypothesis": "The child is crying because of the pigeons.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in khaki walking down a sidewalk.",
+      "hypothesis": "The man is wearing a hat.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man sitting on top of woman on a bench.",
+      "hypothesis": "A man keeping a woman constrained on a bench.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A laughing girl holding a bucket splashes in the ocean",
+      "hypothesis": "A girl is swimming in the ocean.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A female swimmer in a black bathing suit about to jump off the racing platform into a pool.",
+      "hypothesis": "The girl is near a pool.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "farmers are performing their agriculture during the day.",
+      "hypothesis": "Farmers are tending to their fields.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "woman rides bike through village.",
+      "hypothesis": "A woman riding a bike.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man driving a custom made firetruck.",
+      "hypothesis": "He's driving to the store",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An old man playing the violin is being watched by a child.",
+      "hypothesis": "A man is playing an instrument.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People sitting on benches beside the street.",
+      "hypothesis": "People are sitting outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A team plays baseball at a large crowded stadium.",
+      "hypothesis": "A baseball game in a stadium.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "two puppies playing with each other surrounded by a bunch of leaves",
+      "hypothesis": "two animals are outdoors playing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl in a blue bathing suit has her blue goggles adjusted.",
+      "hypothesis": "Maleficent tangos.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A kid standing up on a swing in a park.",
+      "hypothesis": "A child uses a swingset.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman laughing as her husband has his arm around her.",
+      "hypothesis": "There husband and wife are on a date",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Boys are selling flowers, drinks, mugs, and other items on the sidewalk.",
+      "hypothesis": "Boys are selling things outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man climbing a cliff with a rope.",
+      "hypothesis": "A man sits on the park bench.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people carry pink letters that spell \"impeach\".",
+      "hypothesis": "there are some people in this picture",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man hits a volleyball on a beach volleyball court while spectators look on.",
+      "hypothesis": "A man is outdoors.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People gathered around a table looking at many pictures.",
+      "hypothesis": "The people are watching television.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of women quilters are smiling, as a man in a red shirt and a woman in a white shirt hold up a quilt with the words \"Peace Knits\" quilted into it.",
+      "hypothesis": "Two people are holding a quilt.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People working in a hole searching for something",
+      "hypothesis": "People are looking in the hole.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two soccer teams walking on a soccer field.",
+      "hypothesis": "The two teams are running onto the pitch.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young man with a beard at an event.",
+      "hypothesis": "The young man has fallen asleep watching TV on his couch.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy wearing safety glasses watching a handsaw cut through metal.",
+      "hypothesis": "The young boy is cutting metal.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman and her child are waiting curbside with their shopping.",
+      "hypothesis": "The woman is tired.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people crowded outside on a city street.",
+      "hypothesis": "Lots of people gather to watch a big parade",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A band consisting of two males and a female perform on stage in front of a giant red heart.",
+      "hypothesis": "the band that had two guys and one girl performed for an old man",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A blond girl with braids taking pictures in a crowd.",
+      "hypothesis": "A girl takes photos.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "One shirtless tattooed man on scaffolding with black pants.",
+      "hypothesis": "A man is wearing clothes.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man in jacket sitting on ground leaning up against building.",
+      "hypothesis": "The man is watching the clouds in the sky.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A lady in a red jacket talking to a man with a cane.",
+      "hypothesis": "A man with a cane is asking a woman out on a date.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl in a pink helmet and rainbow socks is doing a skateboarding trick in midair on a ramp.",
+      "hypothesis": "A girl is skateboarding.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Person with a backpack in a field",
+      "hypothesis": "A dog is wearing a backback.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby in pigtails tries to climb out of their playpen.",
+      "hypothesis": "The mother is trying to get out of the playpen.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "guy standing alone in the stands at soccer stadium.",
+      "hypothesis": "The man is alone.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A pastor and a young girl in the front of the cathedral.",
+      "hypothesis": "The girl is swimming.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Woman in black polka dot shirt pouring water in a cup",
+      "hypothesis": "A woman pours water to drink.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The children are near a large pile of sand that is next to the water.",
+      "hypothesis": "The children are outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with silver face paint on is wearing angel wings while another man smiles at him.",
+      "hypothesis": "The man smiled at the guy wearing the wings",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There are several construction workers at the top of a building which is in the early stages of construction and has only gray bricks for walls.",
+      "hypothesis": "Workers are inspecting a building.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A skier, flying through the air, grabs the bottom of his right ski as he looks onward to his landing.",
+      "hypothesis": "A skiier is doing a trick in the air.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A small brown dog is pulling on its blue and white leash while on a walk.",
+      "hypothesis": "A dog is running free.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A mother sits on a blanket with a child.",
+      "hypothesis": "A parent sits on a blanket.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three boys in hooded sweatshirts standing and looking at camera.",
+      "hypothesis": "Three young school friends pose.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People shopping as well as a man in the background who appears to be a business owner of the fruit stand.",
+      "hypothesis": "There are multiple people present.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Small group of people walking near or on a flight of outdoor steps.",
+      "hypothesis": "Some people are walking outside",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Triathletes are rounding a corner during the cycling leg of the triathlon.",
+      "hypothesis": "One athlete leads the pack as the triathletes round the corner on their bikes.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl wearing the pink and white shirt and shorts is jumping in the sand.",
+      "hypothesis": "The girl is barefoot on the beach.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is speaking into a microphone.",
+      "hypothesis": "A man is speaking using an amplification device.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Person in goggles and black swim cap swimming",
+      "hypothesis": "The person is skydiving",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two fashionably dressed young ladies sit back to back on a wall in a city park watching people around them.",
+      "hypothesis": "Two fashionably dressed young ladies are happily sitting.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby is playing with a strand of beads.",
+      "hypothesis": "The baby is playing.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "young adults posing for a photo at night, somewhat chilly outside.",
+      "hypothesis": "A group of people are having a sleepover.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Woman climbing stairs outdoors.",
+      "hypothesis": "A person is outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl in a pink sweatshirt is working at a loom.",
+      "hypothesis": "The girl is working at her job.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Five people standing by rocks and mountains.",
+      "hypothesis": "People are next to ocean.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Soccer players out on the field dressed in blue getting cues from the ref dressed in black.",
+      "hypothesis": "A ref gives cues to blue clad soccer players.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A tan woman with black hair sitting beside a blue bucket of flowers and a box while holding some pink flowers.",
+      "hypothesis": "The woman is smiling.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "boy and his grandmother laugh together.",
+      "hypothesis": "A boy and his grandmother are telling funny jokes to eachother.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man bathes in a waterfall as another man looks on.",
+      "hypothesis": "A waterfall is being enjoyed by a man.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people gather around a picnic table covered in chips and two liters of soda under a pavilion.",
+      "hypothesis": "a couple are having a picnic on the lawn.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Several large groups of people are at tables eating.",
+      "hypothesis": "The people are eating pizza.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Black and brown dog with mouth open upright on green grass.",
+      "hypothesis": "A dog pants after running through the field.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Students concentrate during class.",
+      "hypothesis": "Some people are being attentive.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is lying on the green grass and there is a small cart next to them.",
+      "hypothesis": "The person is tired.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three ladies are conducting scientific research.",
+      "hypothesis": "there are people working",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Girl in a pink dress holding headphones in a park.",
+      "hypothesis": "A girl is wearing pants",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two older ladies talking on a bench.",
+      "hypothesis": "Two people are talking.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in blue looks in a black leather bag while sitting on a bench during a sunny afternoon while people and limousines passed behind her.",
+      "hypothesis": "Limousines drive behind a women dressed in blue who is sitting outside on a bench and looking through a bag.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two military men wearing camouflage and carrying guns, one has his gun raised and ready to shoot.",
+      "hypothesis": "The two men have guns.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A fit girl wearing black slacks and a sports bra is about to get a punching bag with her right leg.",
+      "hypothesis": "two women spar",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two boxers are in the ring.",
+      "hypothesis": "The boxers both have boxing gloves on.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young asian girl with a woman plays with a blue ball in a part setting.",
+      "hypothesis": "Woman and girl play with a ball.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a hat posing for a picture.",
+      "hypothesis": "A woman taking a picture.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman with a yellow shirt and a white skirt has her dog on a corner with another lady in jeans with a dog.",
+      "hypothesis": "There are two ladies and two dogs together.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A goalie for a hockey team is attempting to block the puck from entering the net.",
+      "hypothesis": "The goalkeeper was taking a bathroom break.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog and a white dog race in a grassy field while spectators look on.",
+      "hypothesis": "two dogs racing to catch a stick",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A baseball hitter holding a bat falling down.",
+      "hypothesis": "A baseball player has been tripped up.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two girls doing cartwheels, while other children look on.",
+      "hypothesis": "children are inside",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A bald man with a beard is playing a saxophone in a dimly-lit room, with pictures on the wall behind him.",
+      "hypothesis": "a man plays a tuba",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A band plays in a city square.",
+      "hypothesis": "A band is in the city square.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman and a girl sit by a tree-shaded creek.",
+      "hypothesis": "The Oak tree stands in the middle of a barren field.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Three children smile for a picture against a back-round of more smiling faces.",
+      "hypothesis": "There are people getting their picture taken.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men with skill saws taking apart an old trailer to demolish it.",
+      "hypothesis": "Two men are building a new trailer.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and woman are dancing closely.",
+      "hypothesis": "Two people are romantically dancing closely.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women and a man standing by a table with food on it.",
+      "hypothesis": "People are standing at the bar with drinks in their hands.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Three boys are performing a human jump rope on a sandy beach.",
+      "hypothesis": "Three boys are outside and on a sandy beach.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The brass section of an orchestra, mostly school-aged, performs a piece.",
+      "hypothesis": "The whole orchestra is performing the current part of the score.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a blue coat rides a bicycle along a sidewalk.",
+      "hypothesis": "A man rides to work.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A crowd of people with one man taking a photo.",
+      "hypothesis": "There is a crowd of people with one man taking their photo.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Woman making ornamental carvings into wood in a shop.",
+      "hypothesis": "A woman is working.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The construction worker noticed the crooked board.",
+      "hypothesis": "The construction workers examined the straight board.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Guy without a shirt in black pants doing stunts on his skateboard.",
+      "hypothesis": "A crowd is gathered around to watch the skateboarder.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Pilot stands next to cockpit of airplane with open door.",
+      "hypothesis": "The pilot is flying the plane with no hands.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A youthful race against 2 asian kids.",
+      "hypothesis": "The kids like in Japan.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Indian women joining hands in a traditional dance.",
+      "hypothesis": "Indian women are dancing together.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl with dark hair and a red bow smiles while embracing a young dark-haired boy.",
+      "hypothesis": "She pushed the boy away from danger.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two very young boys and an adult are playing with big preschool Legos and a red dish-shaped play cushion that's filled with balls on a white carpet in front of a gray couch.",
+      "hypothesis": "A child plays on a carpet alone.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people are at a club watching a performance.",
+      "hypothesis": "the people watch the show on friday",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs are playing in a fenced in area of gravel.",
+      "hypothesis": "The dogs are running to catch a stick across the street.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two children are in a blue amusement park ride.",
+      "hypothesis": "Two children are having fun.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There are soccer players fixing a soccer net, in a grassy field.",
+      "hypothesis": "There are soccer players in red uniforms fixing a soccer net.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of young adults are gathered around a lecture hall conversing and smiling.",
+      "hypothesis": "A group of old people are talking and smiling.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People stand in line at a place with purple lighting.",
+      "hypothesis": "The people are waiting for tickets to get inside the bar.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young ladies, one blond talking on the cellphone, one brunette texting, are walking on the summer street.",
+      "hypothesis": "Two young females have cell phones in their hands walking outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An adult and a child, both wearing hats, are outside, looking at a black and white rooster in a cage.",
+      "hypothesis": "A man and his son are looking at the rooster.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl is sleeping in the seat.",
+      "hypothesis": "The girl is sleeping in a sleeping bag.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in yellow walking while a bright yellow car passes near her.",
+      "hypothesis": "A woman is wearing a rain coat.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Group of men working on a musical performance.",
+      "hypothesis": "There are people preparing for a performance competition",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Several travelers either standing or sitting on what appears to be a subway car.",
+      "hypothesis": "children are with adults on a subway",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Man helping little girl ride a scooter",
+      "hypothesis": "The male is with a little female.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two Indian women dressed in saris are sitting on a light blue mat at a home while there are shoes in a neat pile nearby.",
+      "hypothesis": "Indian women rest on their respective homes.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a mustache is sitting inside his vehicle smiling.",
+      "hypothesis": "Someone is in a vehicle.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A happy mom is keeping the baby away from the plate on the table.",
+      "hypothesis": "the dad is keeping the baby away from the counter",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The boy with the red soccer suit is falling down while the boy in the white shirt has his eyes on the ball.",
+      "hypothesis": "Boys are playing a soccer game and one tries to make a goal.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy wearing a tuxedo with purple accents is carrying a satin pillow with a purple ribbon tied around it.",
+      "hypothesis": "A young boy is dressed in a tuxedo for his older sister's wedding.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men and a woman talking on a wooden path way.",
+      "hypothesis": "Three men and a woman talking on a wooden path way.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Someone is laying in front of the TV eating food.",
+      "hypothesis": "A person is eating inside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is trying to climb up a tall building with a rope.",
+      "hypothesis": "A man trying to climb a building.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "This is a bicycle repairman showing his son how to work.",
+      "hypothesis": "A bicycle repairman shows his work on a mountain bike.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a gold foils skirt, sitting at a computer desk, looks at the camera with his hands raised to his face.",
+      "hypothesis": "he is covering up his face",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of indian men sell their goods in a market.",
+      "hypothesis": "The people are selling items.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "a street performer rides a high unicycle in front of a young boy while holding two pins in front of a crowd.",
+      "hypothesis": "A performer rides a unicycle at the circus.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A child wearing a straw hat with a blue band drinking out of a pink cup.",
+      "hypothesis": "A sad child wearing a straw hat with a blue band drinking out of a pink cup.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A small child is holding a mop next to a washer and dryer.",
+      "hypothesis": "A child holds a mop.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two girls trying to get to the bus station to go home.",
+      "hypothesis": "The girls are seated on the living room couch.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a white shirt with a black stripe, black shoes, and black pants us sleeping on a green bench.",
+      "hypothesis": "A homeless man is sleeping on a bench.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "two soccer team on a soccer field with the referee.",
+      "hypothesis": "The two teams are rivals.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men wearing yellow caution cones as hats and one is about to get hit with a ball to the head.",
+      "hypothesis": "The two men are friends.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A flautist in a black shirt and green army hat plays on stage.",
+      "hypothesis": "The tune is serene",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "a group posing with SpongeBob for a picture.",
+      "hypothesis": "SpongeBob and friends take picture during vacation.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Male working on a tea pot sitting on the floor of his garage.",
+      "hypothesis": "A man is sitting on the floor in the garage working on a tea pot",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The white crane is searching for food in a pond.",
+      "hypothesis": "The white crane is looking for small fish.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man stands over a recently chopped tree on a cold winter day.",
+      "hypothesis": "A man stands over a tree he chopped down",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three cowboys grabbing a bull by the horns and wrestling it.",
+      "hypothesis": "A cow gets milked.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a blue and brown parka with matching hat is in a snow-covered forest on either crosscountry skis or snowshoes, which are obscured by the ruts in the trail she is following.",
+      "hypothesis": "The woman is in her indoor hot tub.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "One tractor trying to pick up another.",
+      "hypothesis": "A tractor is picking up another tractor.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A white, middle-aged man moving a lawn.",
+      "hypothesis": "The man is happy.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person in a red jacket singing while playing the electric guitar.",
+      "hypothesis": "The rock star sings his latest song at the concert.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two toddler boys, one in a plaid shirt, the other wearing a t-shirt and bib, are seated in yellow chairs embedded in a table.",
+      "hypothesis": "One of tow toddler boys at the table is wearing a bib so he don't dirty his t-shirt during lunch.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "a young baby sitting in the middle of the floor surrounded by clean diapers",
+      "hypothesis": "A young baby is sitting on a floor indoors.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby sleeps on the floor with a stuffed animal.",
+      "hypothesis": "The baby likes sleeping on the floor.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man in black shorts and a green shirt with the number 25 on the back is about to kick the soccer ball.",
+      "hypothesis": "The man is playing basketball.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A kid comes up from the water.",
+      "hypothesis": "The man is in the water.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men wearing traditional Finnish clothing dance while a woman, also wearing traditional Finnish clothing, watches and claps for them.",
+      "hypothesis": "Two men wearing costumes dance while the woman watches and claps.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Olympian, female, performing floor routine.",
+      "hypothesis": "A man drives a motorboat",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a parking lot next to a red truck putting a box into it.",
+      "hypothesis": "A man places a young child in a red truck.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a guitar, he has a hat and is playing along a brick lined walkway, two children in strollers are looking on.",
+      "hypothesis": "A musician is playing outdoors.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Many floppy-eared dogs head toward the direction of the camera while bystanders look on.",
+      "hypothesis": "A crowd lunges at dogs that are running from a camera man.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A little girl is holding flowers in her right hand while examining others in her left hand.",
+      "hypothesis": "A boy is playing in the dirt.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Children playing in front of a sign for the \"Hartman Prehistoric Garden\".",
+      "hypothesis": "The childen are playing outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man in sweater standing alone under an overpass.",
+      "hypothesis": "There is a man by himself.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An elderly woman wearing a long brown jacket is talking to an elderly man wearing a tan jacket.",
+      "hypothesis": "Two elderly people are talking.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a narrow dock plays with his dog that is jumping out of the water.",
+      "hypothesis": "the man and his dog sleep in a hammock",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An older woman is baking and surrounded by dough and rolls.",
+      "hypothesis": "a younger woman is baking",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Dog running on shore beside two geese in water",
+      "hypothesis": "The dog is chasing the geese.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young blond woman looking into a small compact applying face paint outdoors.",
+      "hypothesis": "A clown getting ready for work.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a camouflage hat on playing drums.",
+      "hypothesis": "The male is playing with a band.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Many people are riding bicycles through a downtown area.",
+      "hypothesis": "The people are racing on their bicycles.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in an orange vest is facing away from the camera rising on a bus.",
+      "hypothesis": "A man faces away from the bus.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men lift a brown dog up so it can grab a large blue rope hanging down a black wall.",
+      "hypothesis": "Two men lift a dog.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Young boy in an orange shirt is playing on the beach.",
+      "hypothesis": "young boy playing beach volleyball",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women, one in a pink sweater and another with a green sweater are seated in a busy establishment.",
+      "hypothesis": "The two women are driving in a car across-country on their way to a friends wedding.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with an angry expression is drinking a large glass of beer.",
+      "hypothesis": "The classy guy is drinking white wine.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A male swimmer is splashing in the pool.",
+      "hypothesis": "A male swimmer is splashing in the pool on a hot day.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a yellow shirt is in front of a man playing a musical instrument.",
+      "hypothesis": "There is a jazz festival full of people.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Man in Yellow Polo shirt Chisels on the floor.",
+      "hypothesis": "The man is sleeping.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby being held by a small girl, swimming underwater in a blue pool.",
+      "hypothesis": "A small girl and a baby are in a blue pool.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man sitting on curb eats hamburger and checks text message.",
+      "hypothesis": "Man sitting on curb eats humburger.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An dark-haired woman enjoying a walk.",
+      "hypothesis": "An elderly woman enjoys a walk.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a red hat holding up one finger.",
+      "hypothesis": "The man is wearing a red hat.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Children in uniforms chase pigeons.",
+      "hypothesis": "Children are reading books in their classroom.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog and a woman bending over.",
+      "hypothesis": "A dog and a woman standing up straight.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two Asian women and an Asian girl are sitting at a farmers market and are selling produce including yams.",
+      "hypothesis": "The asian women are trying to make money",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man sings as another is playing guitar.",
+      "hypothesis": "A man does push ups as another is playing drums.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Children playing inside huge bubbles as they float in a large pool of water.",
+      "hypothesis": "Children are learning about the science of buoyancy",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "3 Asian tourists are looking out at the city while one of them takes a picture.",
+      "hypothesis": "The tourists are taking the picture in New York City.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman with a cart of vegetables.",
+      "hypothesis": "A man at a farmers market.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two females, both wearing blue jeans, are standing in front of a brown partition with clothes on top of it.",
+      "hypothesis": "Two girls stand together.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Yound people make goofy faces for the camera.",
+      "hypothesis": "The people are at Disneyland",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in sweater is touching a sheep.",
+      "hypothesis": "A lady in a top is petting an animal.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dirt biker is flying through the air with his motorcycle.",
+      "hypothesis": "There is a man on his dirtbike",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Multiple people around a county fair with several attractions including a fortune telling machine called Grandmas prediction.",
+      "hypothesis": "Its raining out and the fair is canceled.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People in traditional military fare and two people riding elephants somewhere in Southeast Asia.",
+      "hypothesis": "People are wearing military clothes.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A yellow construction machine is digging.",
+      "hypothesis": "A digger is digging a hole.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Several men wearing ornate cultural costumes dance barefooted for people seated at tables.",
+      "hypothesis": "Some men are dancing in costumes.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "a skateboarder ollies.",
+      "hypothesis": "A skateboarder.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man, with his shoes off, is kneeling on a rug.",
+      "hypothesis": "A man is on his knees on a rug",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women kneeling around the footrest of a couch observing a third woman's demonstration of a device.",
+      "hypothesis": "The women kneeling are interested in the demonstration.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and white dog is running over grass.",
+      "hypothesis": "A terrier runs to find his boy.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three boys are racing against each other.",
+      "hypothesis": " Three boys are racing.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men walk around a brick parking lot.",
+      "hypothesis": "There are men outdoors near a parking lot where they lost there child",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people walking through town on a cobblestone street, with a dark, ominous sky overhead.",
+      "hypothesis": "Some friends are walking outside with rain clouds above.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An older man wearing a blue shirt is sitting.",
+      "hypothesis": "a man sits in a blue shirt",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A brown and white dog moving forward with two forelegs in the air and two hind legs on the ground.",
+      "hypothesis": "the dog is doing a trick",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men on a pier have caught a large fish in a net, and three other people gaze from the background.",
+      "hypothesis": "Two people are fishing.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Several people are playing twister at some type of event.",
+      "hypothesis": "Some men are gambling at the casino.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in an orange raincoat is discussing something with another man wearing work clothes near a sewer manhole.",
+      "hypothesis": "People are meeting in an office.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The road is paved with grey bricks.",
+      "hypothesis": "A grey brick road in the city.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "a man on the street holding a sign while holding a small tan dog on a lease.",
+      "hypothesis": "A man is taking care of  dog that almost got ran over by a car.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl wearing a pink and white dress with a crown of pink and yellow roses makes a funny face.",
+      "hypothesis": "A little boy is frowning while wearing a dress.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people are standing outside at a carnival, near a ride called the Green Jungle.",
+      "hypothesis": "A group of people are at a carnival.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An older man with a white beard, wearing a blue shirt and blue baseball cap, is playing guitar to a small black girl sitting on a red stool.",
+      "hypothesis": "A man with a white beard and blue shirt is playing guitar for the girl on the stool.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Four men are by a table that is covered with different types of books.",
+      "hypothesis": "The table has a hardcover book somewhere on it.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People waiting for a subway train: one man in a black suit sitting on bench and three women standing or walking.",
+      "hypothesis": "The three woman wait around inside on a subway platform",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog jumps in the air next to a man on the beach.",
+      "hypothesis": "A dog is playing catch with his owner",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A heavyset woman in a red shirt and black shoulder straps balances a blue container filled with goods on top of her head.",
+      "hypothesis": "A woman is balancing her daily good on her head before walking home.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a costume parades in front of a small crowd.",
+      "hypothesis": "A man parades with people outside.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A basketball player in a yellow uniform tries to dribble while being defended by a player in a blue uniform.",
+      "hypothesis": "The person is sleeping.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A Japanese shop with people sitting inside it.",
+      "hypothesis": "The Japanese shop was closed down two weeks ago.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An handicap man is standing next to a blue chair while a peace rally is going on behind him.",
+      "hypothesis": "A man sits on a couch at home.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Capturing the beauty around her, the lady paints a little piece of the world.",
+      "hypothesis": "A lady is sleeping.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a red long-sleeved shirt bikes over a body of water on a bridge.",
+      "hypothesis": "A little girl bikes over a bridge",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two large, black dogs are playing with a collapsed ball.",
+      "hypothesis": "Some dogs are playing with a broken ball.",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a green shirt scowls as he stands on a city street.",
+      "hypothesis": "A man in a blue shirt scowls as he stands on a city street.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "a man holds a cigarette.",
+      "hypothesis": "A man is smoking a cigarette",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three people are performing music.",
+      "hypothesis": "Three people are performing music in a band",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two older gentlemen wearing black shorts, walking on the beach.",
+      "hypothesis": "two old men are inside",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman with a black top is holding papers beside a road.",
+      "hypothesis": "A man in a hat holds a briefcase.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two fencers practicing in a gymnasium.",
+      "hypothesis": "People are participating in practice for a match.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Some boys dancing in front of the Hartman Prehistoric Garden sign.",
+      "hypothesis": "The boys are having fun dancing.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing colorful clothing and medallions on his head beats a drum while standing next to a small tree.",
+      "hypothesis": "A man is playing his guitar for the crowd.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl with wet hair wearing swim goggles and a striped bathing suit, sitting on an inflatable float in the water.",
+      "hypothesis": "The girl is outside in the pool.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A teenager with a purple bandanna around his neck plays the electric guitar and screams into a microphone.",
+      "hypothesis": "His band is with him.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Baseball player Melky Cabrera wearing number 53 jersey standing behind home plate looks on as his team rounds home behind the catcher.",
+      "hypothesis": "A baseball player is getting ready to bat next.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a blue and white striped shirt holding a green comb.",
+      "hypothesis": "A woman is brushing her hair.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Kite surfers are surfing in a shipping harbor on a clear windy day, in the background is a snowcapped mountain.",
+      "hypothesis": "dog chases rabbit",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "African children playing on a dirt road with bicycle tubes near a village.",
+      "hypothesis": "Kids playing a game.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "In front of palm trees, figures ride bicycles while a couple walk and a child wears rollerskates near an older person.",
+      "hypothesis": "People are riding bicycles.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People walk in front of the ornate brick building.",
+      "hypothesis": "Humans walking",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Little boy sitting in water with a fountain coming up through his lap.",
+      "hypothesis": "A kid sits in the water fountain at disney.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a green shirt catching a fish.",
+      "hypothesis": "The man is wearing a black shirt",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men stand in front of a large green truck.",
+      "hypothesis": "Two men are running down the street.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Woman in a green dress standing on a street with cars and bicycles behind her.",
+      "hypothesis": "A woman in a green dress is standing on a street with cars and bicycles in the background.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is wearing a very strange hat.",
+      "hypothesis": "A woodpecker is pecking at a tree.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a leather coat is walking down a brick sidewalk next to a woman wearing a colorful blue dress.",
+      "hypothesis": "The man likes the woman's dress.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young ladies are sitting at desks writing in notebooks.",
+      "hypothesis": "The girls are sitting at their desks.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A street scene with people of many ages and backgrounds.",
+      "hypothesis": "There are people on a street.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A husband and wife are walking down a city street.",
+      "hypothesis": "A husband and wife are holding hands while walking down a street.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person on their horse jumping over an endurance course jump.",
+      "hypothesis": "The person is on the horse",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "One man riding his bicycle through an alleyway next to some graffiti.",
+      "hypothesis": "The man is riding his bike in the city.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A photograph of a street with people walking and sitting, and businesses in the background.",
+      "hypothesis": "People are dancing in a light filled rave environment",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The dogs are pulling a man on a type of bike, through the snow.",
+      "hypothesis": "Man collapsing in the snow.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Sporting a motorcycle helmet and boxing glove on a stick, a man on a bike prepares for battle.",
+      "hypothesis": "The man needs a helmet but he doesn't have one.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a blue sweatshirt taking a picture",
+      "hypothesis": "A man is using a camera.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in strange clothes is holding up some kind of contraption while spectators watch.",
+      "hypothesis": "The man is black.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of firefighters and other workers attempts to push a red car that has been flipped back onto its wheels.",
+      "hypothesis": "The car has been involved in some kind of accident.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women are standing around a covered table outside surrounded by beautiful flowers.",
+      "hypothesis": "A couple of women are outside and surrounded by flowers.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A cowboy ropes a calf during a rodeo.",
+      "hypothesis": "The cowboy is a professional",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Blond boy wiping his face with his blue shirt.",
+      "hypothesis": "A boy is trying to open a treasure box.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A child at the top of a slide.",
+      "hypothesis": "A child on a slide.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing a light blue shirt and a woman with a black and white blouse are sitting at a table, behind an ornate fence with some vines attached to it.",
+      "hypothesis": "The shirt is old.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A number of children enjoy themselves on the coast of a city.",
+      "hypothesis": "There were a lot of children enjoying themself on the coast",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two black belt experts demonstrating karate moves.",
+      "hypothesis": "two people showing karate moves",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Parents watch as girls play softball in a game.",
+      "hypothesis": "Girls play softball.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Some type of ritual is going on with a man wearing a red headband restraining a girl in a brown shirt.",
+      "hypothesis": "There is no ritual",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "African children make funny faces at the camera.",
+      "hypothesis": "The children are looking at the camera.",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing a blue collar shirt with pull-overs and a woman in a white shirt wearing a straw hat.",
+      "hypothesis": "The woman is wearing a black shirt.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby in a blue outfit is looking at a mop bucket and holding the mop with his right hand.",
+      "hypothesis": "A baby in a blue outfit looking toward a mop bucket while holding the mop in his right hand inside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young man attempts a tricky maneuver on his skateboard along a graffiti-covered wall in a park.",
+      "hypothesis": "A woman attempts a skateboard trick.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A sailor stands at the entrance of a historical wooden shop talking to two men.",
+      "hypothesis": "A man in front of a ship",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person climbs a steep mountain.",
+      "hypothesis": "A person is on a mountain.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men in black shirts do handstands on a stage.",
+      "hypothesis": "The men have no arms.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A balding man in a green polo shirt cradles a yawning infant.",
+      "hypothesis": "The man is holding a baby.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People using crosswalk on big city street.",
+      "hypothesis": "People are riding horses on the street.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A closeup shot of a guitar player on his knees with the rest of the band behind him.",
+      "hypothesis": "A closeup shot of a guitar player on his head",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young children huddle around a woman on the street between two green and yellow trolleys.",
+      "hypothesis": "the woman is taking her kids for a ride",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a purple half shirt and a skirt walking down a street.",
+      "hypothesis": "A woman plays piano on the pink street.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two children are sitting by the calm water's edge.",
+      "hypothesis": "kids are sitting by the calm water",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is suspended by some carnival rigging.",
+      "hypothesis": "A woman gets in big trouble because of carnival rigging on a Tuesday night.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a green shirt and jeans kneels on a stoop with coffee in hand, her purse beside her and a large door behind her, as she fills out paperwork.",
+      "hypothesis": "The woman is sitting at a table",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl, perhaps around five, wearing white shorts, red and white top and carrying a red balloon, is standing outside of a wooden building, looking inside.",
+      "hypothesis": "This little girl is upset because she just lost her balloon.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A crowd is gathering on a grassy plain.",
+      "hypothesis": "The crowd is going to run a race.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A sleeping baby is sucking his fingers and is wearing an asian outfit.",
+      "hypothesis": "The child is a newly adopted child waiting with his new parents before heading home on a plane.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy in a green sweater is sitting at a table.",
+      "hypothesis": "the boy is not walking",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two musicians are carrying speakers, guitars, and musical equipment.",
+      "hypothesis": "The musicians are going to band practice.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young skateboarder rolls down a graffiti-covered ramp.",
+      "hypothesis": "A young person is skateboarding down a ramp.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three taxis have been pulled over.",
+      "hypothesis": "The three taxis were speeding.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people are standing together making faces and hand gestures.",
+      "hypothesis": "A group of people are sleeping together.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in military fatigues is assisting another man who is lying on the ground in front of a row of parked cars.",
+      "hypothesis": "A man in military fatigues helps a my who is lying down.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People are playing amid public fountain jets.",
+      "hypothesis": "The jets are spraying water.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A large group of people wearing life jackets canoe down a river in a wooded ravine.",
+      "hypothesis": "The people are near the water.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men waiting for a train at the 4 avenue stop.",
+      "hypothesis": "Some men standing at a train stop.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man and woman are in front of Subway restaurant.",
+      "hypothesis": "A couple is in front of a Subway.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman with her head down and her hand to her mouth sitting beside someone reading.",
+      "hypothesis": "The woman waited beside the reader",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Man with goatee looking at a computer screen.",
+      "hypothesis": "A person is looking at a screen.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two man and a woman camping at a park.",
+      "hypothesis": "The husband and wife brought their friend camping with them.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A family is playing on the beach with their dog.",
+      "hypothesis": "a family sitting at the dinner table enjoying, what use to be, Fido.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A sweet baby wrapped in their blanket sleeping.",
+      "hypothesis": "A sleeping baby.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little girl in a brown top and pink pants is balancing a bowl with plants in it on her head.",
+      "hypothesis": "A little girl is taking a bowl of plants home.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young child climbing a rock wall at a playground.",
+      "hypothesis": "the kid climbed rocks",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men not looking at pictures.",
+      "hypothesis": "Two men drinking tea.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person riding a snowboard jumps high over the snowy hill.",
+      "hypothesis": "A snowboarder competing in th X Games.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A green sign in several languages mentions Facebook and Twitter, while people talk below in the sunlight.",
+      "hypothesis": "A woman logs onto her Facebook account.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man talks to a woman wearing a backpack.",
+      "hypothesis": "A man talks to a woman.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are performing a dangerous stunt on a high ladder.",
+      "hypothesis": "Two men are working on a car.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog with a frisbee in its mouth.",
+      "hypothesis": "A dog taking a nap",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is holding three birds.",
+      "hypothesis": "A person is selling birds.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men playing volleyball",
+      "hypothesis": "People play with a ball.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman and her daughter measuring themselves against a giant ruler at \"Washington Farms\".",
+      "hypothesis": "The ruler was yellow.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women are sitting on the sofa, and one woman is eating a snack.",
+      "hypothesis": "Two women rest on a bench next to an apple tree.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people running in the cold, a blond woman in a red jacket is closest to the camera.",
+      "hypothesis": "A group of people running a race together in the cold.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A football player sits on a counter as a type of official looks down at his knee.",
+      "hypothesis": "An athlete is sitting and being examined.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A toddler with orange star sunglasses, sits at the base of the bed as he plays with his toys.",
+      "hypothesis": "A toddler plays with toys.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women in red dresses are standing on a street corner while other pedestrians walk nearby.",
+      "hypothesis": "Two men sit.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A male and a woman are on the middle of a court.",
+      "hypothesis": "The woman is alone in the court.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of boys walking along a highway by a nearby school.",
+      "hypothesis": "A group of boys are heading to school.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two bulls pulling a muddy man behind them while mud droplets spray.",
+      "hypothesis": "Two bulls are pulling a spotless man behind them through streams of mud droplets",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl dressed in black swings around on a rope with red ball at end.",
+      "hypothesis": "A girl swings on a rope in black.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two basketball players in blue and yellow uniforms with their arms held above their heads are eagerly exerting themselves to be very close to a struggling guy in white uniform with red trim who is tightly holding a basketball.",
+      "hypothesis": "Two basketball players are attempting to block a shot by another player.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing blue jeans is standing outside carrying a wide assortment of items and has a large dish on his head.",
+      "hypothesis": "The dish grew out out the man's head.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Man working on a straw roof",
+      "hypothesis": "Man working on a roof",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man drinking out of a shot glass.",
+      "hypothesis": "Stegosauruses wear stillettos.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two scuba divers underwater wearing white shirts and scuba equipment along with fins on their feet.",
+      "hypothesis": "Two people are drowning because they forgot their gear.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sorting and identifying trees in a wood.",
+      "hypothesis": "The man is a forest ranger, and he is getting a sample of trees together to send to central office to have tested.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is wearing a lot of jewelry with corn on his or her head.",
+      "hypothesis": "A woman is wearing a lot of rings.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Six skimpily dressed cheerleaders with pompoms are standing at the game field sidelines during an outside event.",
+      "hypothesis": "The cheerleaders are outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Happy face of man speaking into microphone held in hand in front of brick building.",
+      "hypothesis": "An angry man is protesting with his microphone.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in red shorts is sitting down against a building drinking a beverage.",
+      "hypothesis": "The man has shorts on.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young woman is drinking a beer while dressing in a pageant costume which includes lots of pink feathers and beads.",
+      "hypothesis": "A woman drinks at a Halloween party.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman kissing a little boy on the cheek.",
+      "hypothesis": "a woman kissed a little boy.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman and her dog out on the water.",
+      "hypothesis": "The woman and her dog are in their kitchen.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy sitting on an upturned boat on the beach.",
+      "hypothesis": "The boy and boat are on the beach",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man on skateboard on top of rust colored barrel in darkened area.",
+      "hypothesis": "the man was in the dark",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is in the water.",
+      "hypothesis": "The dog has fur.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and a brown dog are fighting.",
+      "hypothesis": "The 2 dogs are not agreeing on who owns the meaty bone.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a shaved head is holding a yellow hard hat in one hand and grabbing his crotch with the other.",
+      "hypothesis": "A bald men going nuts about something and wants to express it openenly.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "soccer player waiting with ball on side of soccer field",
+      "hypothesis": "The soccer game was canceled and all the players stayed home and vowed not to play soccer.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A guided tour on the back of elephants crosses a river.",
+      "hypothesis": "A guided tour crosses a river on elephants.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man dressed in a dark blue jacket and pants sits in the street while wearing old time flying goggles and a hat.",
+      "hypothesis": "A man in a dark jacket and hat sits in the street.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing dark green shirt and sweatpants is showing off a stuffed toy",
+      "hypothesis": "A man is showing his bike to his friends.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A cowboy is bucked off a steer while other men watch from the stands.",
+      "hypothesis": "A man riding a cow.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people are interacting with a dog that has bitten an object one of them is holding.",
+      "hypothesis": "The people are trainers.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a white jacket is holding a black book.",
+      "hypothesis": "A woman holds a book.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Entertainers perform to some music at a party.",
+      "hypothesis": "The entertainers are performing at a birthday party.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The two guys are standing and looking over the rails and one is one a phone call.",
+      "hypothesis": "Everyone is being silent in a cinema.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People walking on a sidewalk, with one carrying a female.",
+      "hypothesis": "People on a sidewalk.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A trapeze artist climbing to the top of the trapeze.",
+      "hypothesis": "The trapeze artist is high above the ground.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is pulling a red cart with pumpkins in it down a dirt path.",
+      "hypothesis": "The women is at home.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The youthfully dressed man takes a picture of himself as he jumps in the air and spilling his coffee.",
+      "hypothesis": "A man sits down to have a drink",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman in the purple shirt and gray pants is taking the black dog and a child with an orange shirt and a girl with a gray shirt out for a walk.",
+      "hypothesis": "Three humans are walking a dog.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People with blue colored skin appear to be attacking a town.",
+      "hypothesis": "Green martians arriving.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with sunglasses and a black shirt feeds ice cream to a girl with an orange dress on who is sitting beside an opened bag.",
+      "hypothesis": "a man feeds a girl ice cream",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The waitress is placing the cake on a table at a gathering.",
+      "hypothesis": "A waitress is bringing out a birthday cake with candles on it.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman riding a bike with a child on a backseat.",
+      "hypothesis": "A woman is riding a bicycle.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Four guys in a kitchen washing hands.",
+      "hypothesis": "Guys playing laser tag",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A waiter pouring a beverage for a lady.",
+      "hypothesis": "The woman eats the glass",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a blue hat and glasses is adjusting a camera on a tripod.",
+      "hypothesis": "A man is working with a camera.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Jewish men and boys r sitting reading Torah.",
+      "hypothesis": "A religious class is underway at the synagogue.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little girl in a pink top plays with a hoe in a hay bale.",
+      "hypothesis": "A young girl plays inside a barn with a hay bale.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women are talking behind a bar.",
+      "hypothesis": "Two women are talking behind a bar at applebees.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Woman on the clifftop trying to fly.",
+      "hypothesis": "The woman is outdoors.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A black, white and brown dog waking in the snow with a red toy in its mouth near an icey tree.",
+      "hypothesis": "cat plays with mouse",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A sanitation worker, carrying a trash bag& broom, on the sidewalk of a narrow, crowded street.",
+      "hypothesis": "A sanitation worker with his cleaning equipment on the street",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The brown dog jumps for a pink Frisbee.",
+      "hypothesis": "The dog's owner threw the frisbee.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A cloudy sky above a busy city street.",
+      "hypothesis": "A clear sky above a suburban area",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is jumping on a sheet of ice near a lake with a video camera in his hand.",
+      "hypothesis": "A man is outside near a frozen lake creating holes.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a mountain bike race and wearing pink and blue bicycle clothes is captured in motion as spectators watch from behind a blue banner.",
+      "hypothesis": "A girl in a bike race has her photo taken.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A street musician playing a white guitar, with a tambourine and hi hat while people walk by.",
+      "hypothesis": "The musician is playing for a small audience.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a guitar sings into a microphone.",
+      "hypothesis": "the man is a choir master",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people are fishing in a pond",
+      "hypothesis": "The pond is deserted.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl involved in a game of Human Bowling.",
+      "hypothesis": "A girl is alone",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and a woman opening a KitchenAid mixer.",
+      "hypothesis": "An elderly man is showing his wife the cake he baked for her.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women laughing as they are wet.",
+      "hypothesis": "Ladies laugh together as they are soaked.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl, in a black shirt and hot pink pants, is about to hit a tennis ball on the court.",
+      "hypothesis": "A woman playing at a tennis tournament.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl was sitting at a table trying to make a gingerbread house.",
+      "hypothesis": "The girl is sad.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A tan and white dog is walking on a beam.",
+      "hypothesis": "There is a multi color dog with 3 legs.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a purple and blue tie-dye shirt with a peace sign on it is walking her dog in a forest.",
+      "hypothesis": "The woman is walking her cat in the forest with a green and red shirt.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is driving a piece of heavy machinery, laying tar on a road.",
+      "hypothesis": "A man is running.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Woman gets her hand kissed by living statue street artist.",
+      "hypothesis": "The woman is hispanic.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A janitor sweeps the sidewalk in a busy street with many cars and pedestrians.",
+      "hypothesis": "A janitor is cleaning the sidewalk next to the busy street.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a blue dress waits for the subway while talking on the phone and holding sunglasses.",
+      "hypothesis": "Someone is using a black cell phone.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Three men sitting near a conference desk with many papers on it.",
+      "hypothesis": "A man gives a speech.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A very young girl wearing a yellow shirt and navy dress eats rice.",
+      "hypothesis": "A girl is wearing a dress.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing a blue shirt is dribbling a soccer ball while a man in a white shirt is trying to take it.",
+      "hypothesis": "two men are playing indoor soccer peacefully",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person skiing down a hill.",
+      "hypothesis": "A person is competing in the Olympics.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is standing in front of a grill.",
+      "hypothesis": "someone's celebrating the fourth of july",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "People standing around and shopping at a farmers market.",
+      "hypothesis": "There are people at a place of commercial activity.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Students practicing yoga in a class setting.",
+      "hypothesis": "The students solve equations on the board.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is standing in front of a counter at a cafe.",
+      "hypothesis": "a man robs a cafe",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A small black dog stands in the middle of a street.",
+      "hypothesis": "A small white dog stands in the middle of a street.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A little boy calmly holds a butterfly.",
+      "hypothesis": "A little boy holding a butterfly",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three women do yoga in a park.",
+      "hypothesis": "Women are on the grass.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A lone sailboat moves across a beautiful blue sea with two men at the helm.",
+      "hypothesis": "A sailboat is out to sea for a adventure with two men occupying it.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young woman in a black shirt is taking an elevator down with her luggage, and is gazing back in a distressed way.",
+      "hypothesis": "A young woman is indoors.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy with a book sits on the floor in front of a table.",
+      "hypothesis": "Young boy with a book sitting on the floor in front of table",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is walking her dog along a row of colorful houses with garages.",
+      "hypothesis": "A woman is walking alone.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men fighting while playing frisbee.",
+      "hypothesis": "they sit at home",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People gather around a table with many red, white, and blue decorations around in the spacious tent.",
+      "hypothesis": "People are gathered around a table.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young woman with tight abs is lifting weights.",
+      "hypothesis": "A woman lifts weights at the gym.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Four people dressed in winter gear are in a snowy field.",
+      "hypothesis": "Some people outside in the snow.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The passenger train is arriving.",
+      "hypothesis": "Some one waiting on train to go home.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man stands in the distance on the ocean while he stands on a small boat.",
+      "hypothesis": "The man is in a small boat.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three rock climbers are posing on big rocks.",
+      "hypothesis": "There are girls tanning outside.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man holds his son's hand in his right and a large stuffed banana in his left.",
+      "hypothesis": "There are people sitting down.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A soccer player standing with the ball on the sideline as other players walk up the field.",
+      "hypothesis": "The soccer playing was on the sideline.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man with the red shirt is holding a basketball and is in front of a basketball hoop.",
+      "hypothesis": "The man holding the basketball is wearing a green shirt.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Five people raising a sail",
+      "hypothesis": "five people raise a sail",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and woman are sitting on a bench.",
+      "hypothesis": "The people are sitting on swings.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "a baby smiling while playing with her mom.",
+      "hypothesis": "A mom is playing with a baby.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The blond woman is searching for medical supplies in a suitcase.",
+      "hypothesis": "A blonde woman looks for medical supplies for work in a suitcase.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A blond woman poses in a dramatically lit room full of at least seven chairs.",
+      "hypothesis": "The woman is laying in a hospital bed.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in black pants crosses a busy sidewalk in front of a gentlemen's club.",
+      "hypothesis": "A woman in black pants crosses a busy sidewalk to get to her job as a waitress in a gentleman's club.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two adults are leading about a dozen children down a sidewalk.",
+      "hypothesis": "children are sitting in a classroom.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young man jumps through the air to catch a frisbee as several others look on.",
+      "hypothesis": "The man has no legs",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A line of protesters are walking in the street, holding signs that say \"Our Children, Our Future\".",
+      "hypothesis": "A line of protesters are walking in the street.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a black dress rinsing out a rag in a blue bucket.",
+      "hypothesis": "A woman is cleaning up after camping with a bucket.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People hanging out indoors as one walks toward the door.",
+      "hypothesis": "The party goers are all leaving.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person with long gray hair has a beret with beige and white wearing a blue raincoat is painting a marketplace scenery surrounded by other artists and paintings.",
+      "hypothesis": "A person sits alone indoors painting.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people walking down a sandy road.",
+      "hypothesis": "An iceberg in the water",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people wearing green and yellow shirts look up.",
+      "hypothesis": "People are driving on the freeway",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog jumps off the stairs.",
+      "hypothesis": "A dog jumping.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "a boy pushes his scooter.",
+      "hypothesis": "a person pushing a scooter",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "seven people are riding a green raft in a white water river.",
+      "hypothesis": "One man rides a raft in white water.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A gray bird is flying through the trees.",
+      "hypothesis": "A bird in a cage.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a street in a bright t-shirt holds some sort of tablet towards a woman in a pink t-shirt and shades.",
+      "hypothesis": "A man shows directions to a museum on a tablet to a woman nearby.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of runners is trying to complete a race.",
+      "hypothesis": "A group of runners are cooking.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Three women jump simultaneously by a seaside town.",
+      "hypothesis": "Three women try to take a very over done snapshot picture.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sitting on a paddle boat waiting for someone to join him on the water.",
+      "hypothesis": "A person is in a boat.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Forty something blond man in short sleeves focuses intently on his gardening",
+      "hypothesis": "The blonde man is gardening.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A cyclist riding on their front wheel on the asphalt.",
+      "hypothesis": "man on bike",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man holding the leash of a pug bends down to look in a bin at an outdoor rummage sale.",
+      "hypothesis": "A man with a pug.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs fighting in the street.",
+      "hypothesis": "Two dogs are fighting.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Girls playing basketball competitively",
+      "hypothesis": "girls playing an indoor ball game",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An asian man in a tuxedo is hugging a woman in a white dress while holding flowers, on wooden planks.",
+      "hypothesis": "Woman hugging young child.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A black-haired man dressed in black is blowing into an object while situated next to someone in pink.",
+      "hypothesis": "A man is blowing dust off an object.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "One black female and one white female plus three white males, all wearing forms of black, in front of a concrete stair structure with other people sitting on the stairs.",
+      "hypothesis": "Building a house",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is about to catch a treat in his mouth.",
+      "hypothesis": "The dog rolls over to earn a treat.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "man being thrown off horse in a rodeo",
+      "hypothesis": "The man is standing on the ground.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of soccer players are playing soccer.",
+      "hypothesis": "the group is playing for money",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young man carries a big basket while an older man behind him talks on a cellphone.",
+      "hypothesis": "A young man carries a basket of laundry while his father talks to his mom on his phone.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing blue is spinning in the air above other men, one who is lying down, the other grasping his knees, there are many onlookers.",
+      "hypothesis": "A tall human lying down.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A juggler on a Unicycle throwing red pins in the air with a little girl next to him dancing in a crowd of onlookers.",
+      "hypothesis": "A human throwing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Man playing on the drums.",
+      "hypothesis": "The man is playing a harp.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There are several people and children looking into water with a blue tiled floor and goldfish.",
+      "hypothesis": "The goldfish is big enough to eat the children.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wears a gold sun mask.",
+      "hypothesis": "A suspicious man donned a gold mask to hide his identity from the woman at the party.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men with sunglasses are walking by a red wall.",
+      "hypothesis": "Two men with sunglasses are walking.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a hat is fishing from a boat.",
+      "hypothesis": "A man is racing his speedboat.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Group of school children in uniforms standing at a gate, one kissing her mother goodbye.",
+      "hypothesis": "Kids are waiting for school to open.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two middle-aged Asian men with mustaches working with animal hides in a shop.",
+      "hypothesis": "the asian men are robbers",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman on ice skates is being pulled by her dog she is holding with a leash.",
+      "hypothesis": "A woman and her dog at a skating rink.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little boy walks with a paddle out into the sand.",
+      "hypothesis": "A boy is at a beach.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Group of young kids in a swimming pool smiling.",
+      "hypothesis": "Several youngsters smile and play.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman sips her drink on the sidewalk.",
+      "hypothesis": "A woman is sipping her wine.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is chasing another dog carrying a toy.",
+      "hypothesis": "A dog is carrying a toy",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A cowboy being kicked off of a horse at a rodeo.",
+      "hypothesis": "A cowboy flew off his animal at a rodeo.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man shooting a bow and arrow at a target.",
+      "hypothesis": "The man is practicing.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little boy jumps into the swimming pool.",
+      "hypothesis": "A little kid is playing inside the swimming pool.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy jumps over three other students in a martial arts demonstration.",
+      "hypothesis": "The boy is having fun.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog performs a trick on a ladder in front of a crowd observing his talent.",
+      "hypothesis": "A dog does a trick in front of a crowd at a circus event.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people are crowded together being sprayed with water.",
+      "hypothesis": "A group of dry people are crowded together.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young girls in matching outfits standing on a chain link fence.",
+      "hypothesis": "Two young girls standing.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy, a young girl, an older woman and a man gather for a meal",
+      "hypothesis": "The people are eating chicken.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and white dog shakes water off itself.",
+      "hypothesis": "a yellow dog laying down.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Cleaning& repairing the walls by a gentleman in a ladder.",
+      "hypothesis": "A man admiring a freshly cleaned floor.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People play in sprinklers while other people watch and stand near bicycles on the second floor.",
+      "hypothesis": "A family is eating at a restaurant",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs play in the water under a bridge.",
+      "hypothesis": "Two cats fight over a bird.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "a man and woman are pretending to be spiritual in front of Japanese temple.",
+      "hypothesis": "Two people stand in front of a temple",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "On a gray bricked street, a man in a vest sits and paints among his other works while a woman and 3 men talk.",
+      "hypothesis": "A man is painting a picture of three men and a woman talking.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A little Asian girl is playing with microscopes at a museum.",
+      "hypothesis": "A girl is at home.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The beach goers walked towards the calm ocean barefoot on a clear day.",
+      "hypothesis": "People are in the forest.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Three women walk in a line on the sidewalk.",
+      "hypothesis": "The women sit on the sidewalk.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog runs on the grass near to a brown and white dog.",
+      "hypothesis": "Two cats ignore each other.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A smiling man with a beard is taking a bubble bath.",
+      "hypothesis": "A man with a hat is taking a rest.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a bike nest to a river.",
+      "hypothesis": "The man is riding a go kart",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman wearing black shorts, a black jacket, and white t-shirt is standing arms akimbo next to a building.",
+      "hypothesis": "The woman's shorts are brightly colored.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A white teenage male with a blue shirt is doing a trick on his long board, there are palm tress around him.",
+      "hypothesis": "they are in antarctica",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two smiling children in bathing suits jumping in a tidal pool at the beach.",
+      "hypothesis": "Two kids at the beach for the first time.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A child is sitting behind a makeshift table.",
+      "hypothesis": "A child sitting at his desk.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Lots of people are walking on the road near several white buildings towards Nationals Park.",
+      "hypothesis": "People going to game at Nationals Park",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Blond girl with a white and black feather boa and gray t-shirt dancing in crowd of young people.",
+      "hypothesis": "A girl is in a crowd.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A red car is parked next to a black bull in a grassy field.",
+      "hypothesis": "there is car parking area",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with black hair and blond tips talks on his cellphone",
+      "hypothesis": "A businessman closes a deal over a cellphone.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Baby in a bubble bath, held by a woman in a blue shirt.",
+      "hypothesis": "A mother is giving her baby a bath.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Soccer player in white and green dives for the ball as he defends against his opponent in black.",
+      "hypothesis": "These people are trying out for an MLS team.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "a Boy is swinging a baseball bat.",
+      "hypothesis": "A child is swinging a golf club.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and a woman are embracing each other facing each other, they both are wearing red clothing, the woman has a red dress on and the man is wearing a red shirt and black pants.",
+      "hypothesis": "The man and woman are tandem-biking through the park.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a suit is hurrying across the street.",
+      "hypothesis": "A man is just standing on the sidewalk.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of girls is walking down the street.",
+      "hypothesis": "A bunch of girls talk as they walk down the street.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two rescue workers rappelling out of a helicopter.",
+      "hypothesis": "Two people are sitting at a control deck.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Young girl getting ready to rock climb.",
+      "hypothesis": "A girl is putting her rock climbing equipment away.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young men are having good time.",
+      "hypothesis": "The two young men are happy.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The lead guitarist is playing on stage.",
+      "hypothesis": "A guitarist plays.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of young women, all dressed in matching outfits, are performing a dance routine in front of a crowd outside of a shopping center.",
+      "hypothesis": "Professional dancers perform a dance routine in front of a crowd.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little girl and boy play in the sand on the beach.",
+      "hypothesis": "Two kids are playing in the sand",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A restaurant worker in an apron preparing waffle cones.",
+      "hypothesis": "A worker makes cones.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people gathered around a mural in an urban area",
+      "hypothesis": "People are gathered around a mural.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little girl and a man pose in their living room with power tools.",
+      "hypothesis": "The girl and the man are outside playing.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people are gathered in the street.",
+      "hypothesis": "A group of people witness a car accident outside.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young women are holding a conversation while walking through a grass covered area.",
+      "hypothesis": "The women are outside.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A motorcyclist is in the air on his or her bike, and the rest of the background is blurry.",
+      "hypothesis": "There is a woman doing her nails on a motorcycle.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Male wearing orange trunks on the water in a speedboat leaving the dock.",
+      "hypothesis": "A guy drives a boat.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two girls are swinging in harnessed rides.",
+      "hypothesis": "A boy taking a test at school.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A fat man in a purple shirt eating a potato chip.",
+      "hypothesis": "A man eating doritos",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "a large lake with a lone duck swimming in it with several people around the edge of it.",
+      "hypothesis": "There is a group of ducks in the lake.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Cooks preparing a meal either at a restaurant or culinary school.",
+      "hypothesis": "The cooks are outside smoking.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men looking at little white laptops and holding a guitar.",
+      "hypothesis": "Some men are swimming in the ocean.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman reading a book on a bench in a park.",
+      "hypothesis": "A lady is studying outdoors.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Young people are socializing outside at night.",
+      "hypothesis": "Young people are outside having a party.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a dress plays violin outside.",
+      "hypothesis": "She is playing a flute outside.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A teenage boy in red pants rides a bicycle down a street, another teenager sits on the back.",
+      "hypothesis": "Two boys ride down the street.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A child wearing a red shirt is eating a piece of food.",
+      "hypothesis": "A child is wearing a blue shirt and has no food for lunch.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Man smoking a cigarette while holding a frame.",
+      "hypothesis": "The cigarette is not lit.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An man in khaki shorts and a white t-shirt is lifting a toddler onto the lap of a Jelly Belly.",
+      "hypothesis": "The man is picking up a baby.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two girls share a laugh together.",
+      "hypothesis": "Two boys share a laugh together.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl plays T-ball.",
+      "hypothesis": "A girl plays with a baseball.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is putting on his shirt near an elevator.",
+      "hypothesis": "The woman is putting on her shirt near an elevator.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in shorts is waterskiing.",
+      "hypothesis": "He is getting wet.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl doing a trick in midair in front of a tree.",
+      "hypothesis": "A young girl is in front of a tree.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is putting various chairs inside a container on the street.",
+      "hypothesis": "All of the chairs have been put away.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Person wearing black and white striped shirt holding a red skateboard standing on sidewalk with stars.",
+      "hypothesis": "A girl holds a skateboard on a sidewalk.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A blond woman in a multicolored shirt poses with a curly-haired man in a black tank top.",
+      "hypothesis": "The man has naturally curly hair.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby wearing a red jacket climbs on a red table.",
+      "hypothesis": "A woman in a red jacket reaches down to the red coffee table.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and white dog is trying to catch a Frisbee in the air.",
+      "hypothesis": "They are playing fetch.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a blue colored dress cutting up fresh pineapple.",
+      "hypothesis": "the woman is asleep at home",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is taking a photo of a couple and their child.",
+      "hypothesis": "A person is taking a photo of a couple and their child.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of nine people viewing a city, from an observation point, while some take pictures.",
+      "hypothesis": "People are sitting with their eyes closed.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a red bubble jacket and black and white striped pants sitting on a bar next to a man who is smoking as people pass them by.",
+      "hypothesis": "The woman and the man are married.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a step ladder making building repairs.",
+      "hypothesis": "A person is off the ground doing construction.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman from India origin standing while making yarn.",
+      "hypothesis": "A woman is knitting a sweater.",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man zipping up his pants on stage.",
+      "hypothesis": "A man is on stage.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man stopping on the sidewalk with his bike to have a smoke.",
+      "hypothesis": "The man is standing.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A bald man wearing a white top stands on the beach with a knife while looking down at a partially peeled coconut.",
+      "hypothesis": "The man is swimming in a pool.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A mountain climber stops for a drink.",
+      "hypothesis": "a mountain climbing man stops for an alcoholic beverage",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Three greyhounds racing on a track",
+      "hypothesis": "A race is going and people are betting on which three greyhounds will win the pot",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person on a yellow snowboard does some tricks in the snow.",
+      "hypothesis": "A man is snowboarding.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "two black dogs running down either side of a paved pathway",
+      "hypothesis": "Two dogs chase after butterflies down a path.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man painting a wall covered in graffiti.",
+      "hypothesis": "the man is using spray paint",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A female and a male each sit on the sofa with a child.",
+      "hypothesis": "Some people are in the house.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman stands holding an orange cup in front of a crowd.",
+      "hypothesis": "A woman is standing in front of a bunch of people",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A small boy is running to catch the ball.",
+      "hypothesis": "Small boy runs on the ground",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three people wearing colorful costumes and masks sitting between two stone statues.",
+      "hypothesis": "The people are taking part in a ceremony.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A smiling man in glasses wears traditional garb and carries a drum.",
+      "hypothesis": "The man likes to play drums for his friends.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A Caucasian male is playing the violin.",
+      "hypothesis": "A white man is playing violin.",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A blond headed little boy in a tub pouring water on himself with a yellow cup.",
+      "hypothesis": "The cup is black",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Four girls in a kitchen near a plate of brownies.",
+      "hypothesis": "Four girls in a kitchen.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three policemen, one on his cop bike, wearing black uniforms with black boots.",
+      "hypothesis": "They are throwing ice cream at homeless people.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman walks by a mural.",
+      "hypothesis": "there is a female in this picture",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "people getting sprayed by a fountain in a city",
+      "hypothesis": "The fountain is spraying water.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A construction worker leans forward to fix a mat on the ground while wearing a blue hard hat and orange vest.",
+      "hypothesis": "a worker is eating",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy in an orange short plays in bubbles.",
+      "hypothesis": "The boy is blowing bubbles with friends.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A brunette woman with a black shirt and blue jeans is sitting on a motorcycle, with a few people around her.",
+      "hypothesis": "A woman is waiting for someone to join her on the bike.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Air traffic controllers watching a runway.",
+      "hypothesis": "The people fell asleep.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person wearing a hat and scarf looks to the right.",
+      "hypothesis": "A person wearing shorts and a t-shirt looks to the right.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is studying in a restaurant.",
+      "hypothesis": "A woman is waiting for a friend in a restaurant.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a green jacket smoking a cigarette throwing a small ball.",
+      "hypothesis": "A person is smoking.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people competing in a fencing competition.",
+      "hypothesis": "The boys are playing paintball.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A toddler boy being cute and pointing.",
+      "hypothesis": "A baby is using it's fingers.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The boys draw in the sand with sticks.",
+      "hypothesis": "The children play simply.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man throwing a Frisbee as another man watches.",
+      "hypothesis": "A man throwing an apple.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Man, who can operate without looking, tosses pizza dough while two others watch.",
+      "hypothesis": "The man is talented.",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy and his bike leaps into the air.",
+      "hypothesis": "A boy leaps into the air on his bike.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl in a pink dress rides her bike along a white picket fence.",
+      "hypothesis": "A girl is riding outside.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is shirtless and is covered in red marks.",
+      "hypothesis": "a man with red marks on his body",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "a girl walks on a dirt street.",
+      "hypothesis": "A human walking",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A lady kneeling to look at a bowl.",
+      "hypothesis": "A lady is browsing items.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman inside a building is wearing a headscarf and looking out of a window through a mounted telescope.",
+      "hypothesis": "A woman is attempting to jump from the window.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are working on a small barge along a canal.",
+      "hypothesis": "The two men are driving golf carts.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman and her daughter measuring themselves against a giant ruler at \"Washington Farms\".",
+      "hypothesis": "The woman and her daughter are dancing in a crowded parking lot.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A pair of rainbows reflected in the spray coming from a vehicle.",
+      "hypothesis": "Two goldfish are riding bikes in a giant pile of mashed potatoes.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Children climbing and standing on a wooden bridge over water.",
+      "hypothesis": "the child was 18 years old",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people ride in a bumper car.",
+      "hypothesis": "A girl is riding on a merry-go-round.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A runner dressed in black is preparing for a race.",
+      "hypothesis": "A runner is preparing to run.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three men standing portraying thumbs up to the screen, while having a barbecue.",
+      "hypothesis": "Men are having a barbecue.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a blue jumpsuit and red helmet is climbing up a ladder and another man is watching him.",
+      "hypothesis": "Two men farming.",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "many people walk in the street.",
+      "hypothesis": "Many people are protesting on a road.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man attempts to push another who is carrying a ball.",
+      "hypothesis": "A man tried to push someone carrying a ball",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A child is staring outward from behind an iron latticed barrier.",
+      "hypothesis": "A boy is watching the birds from behind a metal gate.",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sunbathing on a crowded beach.",
+      "hypothesis": "A man is on a beach enjoying himself.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A little boy trying to put together a floor puzzle of the Unites States.",
+      "hypothesis": "An boy putting together a puzzle of the United States.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a suit stands in front of a large display of pottery and next to a sculpture of a man's head.",
+      "hypothesis": "A man is looking at a display of pottery.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A worker is cleaning the floor of a big outdoor fountain.",
+      "hypothesis": "A person is washing some public art.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Three little girls in blue jeans smile at the camera as they hold softballs and pink baseball gloves in a living room.",
+      "hypothesis": "Three sisters show off their new gear.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Four people appear to be relaxing in a natural spring with mountains, clouds and blue sky in the background.",
+      "hypothesis": "There are people outside.",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a snowboard travels downhill towards the camera.",
+      "hypothesis": "A man is snowboarding.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two little boys in denim shorts, one wearing a red shirt and cap, and the other wearing a white shirt, look at an approaching black and red locomotive on a track in a tree-lined grassy setting.",
+      "hypothesis": "the two young boys prefer to stay indoors and avoid trains.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person stands beside a boat, on a dock, looking out across a lake that reflect trees in the distance.",
+      "hypothesis": "A person looks out over a lake.",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Four people walk down an icy road away from camera",
+      "hypothesis": "Three people sit by the fireplace.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman sweeping the sidewalk in front of a clothing store.",
+      "hypothesis": "A woman is washing her storefront's glass.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is tubing down a river.",
+      "hypothesis": "A man is traveling down river",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young man in the air in the middle of a skateboard trick in an urban area.",
+      "hypothesis": "A young man sitting on a bench in the city",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog sitting on grass.",
+      "hypothesis": "the sheep eat bugs",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A small boy is taking pictures while standing in sand.",
+      "hypothesis": "The small boy has sand between his toes.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man wearing a hard hat, mask, and safety vest is equipped with a broom while he looks to his left.",
+      "hypothesis": "a man in a hat",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people hugging while two other people stare down on them.",
+      "hypothesis": "The people are watching the couple hug.",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two nurses posing for a picture.",
+      "hypothesis": "The nurses are smiling while posing for the picture.",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is standing with her arms crossed and looking at something.",
+      "hypothesis": "The woman is reading a transit map.",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young children and an adult are fishing on the shoreline near large rocks.",
+      "hypothesis": "The children are fishing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of Japanese men in bright red shirts play tug-of-war while an ethnically dressed Japanese man stands nearby and watches.",
+      "hypothesis": "A lot of japanese men dressed in local attire are demostrating the increase in food prices.",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A surfer, wearing a wetsuit, rides a wave.",
+      "hypothesis": "a surfer in a wetsuit is surfing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    }
+  ]
+}

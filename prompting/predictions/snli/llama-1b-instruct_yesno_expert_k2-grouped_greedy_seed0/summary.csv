@@ -1,0 +1,6 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+llama-1b-instruct_yesno_expert_k2-grouped_greedy_seed0,llama-1b-instruct,yesno,expert,2,grouped,greedy,,,,False,0,0,600,0.6283,0.6115,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k2-grouped_greedy_seed0,llama-1b-instruct,yesno,expert,2,grouped,greedy,,,,False,0,1,600,0.5800,0.5693,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k2-grouped_greedy_seed0,llama-1b-instruct,yesno,expert,2,grouped,greedy,,,,False,0,2,600,0.5983,0.5501,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k2-grouped_greedy_seed0,llama-1b-instruct,yesno,expert,2,grouped,greedy,,,,False,0,3,600,0.6033,0.5580,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k2-grouped_greedy_seed0,llama-1b-instruct,yesno,expert,2,grouped,greedy,,,,False,0,4,600,0.6350,0.5945,0.0000,0.0000

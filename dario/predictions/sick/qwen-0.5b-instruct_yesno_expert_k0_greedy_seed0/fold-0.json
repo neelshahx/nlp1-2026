@@ -1,0 +1,6670 @@
+{
+  "settings": {
+    "model_name": "qwen-0.5b-instruct",
+    "framing": "yesno",
+    "instruction": "expert",
+    "k": 0,
+    "order": "interleaved",
+    "decoding": "greedy",
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "num_samples": 1,
+    "cot": false,
+    "max_new_tokens": null,
+    "retries": 0,
+    "folds": null,
+    "limit": null,
+    "seed": 0,
+    "batch_size": 16,
+    "device": "cuda",
+    "input_path": "../dario/robustness_sets/sick.pkl",
+    "output_path": "../dario/predictions/sick",
+    "adapter_path": null,
+    "fp32": false,
+    "tag": null
+  },
+  "metrics": {
+    "accuracy": 0.6266666666666667,
+    "macro_f1": 0.6262282357549279,
+    "f1_per_class": {
+      "entailment": 0.729528535980149,
+      "neutral": 0.5541561712846349,
+      "contradiction": 0.595
+    },
+    "invalid_rate": 0.0,
+    "confusion": [
+      [
+        147,
+        48,
+        5,
+        0
+      ],
+      [
+        14,
+        110,
+        76,
+        0
+      ],
+      [
+        42,
+        39,
+        119,
+        0
+      ]
+    ],
+    "invalid_rate_before_retries": 0.0
+  },
+  "demos": [],
+  "example_prompt": [
+    {
+      "role": "system",
+      "content": "You are an expert annotator for natural language inference. The premise describes a scene in a photo. Answer Yes if the hypothesis is definitely true of that scene, No if it is definitely false, and Maybe if it might be true.\nRespond with only one word: Yes, No or Maybe."
+    },
+    {
+      "role": "user",
+      "content": "Premise: There is no man cutting a paper plate\nHypothesis: The man is cutting a paper plate\nIs the hypothesis true given the premise?\nAnswer:"
+    }
+  ],
+  "records": [
+    {
+      "premise": "There is no man cutting a paper plate",
+      "hypothesis": "The man is cutting a paper plate",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A family is watching a little boy who is hitting a baseball",
+      "hypothesis": "A boy is hitting a baseball",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A big white dog is running across a lawn",
+      "hypothesis": "A brown and white dog with a brown and black bandanna is running very fast",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no young child wearing a white coat and playing a game",
+      "hypothesis": "A young child is wearing a white coat and playing a game",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs of different breeds are looking angrily at each other across a street",
+      "hypothesis": "A dog, which is black, and a white one are staring at each other in the street",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl is not carrying a sign and no group of people is following her",
+      "hypothesis": "A young girl in a blue shirt is walking on the sidewalk and holding up a pink sign",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A horse and its rider are not leaping over a barrier",
+      "hypothesis": "A horse is leaping a hurdle and has a rider on its back",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man riding a mechanical bull",
+      "hypothesis": "A man is riding a mechanical bull",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The blonde girl with the pink top is smiling and wearing funny glasses with a large nose attached",
+      "hypothesis": "The blonde girl with the pink top is not smiling and not wearing funny glasses with a large nose attached",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A skilled person is riding a bicycle on one wheel",
+      "hypothesis": "A person is riding the bicycle on one wheel",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Some young dirt bikers are getting a dirt bike up a sandy hill",
+      "hypothesis": "A young man is pushing a motocross bike up a dirt hill",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man playing an electronic keyboard",
+      "hypothesis": "A man is playing an electronic keyboard",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is pouring a plate of cheese which is shredded into a pot of sauce",
+      "hypothesis": "The lady is adding cheese to the sauce",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of racing dogs is wearing striped uniforms and is running down a track",
+      "hypothesis": "A group of dogs are racing and have muzzles on their noses",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is standing on the sidewalk",
+      "hypothesis": "A man is standing on a sidewalk",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man cutting a paper plate",
+      "hypothesis": "A man is cutting a paper plate",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is putting down an electronic device",
+      "hypothesis": "A man is holding up an electronic device",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is pointing at a silver sedan",
+      "hypothesis": "A man is pointing at a car",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and a woman are standing in front of an art gallery and are looking at a map",
+      "hypothesis": "A couple is looking at a map",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl is sitting in swimming gear",
+      "hypothesis": "A young girl is wearing a blue patterned swim suit, a black and yellow swim cap and has blue swimming goggles on her head",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is playing an electric guitar",
+      "hypothesis": "The woman is not playing an electric guitar",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The yellow dog is drinking water from a bottle",
+      "hypothesis": "The yellow dog is drinking water from a pot",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Someone is boiling okra in a pot",
+      "hypothesis": "Someone is being boiled with okra in a pot",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and white dog is holding a baseball in its mouth",
+      "hypothesis": "A baseball is being held in its mouth by a black and white dog",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl from Asia, in front of a brick window, doesn't look surprised",
+      "hypothesis": "A girl from Asia, in front of a brick window, looks surprised",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A horse is racing",
+      "hypothesis": "A horse is running",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sitting in the woods",
+      "hypothesis": "The man is hiking in the woods",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is applying cosmetics to her eyelid",
+      "hypothesis": "A woman is removing cosmetics from her eyelid",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A shirtless woman is leading a horse that is pulling a carriage",
+      "hypothesis": "A shirtless man is leading a horse that is pulling a carriage",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing an electronic keyboard",
+      "hypothesis": "There is no man playing an electronic keyboard",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl is applying makeup to her face",
+      "hypothesis": "A woman is putting on makeup",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is eating a banana by a tree",
+      "hypothesis": "There is no man eating a banana",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is skiing down a hill and over a red obstacle",
+      "hypothesis": "A man is skiing down a hill and over a red obstacle",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is peeling the potato",
+      "hypothesis": "One woman is peeling a potato",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is jotting something with a pencil",
+      "hypothesis": "A person is writing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady isn't measuring the ankle of another woman",
+      "hypothesis": "The lady is measuring the ankle of another woman",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog and a yellow dog are playing with each other",
+      "hypothesis": "Two dogs are playing with each other",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The person who rides bikes is looking at an accident of another bike rider",
+      "hypothesis": "A person is looking at a motocross bike that is lying on its side and another is racing by",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl is carrying a lot of colorful scarves on the beach",
+      "hypothesis": "A young woman is carrying a lot of colorful scarves on the beach",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Somebody is cutting a tomato",
+      "hypothesis": "The lady is slicing a tomato",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Four people are walking on a bridge over a body of water",
+      "hypothesis": "Several people are walking in line across a bridge",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A guy is cheerfully playing with a footbag",
+      "hypothesis": "The man is austerely playing a piano",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sitting",
+      "hypothesis": "A man is walking outside",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A kid is splashing in the ocean",
+      "hypothesis": "A kid is splashing in the water",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women are sparring in a kickboxing match",
+      "hypothesis": "Two people are fighting and spectators are watching",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young couple is lying on a bed together",
+      "hypothesis": "A couple is lying on a bed together",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People are sitting against a wall",
+      "hypothesis": "A woman is wearing a blue shirt with a white vest and a white cap and is talking and marching",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is poking holes in the potato",
+      "hypothesis": "The woman is poking a potato",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A lot of people are in an ice skating park",
+      "hypothesis": "There aren't many people in the ice skating park",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is not cutting broccoli",
+      "hypothesis": "A man is cutting tomatoes",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is playing in the green field",
+      "hypothesis": "A dog is playing on the green grass",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is walking in a city street",
+      "hypothesis": "A woman is wearing a long black jacket and a brown hat and is walking past a park with a lot of blooming trees",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is putting chicken into the box",
+      "hypothesis": "A man is putting some food in a box",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing a piano at a concert",
+      "hypothesis": "A man is playing a piano",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is wearing a long sleeved blue shirt and jeans and is riding a unicycle down a street",
+      "hypothesis": "A man is wearing a blue checkered shirt and cheerfully riding a unicycle in the street",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is running towards a ball",
+      "hypothesis": "A dog is running through a field and is chasing a toy",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is carving a hole in a piece of wood",
+      "hypothesis": "A man is drilling a hole in a piece of wood",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is setting up the camera and taking sunset pictures at the beach",
+      "hypothesis": "The picture of a camera set up is being taken by a man on the beach at the sunset",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a red jacket is standing next to a yellow kayak on some rocks by the ocean",
+      "hypothesis": "There is no man in a red jacket standing next to a yellow kayak on some rocks by the ocean",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Nobody is practicing water safety and wearing preservers",
+      "hypothesis": "This group of people is practicing water safety and wearing preservers",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people is walking down the street and a person in a green hat is on the phone",
+      "hypothesis": "A group of people is not walking down the street and a person in a green hat is on the phone",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "One man is doing a bicycle trick in midair",
+      "hypothesis": "The cyclist is performing a trick in the air",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is using a sledgehammer to break a concrete block that is on another man",
+      "hypothesis": "The man is using a sledgehammer to break a concrete block that is on another man",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People are singing and a clown is dancing",
+      "hypothesis": "A clown is singing and people are dancing",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is fasting",
+      "hypothesis": "The man is eating",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two boys are talking on the phone",
+      "hypothesis": "Two boys are not talking on the phone",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Four girls are doing backbends and playing outdoors",
+      "hypothesis": "Four girls are doing backbends and playing indoors",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no girl brushing her hair",
+      "hypothesis": "A girl is brushing her hair",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man cutting a boot with a sword",
+      "hypothesis": "A man is severing the toe of an empty leather boot with a sword",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs on the grass are playing with a plastic toy",
+      "hypothesis": "Two dogs on a lawn are playing with a plastic toy",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The rhino is being fed on the grass",
+      "hypothesis": "The young boys are playing outdoors and the man is smiling nearby",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is cutting a thick rope with a sword",
+      "hypothesis": "A man is cutting a cord with a sword",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is drawing",
+      "hypothesis": "The man is drawing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no person buttering a tray",
+      "hypothesis": "A person is buttering a tray",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is exercising",
+      "hypothesis": "A man is doing exercises",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a jersey is dunking the ball at a basketball game",
+      "hypothesis": "The player is missing the basket and a crowd is in background",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Several swimmers are jumping out of the water",
+      "hypothesis": "Swimmers are racing in a lake",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man screaming",
+      "hypothesis": "A man is screaming",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Dirt bikers are not riding on a trail",
+      "hypothesis": "Dirt bikers are riding on a trail",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is deboning a fish",
+      "hypothesis": "A woman is freeing a fish",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A small girl is riding in a toy car",
+      "hypothesis": "There is no child sitting in a red and yellow toy car",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog with long hair and a red vest is running in the grass",
+      "hypothesis": "The dog in the red vest is not running in the field",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The black dog is climbing on a rock",
+      "hypothesis": "A rock is being climbed by the black dog",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man with brown hair is not wearing sunglasses and is not sitting at a table with cans of soda and other drinks",
+      "hypothesis": "The man with brown hair is wearing sunglasses and is sitting at a table with cans of soda and other drinks",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young kids are fasting",
+      "hypothesis": "Two toddlers are eating corndogs in a wagon, which is really small",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is stirring meat in a bowl",
+      "hypothesis": "The woman is stirring meat in a bowl",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is spanking a man with a plastic sword",
+      "hypothesis": "A boy is whacking a man with a sword",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is slicing a bun",
+      "hypothesis": "A man is cutting a bun",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman and the man are travelling by car",
+      "hypothesis": "The woman and the man are travelling by automobile",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two women with dogs are walking on a forest path",
+      "hypothesis": "Two girl with dogs are walking on a forest path",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Five people are standing in the grass with no dogs",
+      "hypothesis": "Five people are standing in the grass with three dogs",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no guinea pig eating a carrot",
+      "hypothesis": "A guinea pig is eating a carrot",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no girl jumping into the car",
+      "hypothesis": "One girl is jumping on the car",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A badger, which is shrewd, is digging the earth",
+      "hypothesis": "A woman is slicing tofu",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is running through a field and is chasing a ball",
+      "hypothesis": "There is no dog running through a field and chasing a ball",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A pet dog is standing on the bank and is looking at another brown dog in the pond",
+      "hypothesis": "The tan dog is watching a brown dog that is swimming in a pond",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man in a black jacket doing tricks on a motorbike",
+      "hypothesis": "A person in a black jacket is doing tricks on a motorbike",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A surfer is riding a big wave across dark green water",
+      "hypothesis": "A big wave is being ridden by a surfer across dark green water",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A chef is getting a bowl of soup dirty",
+      "hypothesis": "A man is wiping the edge of a bowl",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Runners are racing down a track",
+      "hypothesis": "Racers are running down a track",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is practicing the drum",
+      "hypothesis": "A man is playing the drums",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is riding a bike",
+      "hypothesis": "A bike rider in a black and red uniform is standing on a dirt bike",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A rhino is grazing in a field",
+      "hypothesis": "There is no rhino grazing in a field",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a suit is standing at a microphone and singing",
+      "hypothesis": "The man on stage is passionately singing into the microphone",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Some women are cheerfully dancing",
+      "hypothesis": "Some women are dancing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A flute is being played in a lovely way by a girl",
+      "hypothesis": "One woman is playing a flute",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The doctor is not helping the patient",
+      "hypothesis": "The doctor is helping the patient",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no person slicing an onion",
+      "hypothesis": "A person is slicing an onion",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is not boiling shrimps",
+      "hypothesis": "A woman is boiling shrimps",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The men are not fist fighting in a ring",
+      "hypothesis": "Two men are fist fighting in a ring",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A large group of cheerleaders is walking in a parade",
+      "hypothesis": "The cheerleaders are parading and wearing uniforms which are black, pink and white",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and a young boy are jumping off of a yellow kayak",
+      "hypothesis": "A man and a child are kayaking through gentle waters",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy in a helmet is riding a bike on the road",
+      "hypothesis": "The little boy is riding a bicycle in a race",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A lady is surfing and riding a wave",
+      "hypothesis": "A woman is surfing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no child holding a squirt gun",
+      "hypothesis": "A laughing child is holding a water gun and getting sprayed with water",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are taking a break from a trip on a snowy road",
+      "hypothesis": "Two men are taking a break from a trip on a road covered by snow",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is taking away the meat in the skillet",
+      "hypothesis": "A person is putting meat into a skillet",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The military officer is barking at the recruits",
+      "hypothesis": "The military officer is not barking at the recruits",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A capsicum is being cut into pieces by a person",
+      "hypothesis": "The person is slicing a clove of garlic into pieces",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A monkey is practicing martial arts",
+      "hypothesis": "There is no monkey practicing martial arts",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in jeans is sitting on the saddle of a horse",
+      "hypothesis": "The woman in jeans is sitting on the saddle of a horse",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The panda bear is resting on the logs",
+      "hypothesis": "A cute panda is lying down",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is penciling on eyeshadow",
+      "hypothesis": "A woman is putting cosmetics on her eyelid",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy is jumping in the air with his knees bent and arms spread",
+      "hypothesis": "A boy, who is young, is jumping in the air with his knees bent and arms spread",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The kids are chasing each other in the sand",
+      "hypothesis": "There is no little boy running on the ground and playing with a little girl",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "People are walking outside a building that has many murals on it",
+      "hypothesis": "Several people are in front of a colorful building",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no clown singing and people are not dancing",
+      "hypothesis": "A clown is singing and people are dancing",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is emptying a plastic container",
+      "hypothesis": "A man is filling a plastic container",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is putting down the kangaroo",
+      "hypothesis": "The woman is picking up the kangaroo",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is being knocked off of a horse",
+      "hypothesis": "The man is not knocked off of a horse",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man playing a bamboo flute",
+      "hypothesis": "The man is playing a flute",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is shaking a drink",
+      "hypothesis": "A man is mixing",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no monkey kicking at the gloved hand of a person",
+      "hypothesis": "A monkey is kicking at the gloved hand of a person",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is boiling noodles in water",
+      "hypothesis": "Nobody is stirring noodles in the water",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is dicing onions",
+      "hypothesis": "A woman is cutting an onion",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no cat playing with a device",
+      "hypothesis": "A cat is playing with a device",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Someone is writing",
+      "hypothesis": "Someone is typing on a keyboard",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is riding a motorbike",
+      "hypothesis": "A man is riding a scooter",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The person is slicing a vegetable",
+      "hypothesis": "A man is playing a violin",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two kids are not sticking out blue and green colored tongues",
+      "hypothesis": "Two kids are sticking out blue and green colored tongues",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Some people are singing",
+      "hypothesis": "Some persons are singing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is placing food in a pot of hot water",
+      "hypothesis": "A woman is placing food in a pot of cold water",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of explorers are walking through the grass",
+      "hypothesis": "Some people are walking",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Some men are playing rugby",
+      "hypothesis": "The bunch of men are playing with the mud on a rugby field",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A biker with a blue jacket, black pants and a white helmet is parking on dirt and people are not watching",
+      "hypothesis": "A biker with a blue jacket, black pants and a white helmet is driving on dirt and people are watching",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A skateboarder is jumping in the air",
+      "hypothesis": "No skateboarder is jumping in the air",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing a large flute",
+      "hypothesis": "A man is playing a flute",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is breaking a wooden hand against a board",
+      "hypothesis": "A man is breaking wooden boards with his hand",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is not pouring oil into the pan",
+      "hypothesis": "The woman is pouring oil into the pan",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man at the keyboard is playing with his nose",
+      "hypothesis": "A man is playing the keyboard with his nose",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Several people are sitting around a fire at night",
+      "hypothesis": "People are clustered around a bonfire at night",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A waterfall is flowing into a shallow pool",
+      "hypothesis": "The people are not walking on the road beside a beautiful waterfall",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man slicing potatoes",
+      "hypothesis": "A man is slicing potatoes",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing a keyboard",
+      "hypothesis": "There is no man playing a harp",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is taking up and holding a baby kangaroo",
+      "hypothesis": "A woman is picking up and holding a baby kangaroo in her arms",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is wearing a clear plastic cap and a face mask",
+      "hypothesis": "A woman by a brick wall is wearing a mask around her mouth and a hair net",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog and a tan dog are sleeping",
+      "hypothesis": "A black dog and a tan dog are fighting",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A rhino is grazing in a field",
+      "hypothesis": "The rhino is grazing on the grass",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Some oil is being poured on the tomatoes by the man",
+      "hypothesis": "The man is pouring oil on a few tomatoes",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a shirt dyed in black is sitting next to a fluorescent green bag",
+      "hypothesis": "A woman in a black shirt is sitting next to a fluorescent green bag",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is dicing onions",
+      "hypothesis": "A woman is cutting an onion",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is driving a car",
+      "hypothesis": "A car is being driven by a man",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A shirtless man is jumping over a log",
+      "hypothesis": "A guy is leaping into the air in a wooded area",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Small kids are climbing a statue in a park",
+      "hypothesis": "Small children are climbing a statue in a park",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cooking fish",
+      "hypothesis": "There is no woman cooking fish",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is not riding a horse by a creek",
+      "hypothesis": "The man is riding a horse by a creek",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A child is not wearing a coat and is carrying a red sled behind a child in a green and black coat",
+      "hypothesis": "A child is wearing a coat and is carrying a red sled behind a child in a green and black coat",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is wearing sunglasses of large size and is holding newspapers in both hands",
+      "hypothesis": "A newspaper is featuring a woman with large sized hands holding sunglasses and wearing a coat",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is eating at a table",
+      "hypothesis": "A person is not eating at a table",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is catching a ball in mid air",
+      "hypothesis": "A brown and white dog is leaping in the air with a tennis ball in its mouth",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A child is wearing a coat and is carrying a red sled behind a child in a green and black coat",
+      "hypothesis": "A little girl in a green coat and a boy holding a red sled are lying in the snow",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A bunny is playing with a stuffed bunny",
+      "hypothesis": "There is no bunny playing with a stuffed bunny",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is kicking a soccer ball between their feet",
+      "hypothesis": "The person who is playing soccer is kicking the ball between somebody's legs",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of rollerbladers is lining up on the road",
+      "hypothesis": "Rollerbladers are rolling in formation down a hill",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no motorcyclist riding a motorbike along a roadway",
+      "hypothesis": "A motorcyclist with a red helmet is riding a blue motorcycle down the road",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl is standing on the couch and crocheting",
+      "hypothesis": "The girl is sitting on the couch and is crocheting",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog in a colored coat is running across the yard",
+      "hypothesis": "A brown and black dog is resting in the leaves",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two little boys are not wearing tuxedos",
+      "hypothesis": "Two little boys are wearing tuxedos",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The men are fist fighting in a ring",
+      "hypothesis": "The men are not fist fighting in a ring",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs are playing on the beach",
+      "hypothesis": "Two dogs are playing on a beach",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young woman is carrying a lot of colorful scarves on the beach",
+      "hypothesis": "A girl in gold and purple is holding a rainbow afghan",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is not seasoning the oil",
+      "hypothesis": "The woman is seasoning the oil",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A white dog is wearing a Christmas reindeer headband and is playing with a brown dog in the grass",
+      "hypothesis": "The white dog is not wearing reindeer ears and isn't near a brown dog",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The players is maneuvering for the soccer ball",
+      "hypothesis": "The players is maneuvering for the basket ball",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no woman playing a flute",
+      "hypothesis": "One woman is playing a flute",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There are no kids jumping on a trampoline",
+      "hypothesis": "Several kids are jumping on a trampoline",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The blonde girl with the pink top is smiling and wearing funny glasses with a large nose attached",
+      "hypothesis": "The blonde girl with the pink top is happily smiling and wearing funny glasses with a large nose attached",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The air is tricking a performing cyclist",
+      "hypothesis": "The cyclist is performing a trick in the air",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two cats are playing with a red ball",
+      "hypothesis": "Two brown dogs are fighting over a red ball and are playing in the grass",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A potato is being cut by a man",
+      "hypothesis": "A man is slicing a potato",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no horse tossing the cowboy in red and blue pants",
+      "hypothesis": "A horse is tossing the cowboy wearing pants of blue and red color",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cutting a vegetable",
+      "hypothesis": "A woman is slicing a vegetable",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A small child is showing excitement on a swing set at the park",
+      "hypothesis": "The girl is standing behind the little woman who is swinging",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sprinkling seasoning on several sliced and buttered loaves of bread",
+      "hypothesis": "A person is sprinkling seasoning on several sliced and buttered loaves of bread",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A horse and its rider are leaping quickly over a barrier",
+      "hypothesis": "A horse and its rider are leaping over a barrier",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A white dog is standing on the leaves on the ground",
+      "hypothesis": "A white dog is standing on fallen leaves",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people in two chairs are reading",
+      "hypothesis": "Some people are sitting in lawn chairs and are reading books",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no little girl playing a grand piano on stage",
+      "hypothesis": "A little girl is playing a grand piano on stage",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man dressed in black and white is dropping the tennis racket and is waiting for the ball",
+      "hypothesis": "A tennis player in mid game is holding a racquet",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are looking out and one is holding binoculars",
+      "hypothesis": "Two men are looking out and one is holding a spyglass",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is swimming after a tennis ball",
+      "hypothesis": "A dog is swimming after a ball",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A surfer is leaning on a surfboard",
+      "hypothesis": "There is no surfer leaning on a surfboard",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A model is wearing a purple shirt and black leather chaps and is posing for the camera",
+      "hypothesis": "The man dressed in leather chaps and a purple shirt is standing in front of someone lookers",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A tiger is aimlessly walking around",
+      "hypothesis": "A tiger is walking around a cage",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is walking the dog down the street",
+      "hypothesis": "The woman is walking the dog",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and a woman are sitting comfortably on the bench",
+      "hypothesis": "Nobody is sitting comfortably on the bench",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is dancing",
+      "hypothesis": "A man is thinking",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is talking to a leaf",
+      "hypothesis": "A cat is jumping into a box",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is peeling a potato",
+      "hypothesis": "There is no woman peeling a potato",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The children aren't playing in front of a large door",
+      "hypothesis": "The children are playing in front of a large door",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The crowd is watching two cars designed for racing that are leaving the starting line",
+      "hypothesis": "The crowd is watching two racing cars that are leaving the starting line",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is riding a horse",
+      "hypothesis": "A horse is being ridden by a man",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A band is playing some instruments",
+      "hypothesis": "There is no man playing an electronic keyboard",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A smiling boy in winter clothes is waving his mittened hands outside a building in the snow",
+      "hypothesis": "A young child dressed for cold weather is standing outside",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is pulling some sticky goo out of a bowl",
+      "hypothesis": "Pasta is being put into a dish by a woman",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a purple top is walking a bicycle between two stone columns",
+      "hypothesis": "A stone woman and bicycle are on top of two purple columns, between which people are walking",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A squirrel is running around in circles",
+      "hypothesis": "A squirrel is spinning around in circles",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is spitting",
+      "hypothesis": "There is no man spitting",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A paper plate is being cut by the man",
+      "hypothesis": "The man is cutting a paper plate",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no badger shrewdly digging the earth",
+      "hypothesis": "A badger is shrewdly digging the earth",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Five people are standing in the grass with three dogs",
+      "hypothesis": "Five people are running with three dogs in the green field beside the road",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Children covered by leaves are playing with red shirts",
+      "hypothesis": "Three kids are jumping in the leaves",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Nobody is brushing a cat",
+      "hypothesis": "A person is combing the fur of a cat",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is storing away the eggs",
+      "hypothesis": "The lady is breaking raw eggs into a bowl",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People in costumes are walking around in the street",
+      "hypothesis": "Two people dressed in green and red costumes are outside near the street",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no woman slicing potatoes",
+      "hypothesis": "A woman is slicing potatoes",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no woman with black hair standing in front of a plywood wall",
+      "hypothesis": "Two women with black hair are standing in front of a plywood wall",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Some men are fighting",
+      "hypothesis": "There are no men fighting",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The child is delightedly playing with toys outdoors",
+      "hypothesis": "The child is playing with toys outdoors",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman with the knife is not slicing a pepper",
+      "hypothesis": "A woman is slicing a green pepper",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A toy train is violently striking a toy car",
+      "hypothesis": "A toy train is striking a toy car",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no family posing by the mantel and the Christmas tree",
+      "hypothesis": "A happy family is posing by the fireplace",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is riding a mechanical bull",
+      "hypothesis": "The man is riding a mechanical bull",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The puppy is playing with a plastic container",
+      "hypothesis": "The dog is not playing with a plastic container",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a suit is not being surrounded by photographers",
+      "hypothesis": "A man in a suit is being surrounded by photographers",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Runners are competing in a race",
+      "hypothesis": "Runners are not taking part in the race",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two small boys dressed in tuxedos are sitting on a red carpeted floor",
+      "hypothesis": "Two little boys are not wearing tuxedos",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is performing a trick on a green bicycle",
+      "hypothesis": "There is no man performing a trick on a green bicycle",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Somebody is folding a piece of paper",
+      "hypothesis": "Someone is folding a piece of paper",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is breaking boards made of wood with his hand",
+      "hypothesis": "A man is breaking tiles with his hands",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy is playing a wind instrument",
+      "hypothesis": "A kid is playing an instrument",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog with a black coat is standing in shallow water",
+      "hypothesis": "A black dog is standing in shallow water",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A tiger is walking around",
+      "hypothesis": "A tiger is strolling around",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A cute panda is lying down",
+      "hypothesis": "A panda that is cute is lying down",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A blue ball is being caught by the dog",
+      "hypothesis": "The dog is catching a blue ball",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is playing a guitar, which is acoustic, and singing",
+      "hypothesis": "A person is playing a guitar and singing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are holding bikes and standing on the side of a road covered of snow",
+      "hypothesis": "Two men with bikes are on the side of a snowy road",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no snowboarder grinding down a long concrete rail",
+      "hypothesis": "A person is doing a trick on a snowboard",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people are looking at sound equipment",
+      "hypothesis": "A group of people are standing around a sound mixing console",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is catching a black frisbee",
+      "hypothesis": "A large wet yellow cat is retrieving a toy",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A cold cyclist is celebrating",
+      "hypothesis": "Something is being celebrated by a cold cyclist",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl has red hair and eyebrows, several piercings in a ear and a drawing on the back",
+      "hypothesis": "A girl with red hair and red eyebrows is in midspeech",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "People are crossing a rope bridge over a rocky stream",
+      "hypothesis": "Three people are walking across a rope and wood bridge over a river",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A tennis player in mid game is not holding a racquet",
+      "hypothesis": "A man dressed in black and white is holding up the tennis racket and is waiting for the ball",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing a piano",
+      "hypothesis": "There is no man playing a piano",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman, who is old, is near a white dog",
+      "hypothesis": "A woman and a dog are standing near a tree stump",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is pouring cleaner into the sink",
+      "hypothesis": "A man is cleaning the sink",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is cheerfully hiking in the woods",
+      "hypothesis": "A man is trekking in the woods",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young boy is playing in the park with his mother",
+      "hypothesis": "There is no young boy playing in the park with his mother",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two dogs are looking at something that is splashing in the water",
+      "hypothesis": "Two cats are looking at something that is splashing in the water",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A dirty tan dog is rolling in the water and looking right at the camera",
+      "hypothesis": "A dirty tan dog is rolling in the dirt and looking right at the camera",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An adult is in the amphitheater and is talking to a boy",
+      "hypothesis": "The man and the boy are standing at the top of the stairs, which are outdoors",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is doing floor exercises",
+      "hypothesis": "A man doing exercises is being floored",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "One small child is drinking water from the cup",
+      "hypothesis": "The kitten isn't eagerly drinking some milk from the bowl",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The bicyclist is speeding on a city street",
+      "hypothesis": "The bicyclist is riding on a city street",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A monkey is riding a bike",
+      "hypothesis": "A monkey is riding a bicycle",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is not doing floor exercises",
+      "hypothesis": "A man is doing exercises",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The motocross rider is wearing blue and black pants",
+      "hypothesis": "The motocross rider is standing naked",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is slicing a piece of bread",
+      "hypothesis": "Nobody is slicing a piece of bread",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person in a black jacket is doing tricks on a motorbike",
+      "hypothesis": "A man in a black jacket is doing tricks on a motorbike",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and white dog is playing with a ruined volleyball in a brown field",
+      "hypothesis": "A black and white dog is playing with a broken volleyball",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is jumping onto a wall which is low",
+      "hypothesis": "A man is jumping onto a low wall",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is singing and playing a guitar",
+      "hypothesis": "A person is singing and playing the guitar",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A chimp is angrily kicking a target",
+      "hypothesis": "A chimp is missing the target",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man playing with a skull",
+      "hypothesis": "The man is playing with a skull",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The player in purple, white and black is not playing near the end of the field",
+      "hypothesis": "A man is wearing a sports uniform and is running down the field",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is on a rock high above some trees and is standing in an uncomfortable position",
+      "hypothesis": "A man is on a rock high above some trees and is standing in a strange position",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A cheetah is chasing its prey across a field",
+      "hypothesis": "A cheetah is quickly running behind its prey.",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no person writing",
+      "hypothesis": "The person is writing with a pencil",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "An old man with a grey beard is riding a bike",
+      "hypothesis": "The bicycle is being ridden by a man wearing a beret on a recreation trail",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy in blue shirt is looking at his hand near a stack of blocks on table",
+      "hypothesis": "A boy is playing a game with steel blocks",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young couple is lying in bed",
+      "hypothesis": "A young couple is lying on a bed together",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is standing on a black jeep on a dirt hill",
+      "hypothesis": "A man is standing on a dirt hill next to a black jeep",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man pouring oil into a pan",
+      "hypothesis": "A man is pouring oil into a skillet",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is slicing a green pepper",
+      "hypothesis": "There is no woman slicing a green pepper",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is sitting in a seat",
+      "hypothesis": "A toddler is standing up",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is opening a package that contains headphones",
+      "hypothesis": "A man is opening a package that doesn't contain headphones",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Different teams are playing football on the field",
+      "hypothesis": "Different teams are playing football on a field",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A wild deer is jumping a fence",
+      "hypothesis": "A deer is jumping a fence",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is putting a trumpet away",
+      "hypothesis": "The man is playing a guitar",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A wild deer is jumping a fence",
+      "hypothesis": "A deer is jumping over a fence",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is on ground which is mostly barren, filming a wheelie done with a motorcycle.",
+      "hypothesis": "A man in a blue jumpsuit is courageously performing a wheelie on a motorcycle",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man frying a tortilla",
+      "hypothesis": "A man is frying a tortilla",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The drums are being played by a man",
+      "hypothesis": "A man is playing the drums",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Some bells are ringing near a cook slicing peppers",
+      "hypothesis": "The person is dicing up a pepper which is orange",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cracking an egg into a bowl",
+      "hypothesis": "A woman is placing a bowl with a crack near an egg",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The black dog is climbing on a rock",
+      "hypothesis": "The black dog is not climbing on a rock",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is standing on a rocky mountain and gray clouds are in the background",
+      "hypothesis": "The man is not standing on a rocky mountain and gray clouds are not in the background",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A white and brown dog is walking through the water with difficulty",
+      "hypothesis": "A brown and white coat is floating across shallow water near a trotting dog",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is lazing",
+      "hypothesis": "A man is doing exercises",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is shooting a shotgun",
+      "hypothesis": "There is no man shooting a shotgun",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is petting two dogs",
+      "hypothesis": "Two dogs are being petted by a man",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is deep frying food",
+      "hypothesis": "Food is being deep fried by a woman",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no woman penciling on eyeshadow",
+      "hypothesis": "The woman is penciling on eyeshadow",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is playing on a toy phone",
+      "hypothesis": "The man is drawing a gun",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A great dog is climbing a steep hill",
+      "hypothesis": "A great dog is getting down a steep hill",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is dancing near a fire",
+      "hypothesis": "There is no woman dancing near a fire",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "One little boy with brown hair is jumping off of the brown chair onto the floor",
+      "hypothesis": "A little boy with brown hair is jumping off of a brown chair onto the floor",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no rhino grazing in a field",
+      "hypothesis": "The rhino is grazing on the grass",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Some young dirt bikers are getting a dirt bike up a sandy hill",
+      "hypothesis": "A young man is getting a motocross bike up a dirt hill",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is slicing a carrot",
+      "hypothesis": "There is no woman slicing a carrot",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two race cars are on a road in front of a grassy parking area",
+      "hypothesis": "No race car is on a road in front of a grassy parking area",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A young climber is making a rock wall for the boys",
+      "hypothesis": "The young boy is climbing the wall made of rock",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Someone is playing piano",
+      "hypothesis": "A person is playing a keyboard",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A family is purchasing something at the vending machine",
+      "hypothesis": "A family is buying something at the vending machine",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is taking pictures of a lake",
+      "hypothesis": "A man is attentively taking pictures of a lake",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two children are lying in the snow and are making snow angels",
+      "hypothesis": "Nobody in snowsuits is lying in the snow and making snow angels",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no woman riding on an elephant",
+      "hypothesis": "A woman is riding on an elephant",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is rising from a swamp",
+      "hypothesis": "A man is coming out of the water",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is slicing herbs",
+      "hypothesis": "A woman is slicing herbs",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A cow is not eating hay",
+      "hypothesis": "A cow is eating hay",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A motorcyclist with a red helmet is riding a blue motorcycle down the road",
+      "hypothesis": "A motorcyclist is riding a motorbike along a roadway",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A bike is being ridden by a person",
+      "hypothesis": "A person is riding a bike",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is eating cereal",
+      "hypothesis": "There is no man eating cereal",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is not wearing glasses or a headdress",
+      "hypothesis": "A woman is wearing an Egyptian headdress",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog with golden fur is in the water",
+      "hypothesis": "A dog with golden fur is out of the water",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no baby playing with a dog",
+      "hypothesis": "A baby is playing with a dog",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is furiously chasing a ball through dirt",
+      "hypothesis": "A dog is chasing a ball through dirt",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is breaking a wooden hand against a board",
+      "hypothesis": "A man is breaking tiles with his hands",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The animal with big eyes is sleeping",
+      "hypothesis": "The animal with big eyes is eating",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man carrying a woman",
+      "hypothesis": "A man is carrying a woman",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman isn't pouring oil into a skillet",
+      "hypothesis": "The woman is pouring oil into a skillet",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is cutting an onion",
+      "hypothesis": "One person is cutting an onion",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl is exercising",
+      "hypothesis": "A girl is exercising",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl is using sign language",
+      "hypothesis": "A girl is communicating with sign language",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A motorcycle rider is standing up on the seat of a white motorcycle",
+      "hypothesis": "A motorcycle is riding standing up on the seat of the vehicle",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is climbing up a rope",
+      "hypothesis": "The man is not climbing up a rope",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The dog is not playing with a plastic container",
+      "hypothesis": "The dog is playing with a plastic container",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no person riding a bike along a muddy trail",
+      "hypothesis": "A person is riding a dirt bike down a dirt hill",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no dog chasing another or holding a stick in its mouth",
+      "hypothesis": "Two dogs are running and carrying an object in their mouths",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cracking eggs",
+      "hypothesis": "A man is talking to a boy",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A shoe is being tied by a man",
+      "hypothesis": "A man is tying a shoe",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is pushing the buttons of a microwave",
+      "hypothesis": "The buttons of a microwave are being pushed by a man",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A blond boy is sliding down a dune of sand on a skateboard",
+      "hypothesis": "A woman is snowboarding down an incline and another woman is standing behind her",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a green bike is performing tricks on a dirt ramp",
+      "hypothesis": "A man on a green car is performing tricks on a dirt ramp",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is not doing floor exercises",
+      "hypothesis": "The man is doing floor exercises",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man, a woman and two girls are walking on the beach",
+      "hypothesis": "A group of people is near the sea",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A toddler is playing with a plastic scooter toy",
+      "hypothesis": "A young child is riding a three wheeled scooter down the sidewalk",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Someone is stirring chili in a kettle",
+      "hypothesis": "Someone is stirring a pot of chili with a spoon",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The brown dog is sniffing the back of a small black dog",
+      "hypothesis": "There is no large brown dog and small grey dog standing on a rocky surface",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An Arabic man isn't wearing a white hat",
+      "hypothesis": "An Arabic man is wearing a white hat",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Two small boys dressed in tuxedos are sitting on a red carpeted floor",
+      "hypothesis": "Two little boys are wearing tuxedos",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A golden retriever is running",
+      "hypothesis": "A golden retriever is not running",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is breaking raw eggs into a bowl",
+      "hypothesis": "The lady isn't breaking raw eggs into a bowl",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man cutting a fish",
+      "hypothesis": "A man is cutting a fish",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is playing a guitar, which is acoustic, and singing",
+      "hypothesis": "One person is playing the guitar and singing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no boy hanging a fishing rod and running in front of a fish",
+      "hypothesis": "A boy is hanging a fishing rod and running in front of a fish",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is slicing a potato",
+      "hypothesis": "The man is slicing the potato",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is exercising",
+      "hypothesis": "A man is dancing",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A policeman is sitting on a motorcycle",
+      "hypothesis": "A policeman is getting off of a motorcycle",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is removing ingredients from a bowl",
+      "hypothesis": "A woman is adding ingredients to a bowl",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman and three men are posing for a photo",
+      "hypothesis": "Three men and a woman are running away from a picture",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A child is hitting a baseball",
+      "hypothesis": "A child is missing a baseball",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A little boy is playing a guitar",
+      "hypothesis": "A guitar is being played by a boy",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two little boys are playing outside with a soccer ball on the green grass",
+      "hypothesis": "There are no little boys playing outside with a soccer ball on the green grass",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is racing",
+      "hypothesis": "A man is running down the road",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no dog standing on the side of a mountain",
+      "hypothesis": "A dog is standing on the side of a mountain",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is chopping broccoli",
+      "hypothesis": "The woman is chopping garlic",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A light brown dog is running up a street",
+      "hypothesis": "There is no light brown dog running up a street",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing the drums",
+      "hypothesis": "There is no man playing the drums",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no snowboarder doing a flip over a mound of snow",
+      "hypothesis": "Somebody is jumping in the air on a board",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is looking down and is wearing a wedding veil",
+      "hypothesis": "A boy is looking down and wearing a wedding veil",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young boys are looking up at the camera and one is sticking out his tongue",
+      "hypothesis": "Two kids are looking up at the camera and one is sticking out his tongue",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog in the snow is jumping off the ground and catching a stick",
+      "hypothesis": "A black dog in the snow is leaping off the ground and catching a stick",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a suit is standing at a microphone and singing",
+      "hypothesis": "The man is staging a microphone and is singing",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is standing at the wheel of a classic American car that has its door and trunk open",
+      "hypothesis": "The man in blue is posing for a picture next to a car",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cutting broccoli",
+      "hypothesis": "A woman is slicing vegetables",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "An animal is swimming in a body of water",
+      "hypothesis": "A brown dog is standing in a lake",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is adding cheese to the sauce",
+      "hypothesis": "A man is taking a plate of shredded cheese off of a pot of sauce",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A kitten is playing with a blue rope toy",
+      "hypothesis": "A kitten is playing with a toy made of blue rope",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is diving into a pool",
+      "hypothesis": "A man is diving into the water",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no lion pacing tiredly in a pen",
+      "hypothesis": "A lion is pacing tiredly in a pen",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no small guinea pig gnawing and eating a piece of carrot on the floor",
+      "hypothesis": "A guinea pig is eating a carrot",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no one climbing on the grotto with a pink interior",
+      "hypothesis": "Four middle eastern children, three girls and one boy, are climbing on the grotto with a pink interior",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man making a phone call",
+      "hypothesis": "A man is making a call on a cell phone",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog with a muzzle and a blue jacket is running around the yard",
+      "hypothesis": "A dog with a blue muzzle is running around the yard with a jacket",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The people are standing at a parade",
+      "hypothesis": "A group of people is gathering at a stand at the fair",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is playing the keyboard",
+      "hypothesis": "There is no man playing a keyboard",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is frying something in a pan",
+      "hypothesis": "There is no woman frying something in a pan",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is diving off a rock",
+      "hypothesis": "A man is diving off a cliff",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is running through a field and is chasing a ball",
+      "hypothesis": "A dog is running towards a toy",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is riding a dirt bike down a dirt hill",
+      "hypothesis": "A person is riding a bike along the trail",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of children in a building's basement is playing maracas and tambourines",
+      "hypothesis": "A group of children is playing tambourines",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The person is not writing with a pencil",
+      "hypothesis": "The person is writing with a pencil",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby rhino is following an adult rhino",
+      "hypothesis": "A rhino, which is a youngling, is walking around a pen with its mother",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "An old woman is shirtless and is clumsily dropping two newspapers",
+      "hypothesis": "An old woman is wearing a rose patterned shirt and is clumsily carrying two newspapers",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A small child in a pink sweater is climbing a concrete staircase",
+      "hypothesis": "There is no small child in a pink sweater climbing a concrete staircase",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The monkey is brushing a bull dog",
+      "hypothesis": "The monkey is not brushing a bull dog",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is riding the bicycle on one wheel",
+      "hypothesis": "A person in a black jacket is doing tricks on a motorbike",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is not frying some food",
+      "hypothesis": "A woman is deep frying food",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is peeling food",
+      "hypothesis": "A man is passionately playing a guitar in front of an audience",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is slicing a pepper which is green",
+      "hypothesis": "The woman with a knife is slicing a pepper",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Someone is folding a piece of paper",
+      "hypothesis": "A person is not folding a piece of paper",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in green is kicking a soccer ball and a man in purple and white is rising up",
+      "hypothesis": "A man in green is kicking a soccer ball and a man in purple and white is falling down",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A child is sitting in a red and yellow toy car",
+      "hypothesis": "A child is sitting in a toy car colored in red and yellow",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no famous singer dancing on the ceiling",
+      "hypothesis": "A famous singer is dancing on the ceiling",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people are in the snow not wearing clothes, which provides camouflage.",
+      "hypothesis": "Two people are in the snow, wearing clothes that provide camouflage",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is powerfully kicking a soccer ball",
+      "hypothesis": "A man is kicking a soccer ball",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The kid is sliding in the snow",
+      "hypothesis": "A boy on a red and black slide is wearing a jacket and a hat and has knees which are covered in snow",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is running alongside a fence on a dirt track",
+      "hypothesis": "A dog is running alongside a fence on a track full of dirt",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The black and white dog is running and a person stands behind it",
+      "hypothesis": "The black and white dog isn't running and there is no person standing behind",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no boy looking at a calendar",
+      "hypothesis": "A boy is studying a calendar",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in jeans is sitting on the saddle of a horse",
+      "hypothesis": "There is no person wearing jeans sitting on top of a horse saddle",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is stopping in the middle of a road",
+      "hypothesis": "The man is walking along a path through the wilderness",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is hiking in the woods",
+      "hypothesis": "The man is not hiking in the woods",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Five children are standing in front of a wooden hut",
+      "hypothesis": "Five children are standing in front of a hut made of wood",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is dancing",
+      "hypothesis": "A man is standing still",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman and the man are not travelling by car",
+      "hypothesis": "The woman and the man are travelling by car",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy in his teens is talking to a girl with a webcam",
+      "hypothesis": "One man is chatting with a girl with an internet camera",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl is getting a tattoo on her hand",
+      "hypothesis": "A tattoo is being drawn by the woman in the white sweater on the hand of a teenager",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man squatting in brush and taking a photograph",
+      "hypothesis": "A man is crouching and holding a camera",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A person with a red hooded jacket and a black backpack is walking near a rocky wall",
+      "hypothesis": "A person with a red hooded jacket and a black backpack is moving near a rocky wall",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The men are having a conversation",
+      "hypothesis": "The men are talking",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl in a white dress is running",
+      "hypothesis": "A little girl is smiling and running inside",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl in a bikini is jumping on the beach",
+      "hypothesis": "A girl with a bikini is playing in the sand",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is sitting and looking at the waterfall",
+      "hypothesis": "Somebody is sitting at the waterfall and looking at a woman",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is adding sugar to the meat",
+      "hypothesis": "The woman is not adding sugar to the meat",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is wearing sunglasses",
+      "hypothesis": "A girl is wearing sunglasses",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A kid is practicing with an instrument",
+      "hypothesis": "A kid is playing an instrument",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The driver's car is parked by a man",
+      "hypothesis": "The windows are being cleaned by a man",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cracking some eggs into a bowl",
+      "hypothesis": "A woman is cracking some eggs into a container",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A small dog is lying on the bed",
+      "hypothesis": "A small dog is lying on a bed",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is idling",
+      "hypothesis": "The man is playing the piano with his nose",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog is running across a rocky landscape",
+      "hypothesis": "A black cat is walking along rocky terrain",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Some cameras are being burned by a person with a blow torch",
+      "hypothesis": "A person is burning some cameras with a blow torch",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is spitting on the ground",
+      "hypothesis": "A man is talking",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no dog leaping in the air",
+      "hypothesis": "A dog is leaping high in the air and another is watching",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The oriental lady is cutting a carrot into thin pieces",
+      "hypothesis": "A carrot is being sliced by a woman",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a red dress is putting away an instrument",
+      "hypothesis": "A woman in a red dress is playing an instrument",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man riding a horse",
+      "hypothesis": "A man is riding a horse",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is walking away from a baby",
+      "hypothesis": "A dog is licking a baby",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are carrying colorful baskets and blankets and walking near a building",
+      "hypothesis": "Two people are walking with laden baskets and blankets",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is talking on a telephone",
+      "hypothesis": "Two boys are not talking on the phone",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is saying a word",
+      "hypothesis": "A baby is talking",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man who is playing dunks the basketball into the net and a crowd is in background",
+      "hypothesis": "The player is dunking the basketball into the net and a crowd is in background",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is doing a wheelie with a motorbike in a field which is mostly barren",
+      "hypothesis": "A man in a blue jumpsuit is courageously performing a wheelie on a motorcycle",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "An old woman is shirtless and is clumsily dropping two newspapers",
+      "hypothesis": "A woman is wearing sunglasses of large size and is holding newspapers in both hands",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is dancing in a cage",
+      "hypothesis": "There is no woman dancing in a cage",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A small bee is landing on a bunch of yellow flowers",
+      "hypothesis": "There is no small bee landing on a bunch of yellow flowers",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The goal is being guarded by a hockey player in a yellow jersey",
+      "hypothesis": "A hockey player in a yellow jersey is guarding the goal",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is wearing a shirt, which is blue, with a white vest and a white cap and is talking and marching",
+      "hypothesis": "A woman is wearing a blue shirt with a white vest and a white cap and is talking and marching",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man wearing a long sleeved blue shirt and jeans and riding a unicycle down a street",
+      "hypothesis": "A man is wearing a long sleeved blue shirt and jeans and is riding a unicycle down a street",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is exercising",
+      "hypothesis": "A person is exercising",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is running on the beach",
+      "hypothesis": "The dog is moving through the wet sand",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man in the straw hat is not smoking a cigarette",
+      "hypothesis": "A man is wearing a straw hat and smoking a cigarette",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is cutting a boot with a sword",
+      "hypothesis": "There is no man cutting a boot with a sword",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is typing on a machine used for stenography",
+      "hypothesis": "A man is typing on a machine used for stenography",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The hungry woman is eating",
+      "hypothesis": "The woman is eating",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The runners are racing impetuously around a track",
+      "hypothesis": "Runners are competing in a race",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is riding a scooter",
+      "hypothesis": "A man is not riding a scooter",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The black dog is walking through the tall grass",
+      "hypothesis": "The black dog is not running through the grass",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man and a woman are running together and holding hands",
+      "hypothesis": "A couple is running and holding hands",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Kids are being dressed in costumes and playing a game",
+      "hypothesis": "Kids are not dressed in costumes and playing a game",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing a harp",
+      "hypothesis": "A man is playing a keyboard",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The person is writing",
+      "hypothesis": "A person is writing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person in biking gear is standing steadily in front of some mountains",
+      "hypothesis": "There is no person in bike gear standing steadily in front of the mountains",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The girl is carrying a sign and a group of people is following her",
+      "hypothesis": "There is no young girl in a blue shirt walking on the sidewalk and holding up a pink sign",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An airplane is flying through the air",
+      "hypothesis": "An airplane is being stationed on the ground",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A blond kid is going down a slide and throwing up his arms",
+      "hypothesis": "A blond child is going down a slide and throwing up his arms",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cooking an egg in a skillet",
+      "hypothesis": "A woman is pouring a mixture into a bowl and mixing it",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A cluster of four brown dogs are playing in a field of brown grass",
+      "hypothesis": "There is no dog playing in a field of brown grass",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A bubble blew, dyeing the girl's shirt red.",
+      "hypothesis": "The girl in the red shirt is blowing a bubble",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing a guitar on stage",
+      "hypothesis": "A person has blonde and flyaway hair and is playing a guitar",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of people is near the ocean",
+      "hypothesis": "A group of children in uniforms is standing at a gate and one is kissing the mother",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The dancer is dancing in front of the sound equipment",
+      "hypothesis": "The blond girl is dancing in front of the sound equipment",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A white and tan dog is running through a field",
+      "hypothesis": "A brown and white dog is running through the tall grass",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is slicing a fish",
+      "hypothesis": "There is no man cutting a fish",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no monkey practicing martial arts",
+      "hypothesis": "A monkey is kicking a person",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is not playing the guitar",
+      "hypothesis": "The man is playing the guitar",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man sitting on the floor and playing a guitar",
+      "hypothesis": "A man is sitting on the floor and is playing a guitar",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A baby is not crawling happily",
+      "hypothesis": "A baby is crawling happily",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is chopping garlic",
+      "hypothesis": "The woman is not chopping garlic",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy is playing a guitar",
+      "hypothesis": "A kid is playing guitar",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A white and brown dog is walking through the water with difficulty",
+      "hypothesis": "A dog that has a brown and white coat is trotting through shallow water",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A black and white dog is playing with a new volleyball",
+      "hypothesis": "A black and white dog is playing with a broken volleyball",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no woman chopping up an octopus",
+      "hypothesis": "A woman is chopping up an octopus",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The blond girl is dancing behind the sound equipment",
+      "hypothesis": "The blond girl is dancing in front of the sound equipment",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A tan dog is jumping up and catching a tennis ball",
+      "hypothesis": "A red dog is sitting and dropping a tennis ball from its mouth",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The sun is shining on the face of the girl who is in a yellow dress",
+      "hypothesis": "A girl in a brown dress is being surrounded by children and is closing her eyes",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is scrubbing a zucchini with a vegetable brush",
+      "hypothesis": "The person is scrubbing a zucchini",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Some food is being eaten by a man",
+      "hypothesis": "A man is eating some food",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no brown dog standing in the water",
+      "hypothesis": "A brown dog is standing in the water",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The large dog is walking outside and is carrying a colorful toy in its mouth",
+      "hypothesis": "The large dog is walking outside and is holding a colorful toy in its mouth",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman in a black dress is pulling a cart and is standing near two men who are seated on a park bench",
+      "hypothesis": "A lady is wearing a black dress and is carrying a white cross",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A female wearing pink gloves and a brown jacket is smiling in the snow",
+      "hypothesis": "There is no young Asian woman with pink gloves standing in the snow",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A flute is being played by a man",
+      "hypothesis": "The flute is being played by one man",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "There is nobody jumping in the air on a board",
+      "hypothesis": "Somebody is jumping in the air on a board",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The bearded man is not sitting on a train",
+      "hypothesis": "The bearded man is sitting on a train",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A black dog is jumping from a dock into the water",
+      "hypothesis": "A black animal is jumping from a dock into the water",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young Asian woman with pink gloves is standing in the snow",
+      "hypothesis": "A female wearing pink gloves and a brown jacket is not smiling in the snow",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is not playing the drums",
+      "hypothesis": "The man is playing the drums",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cutting potatoes",
+      "hypothesis": "There is no woman cutting potatoes",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is sitting and looking at the waterfall",
+      "hypothesis": "The man in a grey t-shirt is sitting on a rock in front of the waterfall",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "One woman is handing volleyballs to another woman",
+      "hypothesis": "One woman is denying the volleyballs to another woman",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is drawing",
+      "hypothesis": "The man is not drawing",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A toddler is sitting in a seat",
+      "hypothesis": "A toddler is sitting down",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is deep frying food",
+      "hypothesis": "A woman is frying some food",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two people are kickboxing and spectators are watching",
+      "hypothesis": "Two people are fighting and spectators are watching",
+      "label": 0,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A monkey is brushing the dog",
+      "hypothesis": "A bull dog is brushing the monkey",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Four young men are running away and a car is staying put behind them",
+      "hypothesis": "The boys are standing in front of the burning car",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is slicing meat with a sharp knife",
+      "hypothesis": "A woman is slicing meat with a knife",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cutting shrimps",
+      "hypothesis": "A man is chopping butter into a container",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A group of women are wearing pink bunny ears and are pointing to the right",
+      "hypothesis": "Several women are wearing pink bunny ears and are pointing to the right",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The pepper is being sliced by a woman with a knife",
+      "hypothesis": "A woman is slicing a green pepper",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog, which has a black coat, is running in the grass and its tongue is hanging out",
+      "hypothesis": "A black dog is running in the grass and its tongue is hanging out",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy and a girl are playing on the outdoor gym",
+      "hypothesis": "Some children are playing on a playground",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl is applying makeup to her face",
+      "hypothesis": "A lady is putting on makeup",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is cutting the tape on the box",
+      "hypothesis": "The man is not cutting the tape on the box",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A boy has a blue face and dirt on the shirt",
+      "hypothesis": "A boy in a blue shirt has dirt on his face",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "An older man and a woman are riding bikes on the boardwalk near the water",
+      "hypothesis": "A middle aged man and woman are riding bikes down a road beside the water",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A motorcycle racer is riding a red and black bike",
+      "hypothesis": "The motorcycle racer is riding a red and black bike",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is frying a tortilla",
+      "hypothesis": "A man is frying food",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The dog is catching a blue ball",
+      "hypothesis": "A dog is chasing a ball",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The person is writing with a pencil",
+      "hypothesis": "A person is writing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is shooting a shotgun",
+      "hypothesis": "A man is shooting a weapon",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no young girl in a winter coat jumping off a boulder into the sand at a beach",
+      "hypothesis": "A young girl in a winter coat is jumping off a boulder into the sand at a beach",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two children are hanging on a large branch",
+      "hypothesis": "Two children and an adult are not standing next to a tree limb",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is excitedly playing with water in the grass",
+      "hypothesis": "There is no dog excitedly playing with water in the grass",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A rollerblader is performing a trick on a ramp",
+      "hypothesis": "A man on inline skates is skating at a park built for skating",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is adding cheese to the sauce",
+      "hypothesis": "A man is pouring a plate of shredded cheese into a pot of sauce",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Three men are sitting on a hill and looking at the mountains and sky",
+      "hypothesis": "Three men are sitting on a hill and looking at the sea",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is running",
+      "hypothesis": "A man is standing still",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The person is not slicing onions",
+      "hypothesis": "A person is peeling an onion",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is throwing knives at a tree",
+      "hypothesis": "A man is outside and is throwing blades at a target which is close",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The young child is riding a three wheeled scooter down the sidewalk",
+      "hypothesis": "A toddler is riding a plastic scooter toy",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The women are dancing outside",
+      "hypothesis": "A few people are dancing",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl is standing on one leg",
+      "hypothesis": "A young girl is standing on both legs",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is absently peeling a potato",
+      "hypothesis": "A woman is peeling a potato",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A topless person with a back pack is in front of a pile of rocks and clouds are in the background",
+      "hypothesis": "The man is standing on a mountain, which is rocky, and gray clouds are in the background",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is sitting wearing swim gear",
+      "hypothesis": "A young swimmer is sitting in a bathing suit and waiting for the next race",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is standing on a sidewalk",
+      "hypothesis": "A man is standing tiredly next to a bus",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is doing a wheelie on a mountain bike",
+      "hypothesis": "A man on a bicycle is riding on one wheel only",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is slicing a tomato",
+      "hypothesis": "A woman is cutting a tomato",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is slicing a carrot into pieces",
+      "hypothesis": "A carrot is being sliced into pieces by a person",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A female cheerleader is sitting on the knee of a male cheerleader",
+      "hypothesis": "A female cheerleader is sitting on the knee of a man",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The dark skinned male is standing on one hand in front of a yellow building",
+      "hypothesis": "A black man is skillfully break dancing on the pavement",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There are no racers running down a track",
+      "hypothesis": "Men are running a race",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "Three children are running down a grassy hillside",
+      "hypothesis": "Three children are running down hill",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "People in costumes are sitting in the street",
+      "hypothesis": "Two people dressed in green and red costumes are outside on the sidewalk",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A couple of white dogs are running and jumping along a beach",
+      "hypothesis": "Two white dogs are running and jumping along a beach",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is being kissed by a man",
+      "hypothesis": "A lady is being kissed by a man",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no dog barking",
+      "hypothesis": "A dog is barking",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two adults are sitting in the chairs and are watching the ocean",
+      "hypothesis": "Some adults are sitting in the chairs and are watching the ocean",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is being roped before climbing",
+      "hypothesis": "A man is climbing a rope",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is jumping at a shiny blue soccer ball in a field of dry leaves",
+      "hypothesis": "An animal is jumping at a shiny blue soccer ball in a field of dry leaves",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl in a bikini is jumping on the beach",
+      "hypothesis": "No girl with a bikini is playing in the dunes",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A white man is walking a dog through brown water with difficulty",
+      "hypothesis": "A dog that has a brown and white coat is trotting through shallow water",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is not exercising",
+      "hypothesis": "A man is doing pull-ups",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is playing the piano",
+      "hypothesis": "There is no man playing the piano",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The piano is being played by someone",
+      "hypothesis": "Someone is playing piano",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is sitting in the rain",
+      "hypothesis": "A man is dancing in the rain",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is carefully slicing up the meat",
+      "hypothesis": "The lady is cracking an egg for the mixer",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man in a blue cowboy hat is riding a black horse",
+      "hypothesis": "A man in a blue cowboy hat is riding a white horse",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "People are not walking through a crowded street",
+      "hypothesis": "People are walking through a crowded street",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man spitting",
+      "hypothesis": "A man is spitting",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A man with a hard hat is dancing",
+      "hypothesis": "A man is wearing a hat which is hard and is dancing",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A lion is pacing tiredly in a pen",
+      "hypothesis": "There is no lion walking",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "An elderly man is sitting on a bench",
+      "hypothesis": "An old person is sitting on a bench",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A pizza is being eaten by a man",
+      "hypothesis": "A man is eating some food",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is riding a water toy in the water",
+      "hypothesis": "A man is playing with a water toy in the water",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no man standing near the water and holding fishing poles",
+      "hypothesis": "Two men are standing near the water and are holding fishing poles",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman wearing silver pants, pink bellbottoms and a pink scarf isn't riding a bike",
+      "hypothesis": "The woman wearing silver pants, pink bellbottoms and a pink scarf is riding a bike",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A river is being crossed by a dog on a bridge made from a fallen tree",
+      "hypothesis": "A dog is crossing a river on a bridge made from a fallen tree",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is chasing the tail of an animal in the grass",
+      "hypothesis": "A small dog is chasing a large brown cow",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "No person is hiking",
+      "hypothesis": "The person is hiking",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A woman is cleaning a shrimp",
+      "hypothesis": "There is no woman cleaning a shrimp",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person with a green shirt is jumping high over the grass",
+      "hypothesis": "A young boy is jumping in the air with his knees bent and arms spread",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The boy and the girl are not playing and wearing arm floats",
+      "hypothesis": "A boy and a girl in swimsuits are wearing arm floats",
+      "label": 1,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "There is no girl communicating with sign language",
+      "hypothesis": "A girl is communicating with sign language",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is breaking raw eggs into a bowl",
+      "hypothesis": "Eggs are being cracked into a bowl by the woman",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man is spitting on the ground",
+      "hypothesis": "A man is spitting",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A bride in a white dress is running",
+      "hypothesis": "A girl in a white dress is running",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A young girl in a blue shirt is walking on the sidewalk and holding up a pink sign",
+      "hypothesis": "There is no young girl in a blue shirt walking on the sidewalk and holding up a pink sign",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "Two young women with folded arms are looking away from the screen",
+      "hypothesis": "Two young women with folded arms are looking at the screen",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The lady is stirring meat in a bowl",
+      "hypothesis": "A lady is mixing a meat mixture in a bowl",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is gracefully singing and playing the guitar",
+      "hypothesis": "A man is playing a guitar",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The soccer player is not kicking the ball between somebody's legs",
+      "hypothesis": "The soccer player is kicking the ball between somebody's legs",
+      "label": 2,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The woman is handling a frog",
+      "hypothesis": "A person is holding a frog",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "Two men are standing near the water and are holding fishing poles",
+      "hypothesis": "Two men are standing near the water and are holding tools used for fishing",
+      "label": 0,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The person is going into the water",
+      "hypothesis": "The person is not going into the water",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "A person is not frying",
+      "hypothesis": "A person is frying some food",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A girl is hitting a little tee with a baseball",
+      "hypothesis": "A little girl is hitting a baseball off a tee",
+      "label": 1,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The cowboy in blue and red pants is being tossed by a horse",
+      "hypothesis": "A man is falling off a horse on a track and is laid in the wild",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "A dog is playing with a toy",
+      "hypothesis": "There is no dog playing with a toy",
+      "label": 2,
+      "outputs": [
+        "No"
+      ],
+      "pred": 2,
+      "first_pred": 2,
+      "label_probs": null
+    },
+    {
+      "premise": "The man is using a sledgehammer to break a concrete block that is on another man",
+      "hypothesis": "A man is breaking a block of concrete with a sledge hammer",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The cat is licking a shallow dish full of milk",
+      "hypothesis": "The cat is licking milk from a saucer",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The parrot is talking into the microphone",
+      "hypothesis": "The parrot is speaking",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "The windows are being cleaned by a man",
+      "hypothesis": "The man has a window of time to clean himself",
+      "label": 1,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    },
+    {
+      "premise": "The oriental lady is cutting a carrot into thin pieces",
+      "hypothesis": "A woman is slicing a carrot",
+      "label": 0,
+      "outputs": [
+        "Yes"
+      ],
+      "pred": 0,
+      "first_pred": 0,
+      "label_probs": null
+    },
+    {
+      "premise": "A man on a motorcycle is riding on a track and waving",
+      "hypothesis": "The person on the motorcycle is not holding up an arm",
+      "label": 2,
+      "outputs": [
+        "Maybe"
+      ],
+      "pred": 1,
+      "first_pred": 1,
+      "label_probs": null
+    }
+  ]
+}

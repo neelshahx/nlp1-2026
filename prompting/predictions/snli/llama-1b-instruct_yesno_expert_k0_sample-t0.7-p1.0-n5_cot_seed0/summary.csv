@@ -1,0 +1,6 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+llama-1b-instruct_yesno_expert_k0_sample-t0.7-p1.0-n5_cot_seed0,llama-1b-instruct,yesno,expert,0,,sample,0.7,1.0,5,True,0,0,600,0.4600,0.4582,0.0033,0.0033
+llama-1b-instruct_yesno_expert_k0_sample-t0.7-p1.0-n5_cot_seed0,llama-1b-instruct,yesno,expert,0,,sample,0.7,1.0,5,True,0,1,600,0.4483,0.4499,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k0_sample-t0.7-p1.0-n5_cot_seed0,llama-1b-instruct,yesno,expert,0,,sample,0.7,1.0,5,True,0,2,600,0.4867,0.4860,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k0_sample-t0.7-p1.0-n5_cot_seed0,llama-1b-instruct,yesno,expert,0,,sample,0.7,1.0,5,True,0,3,600,0.4783,0.4795,0.0000,0.0000
+llama-1b-instruct_yesno_expert_k0_sample-t0.7-p1.0-n5_cot_seed0,llama-1b-instruct,yesno,expert,0,,sample,0.7,1.0,5,True,0,4,600,0.4917,0.4956,0.0050,0.0050

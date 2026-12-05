@@ -1,0 +1,2 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+qwen-0.5b-instruct_yesno_expert_k0_greedy_seed0,qwen-0.5b-instruct,yesno,expert,0,,greedy,,,,False,0,0,600,0.6917,0.6929,0.0000,0.0000
