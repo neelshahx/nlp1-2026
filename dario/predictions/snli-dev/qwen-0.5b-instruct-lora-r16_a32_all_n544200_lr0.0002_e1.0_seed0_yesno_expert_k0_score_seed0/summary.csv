@@ -1,0 +1,2 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+qwen-0.5b-instruct-lora-r16_a32_all_n544200_lr0.0002_e1.0_seed0_yesno_expert_k0_score_seed0,qwen-0.5b-instruct,yesno,expert,0,,score,,,,False,0,0,600,0.9033,0.9030,0.0000,0.0000

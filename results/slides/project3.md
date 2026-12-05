@@ -451,7 +451,7 @@ Qwen:   Answer: Maybe
 
 - Best System, chosen before testing (Llama LoRA: highest on the Samples and snli-dev), scored once on the 9,824 SNLI test Pairs: .908 [.903, .914] (seeds .906 / .910), against .814 for the P2 ensemble and .776 for the P1 BoW ensemble; paired gap to the P2 ensemble +.094 [.087, .101], entirely above the ±1 pt ROPE.
 - The larger difference is robustness. On MNLI, LoRA drops 9–11 points on average where every P2 System drops 22–27; on the Tautology test LoRA drops under 1 point, the P2 ensemble 11. In absolute terms, Llama LoRA is .80–.82 on MNLI against .56–.58 for the P2 ensemble. The exception is SICK's rule-built Pairs, where LoRA drops about as much as P2 (−.18 to −.20 vs −.22).
-- Training cost is not the problem: a LoRA adapter trains in 7–10 GPU-minutes on 50k Pairs, less than one P2 GRU (17–20 minutes on all 550k). The cost is elsewhere: every prediction runs a 0.5–1.2B-parameter model, and the pretraining (not ours) is many orders of magnitude larger than anything trained in P1–P2.
+- Training cost is not the problem, and neither is data: Qwen LoRA on 1k Pairs (.826 on the Samples) already beats a P2 GRU trained on 440k (.759 in CV). More data keeps helping but slowly: .871 at 50k, .884 at 137k, .893 on all 544k (74 GPU-minutes, the only run longer than a P2 GRU's 17–20 minutes). A 50k adapter trains in 7–10 GPU-minutes. The cost is elsewhere: every prediction runs a 0.5–1.2B-parameter model, and the pretraining (not ours) is many orders of magnitude larger than anything trained in P1–P2.
 - Prompting alone is not worth it: prompted Qwen only ties the P2 ensemble on SNLI dev (.806 vs .811), drops 11–16 points on MNLI and 19 on the Tautology test; fine-tuning is what makes the LLM useful here.
 - Uncertainty: full Test sets give ±.01–.02 intervals (SICK, 600 Pairs, ±.04); we compare Systems with a paired bootstrap on the same Pairs and a ±1 pt ROPE; adapters have only 2 seeds; SNLI and MNLI are public, so pretraining contamination cannot be ruled out.
 
@@ -459,7 +459,7 @@ Qwen:   Answer: Maybe
 
 - Chosen beforehand: Llama LoRA .908 on SNLI test (P2 ensemble .814, P1 .776)
 - Bigger win is robustness: MNLI drop 9–11 points vs 22–27; SICK equal
-- Training is cheap (7–10 GPU-min); every prediction runs a 0.5–1.2B model
+- LoRA on 1k Pairs beats P2 on 440k; every prediction runs a 0.5–1.2B model
 - Prompting alone only ties P2 in domain and is fragile under shift
 - Caveats: 2 seeds per adapter, possible pretraining contamination
 
@@ -476,6 +476,15 @@ Qwen:   Answer: Maybe
 
 *Caption:* LoRA is best in domain and under genre shift. MNLI drop = mean of fiction and telephone; P2 ensemble = GRU + max-pool + BERT × 2 seeds.
 
+**Table: learning curve, accuracy by training Pairs (held-out SNLI train)**
+
+| System (Pairs: accuracy) | fewest | | | | all |
+|---|---|---|---|---|---|
+| Qwen LoRA r16 | 1k: .826 | 10k: .855 | 50k: .871 | 137k: .884 | 544k: .893 |
+| P2 GloVe GRU | 44k: .624 | 110k: .706 | 220k: .732 | 440k: .759 | |
+
+*Caption:* LoRA starts where P2 never gets to; pretraining, not SNLI data, does most of the work.
+
 **Sources**
 
 - snli-dev (all 9,838 Pairs), drops: slides 4–5 (`testsets_summary.py --full`); mean MNLI drop over fiction and telephone: Qwen prompt .132, Qwen LoRA .094, Llama LoRA .106, P2 GRU .273, max-pool .264, BERT .216, ensemble .245. P1 test .776: `results/slides/project1.pdf` (10 fold models ensembled). P2 test .785 / .814: `results/<GRU eid>/final/scores.csv`, `results/ens-gru+max+bert_match-94865d8c/final.csv`.
@@ -484,7 +493,7 @@ Qwen:   Answer: Maybe
 - P1/P2 trained parameters (2026-12-05, counted by loading every saved `models/<id>/*.pt` on Snellius with `MODELS[kind].load()` and summing `numel`; all parameters trainable): P2 GloVe GRU 11,223,103 (embedding 37,704 × 300 = 11.0M, 98%); GloVe max-pool 11,162,503; BERT matching 238,103 (on top of a frozen bert-base, ~110M, used to precompute sentence vectors, not counted); P2 ensemble = 2 seeds × (11.22 + 11.16 + 0.24)M = 45.2M. P1 BoW MLP (`snli-bow-mlp-hidden_dim=128-n_blocks=0-f8c85fe5`): 2,048,515 per fold model (BPE bag of words, 8k vocab × 2 sentences → 128 → 3), 10 fold models = 20.5M. P1 training time was not logged (only `folds.csv`).
 - Like for like on parameters: LoRA's 8.8–11.3M trained parameters sit on a frozen 0.5–1.2B model that runs at every prediction; P2's 11M are almost all a word-embedding table.
 - SNLI test (ticket 13, choice recorded before the job): jobs 30206264–65, `dario/predictions/snli-test/llama-1b-instruct-lora-*`: seed 0 .9064, seed 1 .9099, mean .908; bootstrap over Pairs [.903, .914]. P2 ensemble recomputed on the same 9,824 Pairs: .8142 (matches P2's .814); members GRU .784 / .785, max-pool .775 / .778, BERT .765 / .756. Paired gap +.094 [.087, .101], 2,000 resamples, 100% of resamples above +1 pt.
-- Learning curve (LoRA at 137k and 544k Pairs vs P2's training fractions): jobs 30205649–63. [ ]
+- Learning curve (jobs 30205649–63, 2026-12-05): Qwen r16 all layers, 2 seeds, on the 5 Samples (mean ± std over 2 seeds × 5): 1k .826 ± .016, 10k .855 ± .014, 50k .871 ± .018 (3 seeds), 137k .884 ± .018, 544.2k .893 ± .018 (`python -m dario.lora_results`). On snli-dev (600 Pairs, seed 0 / 1): 1k .857 / .843, 10k .868 / .880, 50k .880 / .872, 137k .895 / .897, 544k .903 / .907. Cost: 137k 18.4 min, 25.0 GB, 39 SBU; 544k 73.7 min (17,007 steps, 62M tokens), 25.6 GB, 157 SBU; final held-out loss .116. 544.2k = all of SNLI train, class-balanced, minus the Samples. P2 GRU and max-pool learning curve: `results/snli-glove-bowman-{gru,max}-lc-train_fraction={0.1,0.25,0.5}-*/folds.csv` and the full runs, 5-fold CV × 2 seeds; train_fraction of each 4/5 training fold (~440k Pairs) = 44k / 110k / 220k / 440k. GRU .624 ± .021 / .706 ± .004 / .732 ± .006 / .759 ± .008; max-pool .605 / .702 / .724 / .753. Both evaluated on held-out SNLI train (CV folds for P2, the Samples for LoRA), not on the same Pairs.
 
 **Oral prep** (background for the day; not on the slide)
 
@@ -496,5 +505,5 @@ Qwen:   Answer: Maybe
 
 **Likely follow-ups**
 
-- *Is the comparison fair to P2?* P2 used all 550k training Pairs, LoRA 50k; the learning curve (137k, 544k) answers whether LoRA keeps improving with data.
+- *Is the comparison fair to P2?* P2 used all ~550k training Pairs, our LoRA Systems 50k. The learning curve answers it: Qwen LoRA on all 544k reaches .893 on the Samples (.905 on snli-dev), +2 points over 50k, about Llama LoRA's level at 50k; and at 1k Pairs it is already above P2 at 440k. So LoRA's edge is not from data P2 lacked; P2 would need far more SNLI to catch up, if it could at all.
 - *Would a larger P2 model close the robustness gap?* Not tested; P2's BERT (pretrained) dropped as much as the GloVe models, which suggests pretraining scale matters.
