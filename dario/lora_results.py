@@ -8,7 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from dario.robustness import SAMPLES, AdapterConfig, read_adapter_run, read_llm_samples
+from dario.robustness import ROPE, SAMPLES, AdapterConfig, read_adapter_run, read_llm_samples, rope_compare
 
 MISSING = "[ ]"
 SBU_PER_GPU_HOUR = 128  # one A100 slice on Snellius
@@ -103,6 +103,26 @@ def plot_losses(lora_root: Path | str, runs: list[str]) -> plt.Figure:
     return fig
 
 
+def rope_table(predictions: pd.DataFrame, adapters: pd.DataFrame) -> str:
+    """Slide 3's equivalence claims, each against Qwen r16 on all layers at the same Pairs, plus 10k vs 50k Pairs."""
+    qwen = adapters[(adapters["model"] == "qwen-0.5b-instruct") & (adapters["length"] == "e1.0")]
+
+    def system(r: int, n: int, targets: str = "all") -> str | None:
+        hit = qwen[(qwen["r"] == r) & (qwen["n_train"] == n) & (qwen["targets"] == targets)]["system"]
+        return hit.iloc[0] if len(hit) else None
+
+    pairs = [(f"r{r} vs r16, {n // 1000}k", system(r, n), system(16, n)) for n in (1000, 10000, 50000) for r in (4, 64)]
+    pairs += [("attention vs all, r16, 50k", system(16, 50000, "attn"), system(16, 50000)),
+              ("50k vs 10k Pairs, r16", system(16, 50000), system(16, 10000))]
+    rows = []
+    for label, a, b in pairs:
+        if a and b:
+            c = rope_compare(predictions, a, b)
+            rows.append([label, f"{c['diff'] * 100:+.1f}", *(f"{c[k]:.2f}" for k in ("p_a_better", "p_rope", "p_b_better"))])
+    return markdown(["Comparison (A vs B)", "A − B (points)", "P(A better)", f"P(inside ±{ROPE * 100:g} pt)",
+                     "P(B better)"], rows)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Print slide 3's tables for every Adapter run found and save the loss figure."""
     ap = argparse.ArgumentParser(
@@ -125,6 +145,8 @@ def main(argv: list[str] | None = None) -> None:
         print(f"\n{model}, targets {targets}, alpha {alpha_per_r:g}r, lr {lr:g}, {length}, "
               "mean ± std over seeds x Samples\n")
         print(accuracy_grid(predictions, group))
+    print(f"\nROPE ±{ROPE * 100:g} point, Bayesian correlated t-test over 2 seeds x 5 Samples (as in P1–P2)\n")
+    print(rope_table(predictions, adapters))
     print("\nCost per training run (means over seeds)\n")
     print(cost_table(adapters, predictions, [Path(d).name for d in args.baseline]))
 

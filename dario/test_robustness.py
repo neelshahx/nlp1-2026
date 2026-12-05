@@ -220,3 +220,39 @@ def test_abstention_cli_is_off_by_default_and_thresholds_with_abstain(tmp_path, 
     figure.main(["--run", str(tmp_path), "--out", str(tmp_path / "fig.png"), "--abstain", "0.8"])
     assert "coverage=0.500 accuracy=1.000" in capsys.readouterr().out
     assert (tmp_path / "fig.png").exists()
+
+
+def test_compare_drops_splits_the_gap_around_the_rope(predictions):
+    out = rb.compare_drops(predictions, "robust", "brittle", "mnli-x", n_boot=500, rope=0.01)
+    assert out["p_a_more_robust"] == pytest.approx(1.0) and out["p_rope"] == 0 and out["p_b_more_robust"] == 0
+    same = rb.compare_drops(predictions, "robust", "robust", "mnli-x", n_boot=200, rope=0.01)
+    assert same["p_rope"] == pytest.approx(1.0)
+
+
+def per_replicate(system: str, accuracies: list[float], n: int = 600) -> pd.DataFrame:
+    """One replicate per accuracy, ``n`` Samples items each, ordered like (seed, Sample)."""
+    frames = [table(system, rb.SAMPLES, n, round(a * n)).assign(replicate=r) for r, a in enumerate(accuracies)]
+    return pd.concat(frames)
+
+
+def test_rope_compare_calls_equal_systems_equivalent_and_far_ones_different():
+    base = [0.85, 0.86, 0.87, 0.85, 0.86, 0.86, 0.87, 0.85, 0.86, 0.87]
+    preds = pd.concat([per_replicate("a", base), per_replicate("b", [x + 0.001 for x in base]),
+                       per_replicate("c", [x - 0.05 for x in base])])
+    near = rb.rope_compare(preds, "a", "b", rope=0.01, runs=2)
+    assert near["p_rope"] > 0.95
+    far = rb.rope_compare(preds, "a", "c", rope=0.01, runs=2)
+    assert far["p_a_better"] > 0.95 and far["diff"] == pytest.approx(0.05, abs=0.002)
+
+
+def test_rope_compare_refuses_unaligned_replicates():
+    preds = pd.concat([per_replicate("a", [0.8, 0.8]), per_replicate("b", [0.8, 0.8, 0.8])])
+    with pytest.raises(ValueError):
+        rb.rope_compare(preds, "a", "b")
+
+
+def test_balanced_sample_without_per_class_keeps_every_unique_pair():
+    frame = pd.DataFrame({"id": list("abcde"), "premise": ["p", "p", "q", "r", "r"],
+                          "hypothesis": ["h", "h", "h", "h", "i"], "label": [0, 0, 1, 2, 2]})
+    out = rb.balanced_sample(frame, None)
+    assert sorted(out["id"]) == ["c", "d", "e"]  # the duplicated (p, h) pair is dropped entirely

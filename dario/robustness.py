@@ -25,30 +25,37 @@ TESTSET_COLUMNS = ["id", "premise", "hypothesis", "label", "testset"]
 PREDICTION_COLUMNS = ["system", "replicate", "testset", "id", "label", "pred"]
 REFERENCE = "snli-dev"
 SAMPLES = "samples"  # the 5 SNLI-train Samples prompts and Adapters are scored on, pooled as one Test set
+ROPE = 0.01  # region of practical equivalence: 1 accuracy point, as in P1
 INVALID = -1  # an LLM answer that could not be parsed into a label; counts as wrong
 
 
 # --- building test sets -------------------------------------------------------------------------------------------
 
 
-def balanced_sample(frame: pd.DataFrame, per_class: int, seed: int = 0) -> pd.DataFrame:
+def balanced_sample(frame: pd.DataFrame, per_class: int | None, seed: int = 0) -> pd.DataFrame:
     """``per_class`` random rows of every label, after dropping duplicate (premise, hypothesis) pairs.
+
+    ``per_class=None`` keeps every unique pair (the "-full" Test sets; classes then only roughly balanced).
 
     Balanced so accuracy is not dominated by one class and chance is exactly 1/3. Duplicates are dropped because the
     LLM output carries no item id: its predictions are matched back to items by their text, which must be unique.
     """
     unique = frame.drop_duplicates(["premise", "hypothesis"], keep=False)
+    if per_class is None:
+        return unique.sample(frac=1, random_state=seed).reset_index(drop=True)
     parts = [group.sample(per_class, random_state=seed) for _, group in unique.groupby("label")]
     return pd.concat(parts).sample(frac=1, random_state=seed).reset_index(drop=True)  # shuffle classes together
 
 
-def snli_dev_set(per_class: int = 200, seed: int = 0) -> pd.DataFrame:
+def snli_dev_set(per_class: int | None = 200, seed: int = 0, name: str = REFERENCE) -> pd.DataFrame:
     """In-domain reference: a balanced sample of SNLI dev (no P2 model trained on dev; ids match their predictions)."""
     out = balanced_sample(load_snli()["dev"], per_class, seed)
-    return out.assign(testset=REFERENCE)[TESTSET_COLUMNS]
+    return out.assign(testset=name)[TESTSET_COLUMNS]
 
 
-def mnli_sets(genres: tuple[str, ...] = ("fiction", "telephone"), per_class: int = 200, seed: int = 0) -> pd.DataFrame:
+def mnli_sets(
+    genres: tuple[str, ...] = ("fiction", "telephone"), per_class: int | None = 200, seed: int = 0, suffix: str = "",
+) -> pd.DataFrame:
     """Domain shift: a balanced sample per MNLI genre, each its own test set ``mnli-<genre>``.
 
     Taken from MNLI dev-matched, which holds fiction and telephone; no system here was trained on MNLI, so "matched"
@@ -60,7 +67,7 @@ def mnli_sets(genres: tuple[str, ...] = ("fiction", "telephone"), per_class: int
     dev.insert(0, "id", [f"mnli-dev-{i}" for i in range(len(dev))])
     dev = dev[dev["label"].ge(0)][COLUMNS + ["genre"]]
     parts = [
-        balanced_sample(dev[dev["genre"] == g], per_class, seed).assign(testset=f"mnli-{g}") for g in genres
+        balanced_sample(dev[dev["genre"] == g], per_class, seed).assign(testset=f"mnli-{g}{suffix}") for g in genres
     ]
     return pd.concat(parts, ignore_index=True)[TESTSET_COLUMNS]
 
@@ -80,6 +87,20 @@ def subset(predictions: pd.DataFrame, source: str, name: str, ids: set[str]) -> 
     """Rows of test set ``source`` whose id is in ``ids``, relabelled as test set ``name`` (to append to the table)."""
     rows = predictions[(predictions["testset"] == source) & predictions["id"].isin(ids)]
     return rows.assign(testset=name)
+
+
+def sick_set(per_class: int = 200, seed: int = 0) -> pd.DataFrame:
+    """Same genre, different corpus: a balanced sample of SICK test (Marelli et al., 2014), Test set ``sick``.
+
+    SICK sentences come from image (Flickr8k) and video captions, like SNLI's, but were rewritten and labelled by
+    different annotators; comparing its drop with MNLI's separates a corpus change from a genre change. Labels use
+    SNLI's order (0 entailment, 1 neutral, 2 contradiction). Read from a CSV mirror of the official test split
+    (4,906 pairs), since the official loader is a script that current ``datasets`` no longer runs.
+    """
+    test = hf_load("yangwang825/sick", data_files={"test": "test.csv"}, split="test").to_pandas()
+    test = test.rename(columns={"text1": "premise", "text2": "hypothesis"})
+    test.insert(0, "id", [f"sick-test-{i}" for i in range(len(test))])
+    return balanced_sample(test, per_class, seed).assign(testset="sick")[TESTSET_COLUMNS]
 
 
 def to_prompting_pickle(testset: pd.DataFrame, path: Path | str) -> None:
@@ -280,19 +301,41 @@ def summarise(
 
 def compare_drops(
     predictions: pd.DataFrame, a: str, b: str, testset: str, reference: str = REFERENCE, n_boot: int = 2000,
-    seed: int = 0, level: float = 0.95,
+    seed: int = 0, level: float = 0.95, rope: float = ROPE,
 ) -> dict[str, float]:
     """Is system ``a``'s drop from ``reference`` to ``testset`` smaller than ``b``'s? Paired bootstrap of the gap.
 
-    Returns ``gap = drop_b - drop_a`` (positive: ``a`` is more robust), its interval, and the share of draws where
-    the gap is <= 0 (a one-sided bootstrap p-value: how often ``a`` is *not* more robust).
+    Returns ``gap = drop_b - drop_a`` (positive: ``a`` is more robust), its interval, the share of draws where
+    the gap is <= 0 (a one-sided bootstrap p-value: how often ``a`` is *not* more robust), and the shares of draws
+    above, inside and below the ROPE ``[-rope, rope]`` (``p_a_more_robust`` / ``p_rope`` / ``p_b_more_robust``).
     """
     boots = bootstrap(predictions[predictions["system"].isin([a, b])], n_boot, seed)
     drop = boots[reference] - boots[testset]
     gap = (drop[b] - drop[a]).to_numpy()
     lo, hi = (1 - level) / 2, 1 - (1 - level) / 2
     return {"gap": float(np.mean(gap)), "low": float(np.quantile(gap, lo)), "high": float(np.quantile(gap, hi)),
-            "p_not_more_robust": float(np.mean(gap <= 0))}
+            "p_not_more_robust": float(np.mean(gap <= 0)), "p_a_more_robust": float(np.mean(gap > rope)),
+            "p_rope": float(np.mean(np.abs(gap) <= rope)), "p_b_more_robust": float(np.mean(gap < -rope))}
+
+
+def rope_compare(
+    predictions: pd.DataFrame, a: str, b: str, testset: str = SAMPLES, rope: float = ROPE, runs: int = 2,
+) -> dict[str, float]:
+    """Bayesian correlated t-test (``baycomp``, as in P1–P2) on per-replicate accuracies of ``a`` and ``b``.
+
+    Replicates are paired by id (for Adapters ``100 * seed + Sample``, so sorted order is (seed, Sample), the layout
+    ``baycomp`` expects with ``runs`` = seeds). Returns the mean difference ``a - b`` and the posterior probabilities
+    that ``a`` is better by more than ``rope``, that the difference is inside the ROPE, and that ``b`` is better.
+    """
+    import baycomp
+
+    df = predictions[(predictions["testset"] == testset) & predictions["system"].isin([a, b])]
+    acc = (df["pred"] == df["label"]).groupby([df["system"], df["replicate"]]).mean().unstack("system")
+    if acc[[a, b]].isna().any().any():
+        raise ValueError(f"{a} and {b} need the same replicates on {testset}")
+    x, y = acc[a].to_numpy(), acc[b].to_numpy()
+    p_a, p_rope, p_b = baycomp.two_on_single(x, y, rope=rope, runs=runs)
+    return {"diff": float(np.mean(x - y)), "p_a_better": float(p_a), "p_rope": float(p_rope), "p_b_better": float(p_b)}
 
 
 def consistency(predictions: pd.DataFrame, paraphrases: pd.DataFrame, testset: str, source: str) -> pd.DataFrame:

@@ -1,6 +1,6 @@
 """Build the project 3 robustness test sets (shell): a manifest CSV and a prompting pickle per test set.
 
-    .venv/bin/python dario/make_robustness_sets.py            # snli-dev, mnli-fiction, mnli-telephone: 600 each
+    .venv/bin/python dario/make_robustness_sets.py            # snli-dev, mnli-fiction, mnli-telephone, sick: 600 each
 
 Writes dario/robustness_sets/<testset>.csv (id, premise, hypothesis, label, testset: what every reader joins on) and
 dario/robustness_sets/<testset>.pkl (the course format generate_nli.py reads). Small, so both are committed; copy the
@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from dario.robustness import mnli_sets, snli_dev_set, to_prompting_pickle  # noqa: E402
+from dario.robustness import mnli_sets, sick_set, snli_dev_set, to_prompting_pickle  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -23,9 +23,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--snli-per-class", type=int, default=200)
     ap.add_argument("--mnli-per-class", type=int, default=200, help="per genre")
     ap.add_argument("--genres", nargs="+", default=["fiction", "telephone"])
+    ap.add_argument("--full", action="store_true",
+                    help="every unique Pair of SNLI dev and each MNLI genre: snli-dev-full, mnli-<genre>-full")
+    ap.add_argument("--only-sick", action="store_true", help="build only the SICK Test set (same genre, new corpus)")
     args = ap.parse_args(argv)
 
-    sets = [snli_dev_set(args.snli_per_class, args.seed), mnli_sets(tuple(args.genres), args.mnli_per_class, args.seed)]
+    if args.full:
+        sets = [snli_dev_set(None, args.seed, name="snli-dev-full"),
+                mnli_sets(tuple(args.genres), None, args.seed, suffix="-full")]
+    elif args.only_sick:
+        sets = [sick_set(args.snli_per_class, args.seed)]
+    else:
+        sets = [snli_dev_set(args.snli_per_class, args.seed), mnli_sets(tuple(args.genres), args.mnli_per_class, args.seed),
+                sick_set(args.snli_per_class, args.seed)]
     args.out.mkdir(parents=True, exist_ok=True)
     for frame in sets:
         for name, testset in frame.groupby("testset"):

@@ -39,10 +39,12 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     source = pd.read_csv(args.source)
+    suffix = "-full" if args.source.stem.endswith("-full") else ""  # snli-dev-full -> snli-<kind>-full
     if args.kind == "tautology":
-        derived = tautology_set(source)
+        derived = tautology_set(source, f"snli-tautology{suffix}")
     else:
-        derived = paraphrase_set(source, T5Paraphraser(args.model, batch_size=args.batch_size))
+        derived = paraphrase_set(source, T5Paraphraser(args.model, batch_size=args.batch_size),
+                                 f"snli-paraphrase{suffix}")
     write_test_set(derived, args.out)
     name = derived["testset"].iloc[0]
     print(f"{name}: {len(derived)} Pairs from {args.source.name}")
