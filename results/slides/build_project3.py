@@ -6,10 +6,11 @@ Reads results/slides/project3.md, writes results/slides/project3.{key,pdf}. The 
 script, never the .key. Adapted from the slideshow skill's deck_example.py.
 
 Per slide: title, the "On slide (short)" bullets on the left, and the slide's artifacts (markdown tables and
-``` example blocks, in order of appearance) stacked on the right, each followed by its *Caption:*.
+``` example blocks and ![](figures/x.png) images, in order of appearance) stacked on the right, each followed by its *Caption:*.
 """
 
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +62,10 @@ def parse(block: str) -> dict:
             continue
         if in_code:
             code.append(line)
+            continue
+        img = re.match(r"^!\[[^\]]*\]\(([^)]+)\)", line)
+        if img:
+            arts.append(("image", HERE / img.group(1)))
             continue
         if line.startswith("|"):
             if re.match(r"^\|[-| ]+\|$", line):
@@ -127,11 +132,34 @@ def code_block(x, y, w, txt, fs=16):
     return text_item(x, y, w, body, size=fs, grey=False, font="Menlo"), int(len(lines) * fs * 1.2) + 16
 
 
+def png_size(path: Path) -> tuple[int, int]:
+    w, h = struct.unpack(">II", path.read_bytes()[16:24])
+    return w, h
+
+
+def image(x, y, w, path: Path, max_h: int):
+    """PNG at full column width, or narrower (centred) so its height fits in ``max_h``."""
+    pw, ph = png_size(path)
+    w2 = min(w, int(max_h * pw / ph))
+    h = int(w2 * ph / pw)
+    cmds = [f"set img to make new image with properties {{file:POSIX file {q(str(path))}}}",
+            f"set width of img to {w2}", f"set position of img to {{{x + (w - w2) // 2}, {y}}}"]
+    return cmds, h
+
+
+NUMBERS = {"table": 0, "image": 0, "code": 0}  # running across the deck, for "see Table 3"
+NAMES = {"table": "Table", "image": "Figure", "code": "Example"}
+
+
 def artifacts_right(sd, y=TITLE_Y):
     out = []
     for (kind, payload), cap in zip(sd["arts"], sd["caps"] + [""] * len(sd["arts"])):
+        NUMBERS[kind] += 1
+        cap = f"{NAMES[kind]} {NUMBERS[kind]}: {cap}" if cap else f"{NAMES[kind]} {NUMBERS[kind]}"
         if kind == "table":
             cmds, h = table(XR, y, WR, payload, rh=42 if len(payload) <= 5 else 34, fs=15 if len(payload) <= 5 else 14)
+        elif kind == "image":
+            cmds, h = image(XR, y, WR, payload, max_h=990 - y - (70 if cap else 0))
         else:
             cmds, h = code_block(XR, y, WR, payload)
         out += cmds
