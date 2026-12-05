@@ -11,29 +11,31 @@ Title slide: **LLMs for SNLI** · Project 3 · Dario, Emil, Neel · NLP1 2026 ·
 
 **Bullets**
 
-- We prompt frozen, instruction-tuned LLMs zero-shot with greedy decoding, no training: Qwen2.5-0.5B-Instruct (the tutorial's model) and Llama-3.2-1B-Instruct (a second family of similar size). Each prompt is scored on 5 disjoint, class-balanced samples of 600 SNLI pairs; the spread across samples is our uncertainty.
-- Asking for an everyday answer word (Yes / No / Maybe) beats asking for a letter (A / B / C) on all 15 sample × instruction comparisons, by 4 points with the minimal instruction and by 19–20 with the other two.
+- We prompt frozen, instruction-tuned LLMs zero-shot with greedy decoding (Top token), no training: Qwen2.5-0.5B-Instruct (the tutorial's model) and Llama-3.2-1B-Instruct (a second family of similar size). Each prompt is scored on 5 disjoint, class-balanced samples of 600 SNLI pairs; the spread across samples is our uncertainty.
+- For Qwen, asking for an everyday answer word (Yes / No / Maybe) beats asking for a letter (A / B / C) on all 15 sample × instruction comparisons, by 4 points with the minimal instruction and by 19–20 with the other two.
 - Letters fail through a label preference, not through misunderstanding: with the minimal instruction the model answers C (contradiction, the last option) 52% of the time against 33% true, and 568 of 1,000 neutrals become C.
 - Spelling out label definitions pushes the preference further: C rises to 63% of answers and entailment recall falls from 67% to 18%, while entailment precision stays at 95%. The model got more cautious about "entailment", not better at NLI.
 - The best prompt wins the same way: the "expert" instruction (premise = a photo caption) makes the model say "Yes" more, raising entailment recall from 47% to 74% at similar precision (93% → 88%), for .770 overall. The next question is whether demonstrations, sampling or chain of thought move it beyond label preference.
+- Llama-3.2-1B shows the same effect, only stronger: it gives one Label to most Pairs ("No" for 99% with the minimal or definitions instruction; "A" for 84% with minimal letters), so the wording mostly chooses which Label. Its best prompt is the same as Qwen's, at .480, still with 74% "No".
 
 **On slide (short)**
 
 - Frozen LLMs, zero-shot, greedy; 5 samples × 600 balanced SNLI pairs
-- Yes / No / Maybe beats A / B / C in all 15 comparisons, by 4 to 20 points
+- Qwen: Yes / No / Maybe beats A / B / C in all 15 comparisons, by 4 to 20 points
 - Letters over-use the last option: C for 52% of answers (33% true)
 - Label definitions push C to 63%: entailment recall 67% → 18%
 - Expert wording adds "Yes": entailment recall 47% → 74%, best at .770
+- Llama-1B: up to 99% one Label; same best prompt, .480 (74% "No")
 
 **Table: accuracy by framing and instruction (0-shot, greedy; mean ± std over 5 samples)**
 
 | Instruction | Qwen A/B/C | Qwen Yes/No/Maybe | Llama A/B/C | Llama Yes/No/Maybe |
 |---|---|---|---|---|
-| minimal (task only) | .667 ± .016 | .710 ± .015 | [ ] | [ ] |
-| label definitions | .479 ± .002 | .666 ± .021 | [ ] | [ ] |
-| expert (photo scene) | .571 ± .016 | .770 ± .003 | [ ] | [ ] |
+| minimal (task only) | .667 ± .016 | .710 ± .015 | .310 ± .012 | .339 ± .003 |
+| label definitions | .479 ± .002 | .666 ± .021 | .350 ± .011 | .342 ± .004 |
+| expert (photo scene) | .571 ± .016 | .770 ± .003 | .404 ± .021 | .480 ± .016 |
 
-*Caption:* Yes / No / Maybe scores higher than A / B / C for every instruction; the instruction mostly moves which label the model leans toward.
+*Caption:* For Qwen, Yes / No / Maybe scores higher than A / B / C with every instruction; Llama-1B gives one Label to most Pairs, and the wording mainly changes which one.
 
 **Example (right column): the best prompt and a response**
 
@@ -66,7 +68,14 @@ Qwen:   No            (gold: contradiction ✓)
   - words, definitions: E 427/559/14/0 · N 27/808/165/0 · C 4/234/762/0
   - words, expert: E 740/243/17/0 · N 87/739/174/0 · C 12/156/832/0
 - Example prompt: `example_prompt` field and record 3 of `..._yesno_expert_k0_greedy_seed0/fold-0.json`.
-- Llama: [ ] (stage 1).
+- Llama (jobs 30187081–86, 2026-12-04): `prompting/predictions/snli/llama-1b-instruct_{mc,yesno}_{minimal,defined,expert}_k0_greedy_seed0/fold-{0..4}.json`. Confusion counts over 5 folds (rows gold E/N/C, columns predicted E/N/C/unparseable):
+  - letters, minimal: E 865/6/45/84 · N 856/2/51/91 · C 814/6/62/118 → A for 84% of answers
+  - letters, definitions: E 350/650/0/0 · N 302/698/0/0 · C 333/663/1/3 → B for 67%
+  - letters, expert: E 433/0/566/1 · N 338/2/652/8 · C 202/0/776/22 → C for 66%
+  - words, minimal: E 9/4/987/0 · N 2/10/988/0 · C 0/1/999/0 → No for 99%
+  - words, definitions: E 26/0/974/0 · N 10/0/990/0 · C 1/0/999/0 → No for 99%
+  - words, expert: E 347/74/579/0 · N 115/163/722/0 · C 5/65/930/0 → No for 74%
+- Llama best Prompt with the Top Label decoder (job 30187052): .529 ± .007, answers 18 / 20 / 62% (Y / M / N).
 
 **Oral prep** (background for the day; not on the slide)
 
@@ -87,7 +96,7 @@ The user turn is always "Premise: … / Hypothesis: … / (words only: Is the hy
 
 *Why the spread across samples is the right uncertainty.* Greedy decoding is deterministic, so the only randomness is which items were drawn. Treat each item as a coin flip: correct with probability p (the model's accuracy on all of SNLI train). Accuracy on n items is the average of n such flips; if the items are independent, Var(average) = p(1 − p) / n (variance of one flip is p(1 − p); averaging n independent flips divides it by n). For p = .77, n = 600: sqrt(.77 × .23 / 600) ≈ .017. Refinements: (a) sampling is per label, 200 each, which gives Var = (1/9) × sum_c p_c(1 − p_c) / 200 ≈ .017² for the expert prompt, the same in practice; (b) drawing 600 of ~550k without replacement changes nothing (correction factor sqrt(1 − 600/550k) ≈ 1); (c) SNLI reuses each premise for about 3 hypotheses; if two items share a premise their errors are correlated, which would make the true spread slightly larger. Observed fold spreads (.015–.021) match .017, except the expert prompt's .003, which is luck.
 
-*Why letters lose.* The confusion counts show letters over-predict C, the last option. Two explanations fit and our data cannot separate them: position bias (small models favour the last listed option) and weak "symbol binding" (mapping a meaning onto an arbitrary letter and back; Robinson & Wingate, 2023, ICLR, "Leveraging Large Language Models for Multiple Choice Question Answering"; citation from memory, verify). Words avoid both: the answer is the meaning, in phrasing the model has seen often. A control that would separate them: reorder the options (C = entailment) and see whether the bias follows the letter or the label.
+*Why letters lose.* The confusion counts show letters over-predict C, the last option. Two explanations fit and our data cannot separate them: position bias (small models favour the last listed option) and weak "symbol binding" (mapping a meaning onto an arbitrary letter and back; Robinson, Rytting & Wingate, 2023, ICLR, "Leveraging Large Language Models for Multiple Choice Question Answering", `papers/16_robinson2023_mc-symbol-binding.pdf`, p. 1: "This ability varies greatly by model"; on p. 5 GPT-2 and other weaker models are near chance). Words avoid both: the answer is the meaning, in phrasing the model has seen often. A control that would separate them: reorder the options (C = entailment) and see whether the bias follows the letter or the label.
 
 *Why definitions hurt.* With definitions, true entailments mostly become B (641 of 1,000) and true neutrals mostly become C (721), so everything shifts one step toward C. Plausible reading (speculative): "must also be true" sets a bar of certainty that few SNLI entailments meet for a 0.5B model, so it hedges. Precision for A stays high (.95): when it does say A it is right; it just says it rarely.
 
@@ -104,39 +113,39 @@ The user turn is always "Premise: … / Hypothesis: … / (words only: Is the hy
 - *Is .770 good?* Similar to our P2 single models in CV (GRU .759), but on different items; the fair comparison is on the shared test sets (slide 6).
 - *Why not tune the parser?* It affects ≤ 1% of answers and ≤ 1 point; we report it rather than hide it.
 
-## Slide 2: Every extra on top of zero-shot hurt, by shifting labels or adding noise
+## Slide 2: Extras mainly moved Label preference: they hurt balanced Qwen and helped lopsided Llama
 
 **Bullets**
 
-- Starting from the best zero-shot prompt (.770), we varied the three things the tutorial lists: demonstrations (number, order, choice), the decoder (label scoring, temperature, majority vote over samples) and chain of thought. Nothing beat the baseline; each change either moved the model's label preferences or added noise.
-- Demonstrations hurt, and more of them hurt more: .750 / .713 / .707 with 3 / 6 / 9 demonstrations (1 / 2 / 3 per label). The reason is a label shift: "Maybe" falls from 38% of answers to 12%, the lost neutrals become "No" (contradiction answers 34% → 52%), and neutral F1 drops from .69 to .44 while entailment F1 rises slightly (.80 → .84).
-- Which demonstrations, and in which order, barely matters: three different random draws of demonstrations land within 1.3 points of each other (.742–.755 with 3 demos), and grouped / interleaved / shuffled order give .708 / .713 / .723, all within the ±.02 spread.
-- Decoding changes noise, not preferences. Scoring the three label words directly (a constrained decoder) gives the same answer as greedy generation on 98% of items (.767 vs .770). Sampling lowers accuracy as temperature rises (.760 / .716 / .673 at 0.3 / 0.7 / 1.0) while the answer shares stay the same; majority vote over 5 samples recovers most of the loss (.749).
-- Chain of thought hurts (.672, or .643 with a 5-sample vote) and is another label shift, toward "Maybe" (58% of answers; entailment F1 .80 → .50). In 94% of outputs the model states its answer before any reasoning, so the "reasoning" is an explanation of a choice already made, not a route to it.
+- Starting from the best zero-shot prompt (.770 Qwen, .480 Llama), we varied the three things the tutorial lists: demonstrations (number, order, choice), the decoder (Top Label, temperature, majority vote over samples) and chain of thought. For Qwen nothing beat the baseline; for Llama, demonstrations and the Top Label decoder did. In both models the changes mostly moved the Answer shares.
+- Demonstrations hurt, and more of them hurt more: .750 / .713 / .707 with 3 / 6 / 9 demonstrations (1 / 2 / 3 per label). The reason is a label shift: "Maybe" falls from 38% of answers to 12%, the lost neutrals become "No" (contradiction answers 34% → 52%), and neutral F1 drops from .69 to .44 while entailment F1 rises slightly (.80 → .84). Llama goes the other way, .480 → .548 / .588 / .573: demonstrations show each answer equally often, and its "No" share falls from 74% to 20–33%. The same shift is a loss for a model that was close to balanced and a gain for one that said "No" to almost everything.
+- Which demonstrations, and in which order, barely matters: three different random draws of demonstrations land within 1.3 points of each other (.742–.755 with 3 demos), and grouped / interleaved / shuffled order give .708 / .713 / .723, all within the ±.02 spread. Llama's .603 / .588 / .594 is also a tie.
+- Decoding changes noise, not preferences. Top Label (pick the most probable of the three Label words) gives the same answer as Top token (greedy: the single most probable next token) on 98% of items (.767 vs .770). Sampling lowers accuracy as temperature rises (.760 / .716 / .673 at 0.3 / 0.7 / 1.0) while the answer shares stay the same; majority vote over 5 samples recovers most of the loss (.749). For Llama Top Label helps (.480 → .529): comparing the three answer words' probabilities cuts its "No" share from 74% to 62%. Sampling hurts it too (.445 / .402 / .384; vote .434).
+- Chain of thought hurts (.672, or .643 with a 5-sample vote) and is another label shift, toward "Maybe" (58% of answers; entailment F1 .80 → .50). In 94% of outputs the model states its answer before any reasoning, so the "reasoning" is an explanation of a choice already made, not a route to it. Llama does reason first (median 119 words), but scores .368: 17% of its outputs never give a final answer in the requested form.
 
 **On slide (short)**
 
-- No extra beat zero-shot (.770); each shifted labels or added noise
-- More demonstrations, lower accuracy: "Maybe" falls from 38% to 12% of answers
-- Demo choice and order: within 1.3 and 1.5 points, inside the noise
-- Decoding: label scoring = greedy (98% same); sampling adds noise only
-- Chain of thought: answer first (94%), then explanation; "Maybe" 58%
+- Extras mostly moved Answer shares: helped only where shares were lopsided
+- Demonstrations: Qwen "Maybe" 38% → 12% (worse); Llama "No" 74% → 33% (better)
+- Demo choice and order: inside the noise for both models
+- Top Label = Top token for Qwen; Llama .480 → .529; sampling adds noise
+- Chain of thought hurts both: Qwen answers first; Llama 17% unparseable
 
 **Table: what we changed, on the best zero-shot prompt (accuracy mean ± std; share of answers Yes / Maybe / No)**
 
-| Change | Qwen accuracy | Qwen answers Y / M / N | Llama accuracy |
-|---|---|---|---|
-| none (zero-shot, greedy) | .770 ± .003 | 28 / 38 / 34% | [ ] |
-| 3 demonstrations | .750 ± .016 | 35 / 20 / 45% | [ ] |
-| 6 demonstrations | .713 ± .022 | 36 / 13 / 52% | [ ] |
-| 9 demonstrations | .707 ± .013 | 36 / 12 / 52% | [ ] |
-| 6 demos: grouped / shuffled | .708 / .723 | 36 / 11 / 52% | [ ] |
-| label scoring (constrained) | .767 ± .006 | 27 / 40 / 33% | [ ] |
-| sampling, T = 0.3 / 0.7 / 1.0 | .760 / .716 / .673 | 27 / 42 / 31% | [ ] |
-| majority of 5 samples (T = 0.7) | .749 ± .011 | 28 / 39 / 33% | [ ] |
-| chain of thought | .672 ± .018 | 12 / 58 / 30% | [ ] |
+| Change | Qwen accuracy | Qwen Y / M / N | Llama accuracy | Llama Y / M / N |
+|---|---|---|---|---|
+| none (zero-shot, greedy) | .770 ± .003 | 28 / 38 / 34% | .480 ± .016 | 16 / 10 / 74% |
+| 3 demonstrations | .750 ± .016 | 35 / 20 / 45% | .548 ± .040 | 31 / 49 / 20% |
+| 6 demonstrations | .713 ± .022 | 36 / 13 / 52% | .588 ± .018 | 57 / 9 / 33% |
+| 9 demonstrations | .707 ± .013 | 36 / 12 / 52% | .573 ± .036 | 63 / 5 / 32% |
+| 6 demos: grouped / shuffled | .708 / .723 | 36 / 11 / 52% | .603 / .594 | 44 / 17 / 39% |
+| Top Label decoder | .767 ± .006 | 27 / 40 / 33% | .529 ± .007 | 18 / 20 / 62% |
+| sampling, T = 0.3 / 0.7 / 1.0 | .760 / .716 / .673 | 27 / 42 / 31% | .445 / .402 / .384 | 25 / 34 / 41% |
+| majority of 5 samples (T = 0.7) | .749 ± .011 | 28 / 39 / 33% | .434 ± .012 | 21 / 29 / 51% |
+| chain of thought | .672 ± .018 | 12 / 58 / 30% | .368 ± .014 | 30 / 32 / 21% |
 
-*Caption:* Demonstrations push answers away from "Maybe", chain of thought toward it; sampling lowers accuracy without moving the shares.
+*Caption:* Demonstrations move Qwen away from "Maybe" (worse) and Llama away from "No" (better); sampling lowers accuracy in both. Llama's chain-of-thought shares leave out 17% unparseable answers.
 
 **Example (right column): chain of thought answers first, then explains**
 
@@ -163,73 +172,85 @@ Qwen:   Answer: Maybe
 - Score vs greedy: same predicted label on 2,935 of 3,000 items (97.8%).
 - Chain of thought: 94% of the 3,000 outputs start with "Answer:"; median length 60 words. With 5-sample vote: .643 ± .015, answers 13 / 51 / 37%.
 - Example: `k0_greedy_cot_seed0/fold-0.json`, first gold-entailment item predicted Maybe; output abridged with "...".
-- Llama: [ ] (stage 1).
+- Llama (jobs 30187052, 30187366–87, 2026-12-04): same run names with `llama-1b-instruct_` in place of `qwen-0.5b-instruct_`. Demonstration rows pool 3 seeds × 5 folds; grouped row shares shown (shuffled 46 / 6 / 48%); sampling shares are T = 1.0 (T = 0.3 17 / 28 / 54%, T = 0.7 22 / 33 / 45%).
+- Llama chain of thought: 0% of outputs start with "Answer:"; median 119 words; 517 of 3,000 (17.2%) unparseable, typically ending "Therefore, the hypothesis is probably true." With 5-sample vote: .473 ± .018, answers 38 / 41 / 21%.
 
 **Oral prep** (background for the day; not on the slide)
 
 *What a demonstration is.* A worked example placed in the prompt before the real question: a premise, a hypothesis and the correct answer, written as an earlier user turn and model reply. "k" in the code is demonstrations per label, so k = 1 / 2 / 3 means 3 / 6 / 9 demonstrations, always balanced across labels. They are drawn from a pool that never overlaps the test items; the seed decides which ones.
 
-*Order conditions.* Grouped = all entailment demos, then all neutral, then all contradiction (E E N N C C). Interleaved = E N C E N C. Shuffled = random. Both grouped and interleaved always end on a contradiction demo; the shuffled draws for fold 0 happened to end on a neutral one. Small models are known to lean toward the label of the last demonstration (recency bias; Zhao et al., 2021, "Calibrate Before Use"; citation from memory, verify). Shuffled scoring highest (.723) and keeping slightly more "Maybe" (14%) fits that, but the differences are within the noise, so on the slide we call order a tie.
+*Order conditions.* Grouped = all entailment demos, then all neutral, then all contradiction (E E N N C C). Interleaved = E N C E N C. Shuffled = random. Both grouped and interleaved always end on a contradiction demo; the shuffled draws for fold 0 happened to end on a neutral one. Language models lean toward the label of the last demonstrations (recency bias; Zhao et al., 2021, ICML, "Calibrate Before Use", `papers/17_zhao2021_calibrate-before-use.pdf`, p. 4: "the tendency to repeat answers that appear towards the end of the prompt"; shown for GPT-3 at 2.7B–175B, not for models as small as ours). Shuffled scoring highest (.723) and keeping slightly more "Maybe" (14%) fits that, but the differences are within the noise, so on the slide we call order a tie.
 
 *Why demonstrations hurt here (interpretation, speculative).* SNLI neutrals are the hardest label for humans and models. Seeing worked examples seems to make the model commit: it says "Yes" a bit more accurately (entailment F1 up) but stops hedging, so neutrals turn into "No". A 0.5B model copies surface patterns of the demonstrations more than it learns the decision rule from them.
 
-*Decoders tried* (tutorial slides 9–10). Greedy: take the most likely token. Sampling: draw the next token at random from the model's distribution; temperature T < 1 sharpens it towards greedy, T > 1 flattens it. Label scoring is a constrained decoder: instead of letting the model write anything, compare the probability it gives to "Yes", "Maybe" and "No" and take the largest; it cannot produce an unparseable answer and gives a probability per label (which we will reuse for abstention on slide 5). Majority vote over 5 samples is a consensus decoder ("self-consistency").
+*Decoders tried* (tutorial slides 9–10). Top token (greedy): take the most likely next token over the whole vocabulary and parse the first word. Sampling: draw the next token at random from the model's distribution; temperature T < 1 sharpens it towards greedy, T > 1 flattens it. Top Label: instead of letting the model write anything, add up the first-token probability of each Label's spellings ("Yes"/"yes", …) and take the largest of the three; it cannot produce an unparseable answer and gives a probability per label (which we will reuse for abstention on slide 5). Majority vote over 5 samples is a consensus decoder ("self-consistency").
 
 *Why sampling only adds noise.* The answer shares stay at about 28 / 40 / 32% at every temperature, so the model's preferences do not change; on items where it is unsure, a random draw sometimes picks the less likely label. Majority voting cancels much of that randomness, which is why it recovers to .749, but it cannot beat greedy, which already takes the most likely answer.
 
 *Why chain of thought fails at 0.5B.* The CoT instruction asks for reasoning then a final "Answer: X" line, but 94% of outputs start with the answer. The explanation that follows is a justification, and it often argues against itself (example on slide). This matches Wei et al. (2022, `papers/13_wei2022_chain-of-thought.pdf`, p. 4): chain of thought "does not positively impact performance for small models", gains appear only at "∼100B parameters", and "models of smaller scale produced fluent but illogical chains of thought".
+
+*Why the same change helps Llama and hurts Qwen.* Accuracy depends on two things: how well the model separates the Labels, and how often it uses each one. Our Samples are exactly one third per Label, so a model whose Answer shares are far from one third loses accuracy for that reason alone. Qwen's zero-shot shares (28 / 38 / 34%) are already close to one third, so anything that moves them costs accuracy. Llama's (16 / 10 / 74%) are far off, so anything that pulls them toward balance gains, even without better reasoning. Demonstrations are balanced across Labels, so they pull toward one third; that is our explanation for the opposite signs (an interpretation, not tested directly).
+
+*Llama's unparseable chain of thought.* The parser looks for the final "Answer: X" line the instruction asks for. 17% of Llama's outputs end in prose instead ("Therefore, the hypothesis is Maybe."). A lenient parser would recover some, but at most .368 + .172 = .540 even if every one of them were right, which is still about the zero-shot Top Label decoder. We kept one parser for every run.
 
 *Uncertainty.* Demonstration rows have 15 runs (3 demo draws × 5 samples), so their std includes which demonstrations were chosen; that is why it is larger (±.013–.022) than the zero-shot ±.003. Differences under about 2 points between rows are treated as ties.
 
 **Likely follow-ups**
 
 - *Did you try many-shot or demonstrations chosen by similarity?* No; with accuracy falling at every step from 3 to 9, more random demonstrations were unlikely to help. Similarity-based selection is a reasonable next step.
-- *Is the constrained decoder pointless then?* For accuracy, yes (98% same answers). Its value is the per-label probability, which makes abstention possible (slide 5).
+- *Is Top Label pointless then?* For accuracy, yes (98% same answers). Its value is the per-label probability, which makes abstention possible (slide 5).
 - *Why not force reasoning before the answer?* We could reorder the output format ("Reasoning: … Answer: …"), but a 0.5B model's explanations already contradict themselves; we did not expect a gain worth the 60× longer outputs.
 
-## Slide 3: Fine-tuning [ ]% of the weights with LoRA lifts accuracy from .770 to [ ]
+## Slide 3: LoRA lifts accuracy from .770 to .872; more data helps, more rank does not
 
 **Bullets**
 
-- LoRA freezes every pretrained weight matrix W and learns a small correction next to it, ΔW = B·A, where A and B are thin matrices of rank r (we try r = 4, 16, 64). Only A and B are trained: [ ] parameters for Qwen at r = 16, [ ]% of the model. Gradients and optimiser state exist only for those, which is what makes fine-tuning fit on one GPU slice.
-- We fine-tune on the exact question the prompted model was asked (Yes / No / Maybe, expert instruction), on class-balanced SNLI train pairs that never include the 3,000 evaluation pairs, with the loss on the answer word only. Scored on the same 5 samples × 600 as slides 1–2, with the constrained decoder (compare the probabilities of Yes / Maybe / No).
-- Result: [ ] with 10k training pairs at r = 16, against .770 for the best prompt; [ ] for Llama-1B. [ ] (which labels improved; whether the "Maybe" problem is gone).
-- More data matters more than rank: [ ] (accuracy across 1k / 10k / 50k pairs vs across r = 4 / 16 / 64). Training cost grows with pairs, not with rank: [ ] minutes and [ ] GB at 50k pairs.
-- Trade-off we settled on: [ ] (config), because [ ]. Held-out loss tracks training loss [ ] (no / some overfitting at 1 epoch).
+- LoRA freezes every pretrained weight matrix W and learns a small correction next to it, ΔW = B·A, where A and B are thin matrices of rank r (we try r = 4, 16, 64). Only A and B are trained: 8.8M parameters for Qwen at r = 16, 1.8% of the model. Gradients and optimiser state exist only for those, which is what makes fine-tuning fit on one GPU slice.
+- We fine-tune on the exact question the prompted model was asked (Yes / No / Maybe, expert instruction), on class-balanced SNLI train pairs that never include the 3,000 evaluation pairs, with the loss on the answer word only. Scored on the same 5 samples × 600 as slides 1–2, with the Top Label decoder (compare the probabilities of Yes / Maybe / No).
+- Result: .872 ± .020 with 50k training pairs at r = 16 (.855 with 10k), against .770 for the best prompt; Llama-1B reaches .888 ± .014 (from .480 prompted). The Label preference is gone: Answer shares are 35 / 34 / 32%, and neutral F1 rises from .69 to .81 (10k anchor). Generating the answer instead of scoring the three words gives .871 with no unparseable answers and the same Label on 99.1% of Pairs, so Top Label hides nothing.
+- More data matters more than rank: going from 1k to 50k pairs adds 4–6 points, while going from r = 4 to 64 changes accuracy by at most 1 point at 10k and 50k pairs. Training time grows with pairs (0.3 / 1.4 / 6.6 minutes), not with rank; peak memory is 19–24 GB at every rank, because it is set by batch size × vocabulary, not by the adapter. Attention-only adapters (2.2M parameters) reach .864 against .872 for all layers, a tie within the spread.
+- Trade-off we settled on: r = 16 on all linear layers with 50k pairs (6.6 minutes, 14 SBU), because data is where the gains are and rank costs nothing in time or memory; r = 4 would do almost as well with a quarter of the parameters. Held-out loss keeps falling with training loss (0.27 → 0.18 over 313 steps at 10k), so 1 epoch does not overfit. One failure: r = 64 with 1k pairs collapsed on one seed (never answers "Maybe", .39); its held-out loss flagged it (.57 vs .26).
 
 **On slide (short)**
 
-- LoRA trains a rank-r correction B·A beside each frozen weight: [ ]% of weights
+- LoRA trains a rank-r correction B·A beside each frozen weight: 1.8% of weights
 - Same question as the prompt; answer-only loss; never trains on the test pairs
-- [ ] → [ ] accuracy (Qwen), [ ] (Llama); [ ]
-- Data beats rank: [ ]
-- Chosen: [ ], because [ ]
+- .770 → .872 (Qwen), .480 → .888 (Llama); Answer shares back to 35 / 34 / 32%
+- Data beats rank: 1k → 50k pairs +4–6 points; r 4 → 64 ≤ 1 point
+- Chosen: r = 16, all layers, 50k pairs; cost grows with data, not rank
 
 **Table: accuracy on the 5 samples (Qwen, LoRA on all linear layers, mean ± std over 2 seeds × 5 samples)**
 
 | Rank r | 1k pairs | 10k pairs | 50k pairs |
 |---|---|---|---|
-| 4 | [ ] | [ ] | [ ] |
-| 16 | [ ] | [ ] | [ ] |
-| 64 | [ ] | [ ] | [ ] |
+| 4 | .809 ± .013 | .854 ± .016 | .864 ± .014 |
+| 16 | .826 ± .016 | .855 ± .014 | .872 ± .020 |
+| 64 | .591 ± .213 | .848 ± .017 | .870 ± .023 |
 
-*Caption:* [ ]
+*Caption:* 1k → 50k pairs adds 4–6 points; rank 4 → 64 adds nothing. Rank 64 with 1k pairs collapsed on one of two seeds.
 
 **Table: what each choice costs (one A100)**
 
-| System | Trained params | Peak GPU memory | Train time | Accuracy |
+| System (50k pairs) | Trained params | Peak GPU memory | Train time | Accuracy |
 |---|---|---|---|---|
-| Qwen, prompt | 0 | [ ] | 0 | .770 |
-| Qwen r16, attention | [ ] | [ ] | [ ] | [ ] |
-| Qwen r16, all layers | [ ] | [ ] | [ ] | [ ] |
-| Llama, chosen LoRA | [ ] | [ ] | [ ] | [ ] |
+| Qwen, prompt | 0 | — | 0 | .770 |
+| Qwen r4, all layers | 2.2M (0.4%) | 23.1 GB | 6.7 min | .864 |
+| Qwen r16, attention | 2.2M (0.4%) | 20.2 GB | 5.2 min | .864 |
+| Qwen r16, all layers | 8.8M (1.8%) | 23.2 GB | 6.6 min | .872 |
+| Qwen r64, all layers | 35.2M (7.1%) | 23.7 GB | 6.6 min | .870 |
+| Llama r16, all layers | 11.3M (0.9%) | 28.8 GB | 9.9 min | .888 |
 
-*Caption:* [ ]
+*Caption:* Quadrupling the trained parameters changes neither time nor memory; both are set by the data and batch, not the adapter.
 
 **Sources**
 
 - LoRA runs: `prompting/lora/<run>/meta.json` (params, memory, time), `log_history.json` (losses); predictions `prompting/predictions/snli/<model>-lora-<run>_yesno_expert_k0_score_seed0/`.
-- All [ ] (stages 2–4).
+- Anchor (job 30187598, 3:01 elapsed): `lora/qwen-0.5b-instruct_r16_a32_all_n10000_lr0.0002_e1.0_seed0/meta.json`: 8,798,208 trainable of 502,830,976 incl. LoRA (1.78% of the 494M base); 9,999 pairs, 1.15M tokens, 313 steps, 83.9 s, peak 20.93 GB; per Sample .875 / .833 / .848 / .860 / .860. Confusion over 5 folds (rows gold E/N/C): E 891/92/17 · N 122/809/69 · C 26/108/866; F1 E .874, N .805, C .887.
+- Loss (`log_history.json`): held out .270 (step 50) → .214 → .187 → .193 → .182 → .179 → .177 (313); training ≈ .19 at the end.
+- Sweep (jobs 30188560–84, 17 runs; attention 30190022–26; greedy check 30190027): `python -m dario.lora_results` prints the grid and cost table from `prompting/lora/*/meta.json` and the predictions. Accuracy is mean ± std over 2 seeds × 5 Samples; memory and time are means over seeds. Percentages of trained parameters are of the 494M base.
+- r = 64, 1k, seed 1: training loss 2.04 → .59, held-out .568; answers 58% Yes, 42% No, 0% Maybe; per-Sample .36–.41. Seed 0: held-out .262, .79.
+- Greedy check: `qwen-0.5b-instruct-lora-r16_a32_all_n50000_lr0.0002_e1.0_seed0_yesno_expert_k0_greedy_seed0`, .871, 0 unparseable, outputs "Yes" 1,072 / "No" 988 / "Maybe" 940; 99.1% same Label as Top Label.
+- Llama (jobs 30190540–41): `lora/llama-1b-instruct_r16_a32_all_n50000_lr0.0002_e1.0_seed{0,1}/meta.json`, 11.27M trainable (0.90% of 1.24B), 28.8 GB peak, 9.9 min train; .888 ± .014 over 2 seeds × 5 Samples.
 
 **Oral prep** (background for the day; not on the slide)
 
@@ -251,18 +272,192 @@ Qwen:   Answer: Maybe
 
 **Likely follow-ups**
 
-- *Why not full fine-tuning?* [ ] (memory estimate vs LoRA from meta.json); LoRA paper shows parity on many tasks.
-- *Why 1 epoch?* SNLI is large; with 10k–50k pairs one pass is [ ] (check loss curves).
+- *Why not full fine-tuning?* For a 0.5B model it would probably fit: Adam with fp32 master weights needs about 16 bytes per parameter, ~8 GB for 494M, on top of the ~20 GB of activations we already use. LoRA's memory saving is therefore small here (activations dominate); its real gains are small adapters (35 MB file at r = 16, stored in fp32, vs ~1 GB for a full bf16 copy) and no risk of drifting far from the pretrained model. At 7B+ the optimiser state would not fit on one slice, which is where LoRA becomes necessary. (Estimate, not measured.)
+- *Why 1 epoch?* Held-out loss is still falling slowly at the end of one pass, so a second epoch might add a little; but 1k → 50k pairs added more than any other knob, and new pairs are free in SNLI, so more data beats more passes.
 - *Does the fine-tuned model still need the instruction?* Not tested; it was trained with it, so we keep it for a like-for-like comparison.
 
-## Slide 4: Does it hold up under domain shift and paraphrase?
+## Slide 4: Under domain shift LoRA loses 5–11 points where P2 loses 23–26; paraphrases cost everyone
 
-[ ]
+**Bullets**
 
-## Slide 5: Does it hold up under the tautology test, and can abstaining avoid errors?
+- Domain shift: MNLI fiction and telephone (600 class-balanced Pairs each, from MNLI dev-matched). MNLI reused SNLI's collection protocol (crowdworkers write an entailed, a neutral and a contradicting hypothesis for each premise), so the change is the genre of the premises: written narrative and transcribed speech instead of photo captions. No System here was trained on MNLI. Reference: snli-dev, 600 Pairs from SNLI dev.
+- LoRA holds up: Qwen LoRA −.049 / −.098 and Llama LoRA −.073 / −.108 (fiction / telephone), against −.227 / −.255 for the P2 ensemble. The paired difference in drops (Qwen LoRA vs P2 ensemble) is +.177 [.127, .227] on fiction and +.158 [.107, .209] on telephone, so the gap is not noise. On MNLI the LoRA models are 24–27 points more accurate than the P2 ensemble.
+- Fine-tuning helps beyond pretraining: prompted Qwen drops −.135 / −.122. LoRA's smaller drop is significant on fiction (+.088 [.039, .135]) but not on telephone (+.021 [−.023, .071]).
+- Paraphrase: a T5 paraphraser rewrites only the hypothesis (median 30% of words changed, 6.7% unchanged). Neel hand-checked 50: 43 keep the Label (86%, 95% interval 74–93%); the 7 others changed the meaning (e.g. "The child is secretly a 50 year old man" → "A 50-year-old man is keeping a secret from the child").
+- Every System loses 5–12 points on Paraphrases; LoRA's drop (−.055) is not significantly smaller than the P2 ensemble's (−.078; gap +.023 [−.022, .068]). With ~14% of Paraphrases changing meaning, label noise alone could explain drops of this size. LoRA gives the same answer on the Paraphrase and the original most often (86–88% vs 83% for the P2 ensemble and 79% for the prompt).
 
-[ ]
+**On slide (short)**
 
-## Slide 6: Is it worth it compared with P1 and P2?
+- MNLI fiction and telephone: SNLI's protocol, new genres; no System trained on them
+- LoRA drops 5–11 points; P2 ensemble 23–26 (paired gap +.16–.18, interval excludes 0)
+- Prompting alone drops 12–14: fine-tuning, not just pretraining, carries over
+- Paraphrases (T5, hypothesis only): 43 / 50 hand-checked keep the Label
+- Every System loses 5–12 points on Paraphrases; ~14% Label noise can explain that
 
-[ ]
+**Table: accuracy on each Test set (drop from snli-dev), 600 Pairs each**
+
+| System | snli-dev | MNLI fiction | MNLI telephone | Paraphrase |
+|---|---|---|---|---|
+| Qwen prompt | .813 | .678 (−.135) | .692 (−.122) | .707 (−.107) |
+| Qwen LoRA | .876 | .827 (−.049) | .778 (−.098) | .821 (−.055) |
+| Llama LoRA | .906 | .833 (−.073) | .798 (−.108) | .844 (−.062) |
+| P2 GloVe GRU | .783 | .525 (−.258) | .517 (−.267) | .688 (−.096) |
+| P2 GloVe max-pool | .772 | .544 (−.227) | .506 (−.266) | .695 (−.077) |
+| P2 ensemble | .810 | .583 (−.227) | .555 (−.255) | .732 (−.078) |
+
+*Caption:* 95% intervals are ±.03–.04 on every cell. LoRA drops 5–11 points on MNLI; every P2 System drops 23–27.
+
+**Table: same answer on Paraphrase and original**
+
+| Qwen prompt | Qwen LoRA | Llama LoRA | P2 ensemble |
+|---|---|---|---|
+| 79% | 86% | 88% | 83% |
+
+*Caption:* Share of Pairs with the same answer on the Paraphrase as on the original. Not accuracy: always wrong the same way is 100%.
+
+**Sources**
+
+- `PYTHONPATH=. uv run python results/slides/testsets_summary.py --compare "Qwen LoRA" "P2 ensemble" --compare "Llama LoRA" "P2 ensemble" --compare "Qwen prompt, Top Label" "Qwen LoRA"` prints both tables, intervals (bootstrap over Pairs, 2,000 resamples) and paired drop comparisons.
+- Test sets: `dario/robustness_sets/{snli-dev,mnli-fiction,mnli-telephone,snli-paraphrase}.csv` (`dario/make_robustness_sets.py`, `dario/make_perturbation_sets.py`). LLM predictions `dario/predictions/<testset>/<run>/`; P2 `results/<eid>/final/predictions/seed-<s>-<testset>.csv`.
+- LoRA rows: r16 all layers, 50k Pairs, 2 seeds (2 replicates). Prompt: yesno + expert, Top token (greedy), 1 replicate. P2: final refits, 2 seeds each; P2 ensemble = mean Label probability over the 3 models × 2 seeds (as in P2; .810 here vs .811 on full SNLI dev).
+- Full intervals: Qwen LoRA fiction .827 [.797, .853], telephone .778 [.748, .808], paraphrase .821 [.791, .850]; P2 ensemble fiction .583 [.545, .622], telephone .555 [.517, .593], paraphrase .732 [.697, .765].
+- Paired gaps vs P2 ensemble: Llama LoRA fiction +.153 [.101, .203], telephone +.148 [.095, .198], paraphrase +.017 [−.027, .062].
+- Not on the slide: Llama prompted (.487 on snli-dev; it mostly answers "No", so its small drops mean little); P2 BERT matching (.760; −.199 / −.198 / −.087).
+- Hand check: `dario/robustness_sets/snli-paraphrase-handcheck.csv` (verdict column, Neel, 2026-12-05): 43 ok, 7 changed, 0 bad; Wilson 95% interval .738–.930. Changed: snli-dev-2361, 4689, 339, 355, 5768, 9748, 8632. Words changed (bag-of-words, hypothesis): mean .335, median .300, unchanged 6.7%. Paraphraser `humarin/chatgpt_paraphraser_on_T5_base`, 5 beams, best beam that differs from the input; build job 30191559 (29 s).
+- Consistency: `rb.consistency`, matched within replicate; Qwen prompt (Top Label) 78.7%, Llama prompt 82.3%, P2 GRU 75.3%, max-pool 76.8%, BERT 78.1%.
+
+**Oral prep** (background for the day; not on the slide)
+
+*What MNLI is.* MultiNLI (Williams et al., 2018) was collected with SNLI's protocol and the same three Labels, but premises come from ten genres of written and spoken English, not photo captions; so SNLI → MNLI isolates a genre change (plus different crowdworkers and years). Dev-matched holds the five training genres, including fiction and telephone; that name refers to MNLI's own training data, which none of our Systems saw. We picked fiction (long literary sentences) and telephone (disfluent conversation: "uh", "you know") as two different ways to be far from captions.
+
+*Why LoRA transfers better than P2.* P2 models learned SNLI from scratch on top of GloVe or a small BERT; they pick up caption-specific shortcuts (word overlap, negation words in the hypothesis) that do not carry over. The LLM brings broad pretraining on many genres, and LoRA only adjusts it slightly (1.8% of weights), so most of that general knowledge stays. Prompted Qwen also has the pretraining but is weaker to start with, and its Label preference shifts on new text.
+
+*Why paraphrases.* A model that understands the sentence should give the same Label to a rewording. We paraphrase the hypothesis only, so the premise and gold Label stay fixed and any change in the prediction comes from wording. T5 is a different model family from Qwen/Llama, so it is not just rewording in the tested model's own style.
+
+*Why a hand check, and what it means.* An automatic paraphraser can change the meaning; then the gold Label is wrong and a "drop" is not the model's fault. 7 of 50 changed meaning (a passive that swapped roles, "playing" → "listening", "shots" → "pictures", "on duty" → "engaged in combat"). With 50 items the true rate is somewhere around 7–26%, so drops of 5–12 points cannot be separated from label noise.
+
+*How to read the paired comparison.* For each bootstrap resample of Pairs, we compute both Systems' drops on the same Pairs and take the difference; the interval is the 2.5–97.5 percentiles. Pairing removes the noise of which Pairs happened to be sampled.
+
+**Likely follow-ups**
+
+- *Is MNLI really out of domain for an LLM?* Not for pretraining: MNLI text is public and may be in Qwen's or Llama's pretraining data, and the genres are ordinary English. It is out of domain for our fine-tuning (SNLI only), which is what the drop measures.
+- *Why is telephone harder than fiction for LoRA?* Speech transcripts break sentence structure; we did not analyse this further. P2 drops about the same on both.
+- *Why add SICK?* MNLI keeps SNLI's protocol and changes the genre. SICK (Marelli et al., 2014) keeps caption-like sentences but builds hypotheses by systematic rewrites (negation, role swaps, active ↔ passive) instead of crowdworker writing. SNLI's protocol leaves shortcuts such as negation words signalling contradiction (Gururangan et al., 2018, `papers/10`), so SICK tests whether a System learned NLI or SNLI's way of building Pairs. Caveats: SICK's Label guidelines differ slightly; read from a CSV mirror (`yangwang825/sick`, counts match the official 4,906-Pair test split). Results (600 balanced Pairs): SICK is the hardest shift for LoRA: Qwen LoRA .691 (−.185), Llama LoRA .736 (−.170), as large as prompted Qwen's −.187 (.627). The loss is almost all neutrals: LoRA's neutral recall falls .82–.85 → .36–.37 and about 48% of SICK neutrals are called contradiction (entailment and contradiction recall stay .80–.94). Likely cause: many SICK neutrals pair unrelated sentences, which SNLI's same-photo convention teaches to call contradiction (speculative, not checked item by item). P2 on SICK: [ ] (job 30206266).
+- *Why not a better paraphraser?* An LLM paraphraser (e.g. DIPPER, `papers/15`) would likely change fewer meanings but costs GPU time and may share the tested model's biases; for 600 hypotheses the hand check is the cheaper quality control.
+
+## Slide 5: LoRA ignores the tautology; abstaining keeps it above .91 accuracy under shift
+
+**Bullets**
+
+- Tautology test (Naik et al., 2018, "word overlap" stress test): append "and true is true" to every hypothesis. Logically the Label cannot change, so any drop is a model reacting to irrelevant words. It targets the known SNLI shortcut that extra words not in the premise mean "neutral".
+- LoRA ignores it: −.009 (Qwen) and −.008 (Llama), with Answer shares unchanged. Prompted Qwen falls −.210 and the P2 ensemble −.092; both move toward neutral (Maybe share 37% → 69% for the prompt, 31% → 57% for the P2 ensemble).
+- Mitigation without new training data: abstain. Using the Top Label probabilities (renormalised over the three Labels), answer only when the top Label is at least 0.8, and pass the rest to a person.
+- Confidence stays informative under shift: at 0.8, Qwen LoRA answers 79% of snli-dev at .952, and on MNLI it answers only 51–53% but those answers are .92–.95 correct. Falling Coverage is itself a warning that the input is unusual.
+- The same 0.8 makes the P2 ensemble answer only 9–10% of MNLI (averaging six models flattens its probabilities), and prompted Qwen only 21% of Tautology Pairs. The threshold has to be chosen per System on the Samples, never on the Test sets.
+
+**On slide (short)**
+
+- Tautology: append "and true is true"; the Label cannot change
+- LoRA −.01; prompted Qwen −.21 and P2 ensemble −.09, both pushed to neutral
+- Mitigation: abstain when the top Label probability is below 0.8
+- At 0.8, LoRA's answered Pairs stay .92–.97 correct on every Test set
+- LoRA's Coverage falls 79% → 51–53% on MNLI: falling Coverage flags unusual input
+
+**Table: Tautology test, accuracy (drop) and share of neutral answers**
+
+| System | snli-dev | Tautology | Neutral share |
+|---|---|---|---|
+| Qwen prompt (Top Label) | .812 | .602 (−.210) | 37% → 69% |
+| Qwen LoRA | .876 | .867 (−.009) | 32% → 34% |
+| Llama LoRA | .906 | .898 (−.008) | 32% → 33% |
+| P2 ensemble | .810 | .718 (−.092) | 31% → 57% |
+
+*Caption:* "and true is true" changes nothing logically; the prompt and P2 read it as new information.
+
+**Table: Abstention at 0.8, Coverage / accuracy on answered Pairs**
+
+| System | snli-dev | MNLI fiction | MNLI telephone | Tautology |
+|---|---|---|---|---|
+| Qwen prompt (Top Label) | 52% / .917 | 43% / .810 | 43% / .842 | 21% / .815 |
+| Qwen LoRA | 79% / .952 | 53% / .948 | 51% / .916 | 68% / .959 |
+| Llama LoRA | 85% / .951 | 56% / .967 | 52% / .917 | 71% / .964 |
+| P2 ensemble | 49% / .955 | 10% / .864 | 9% / .846 | 31% / .919 |
+
+*Caption:* Coverage / accuracy when answering only if the top Label probability ≥ 0.8. Without abstaining, LoRA is .78–.91.
+
+**Sources**
+
+- Tautology numbers: same command as slide 4 (`testsets_summary.py`); `dario/robustness_sets/snli-tautology.csv` built by `dario/perturbations.py` (`TAUTOLOGY = "and true is true"`, final punctuation kept at the end).
+- Neutral shares (predictions, all replicates): Qwen prompt Top Label 222 → 413 of 600; Qwen LoRA 388 → 408 of 1,200; Llama LoRA 378 → 390 of 1,200; P2 ensemble 183 → 340 of 600. Qwen prompt Top token: .633 (−.180). P2 single models: GRU .699 (−.084), max-pool .748 (−.023), BERT .539 (−.221).
+- Paired gaps on Tautology: Qwen LoRA vs P2 ensemble +.083 [.036, .130]; Llama LoRA vs P2 ensemble +.084 [.038, .131]; Qwen LoRA vs Qwen prompt (Top Label) +.201 [.147, .254].
+- Abstention: `rb.selective_summary(preds, 0.8)` on the `testsets_summary.collect` predictions; mean over replicates. At 0.9: Qwen LoRA 67% / .969 on snli-dev, 29–32% / .95–.98 on MNLI; Llama LoRA 73% / .975, 29–34% / .96–.99.
+- Threshold 0.8: from Abstention on the Samples (prompted Qwen Top Label: 49% Coverage / .888 at 0.8). Same value for every System here; not tuned per System yet (ticket 13).
+- Most-confident half of each Test set (descriptive, not a fixed threshold): Qwen LoRA .957 / .922 on fiction / telephone; P2 ensemble .697 / .697; Qwen prompt .793 / .830.
+
+**Oral prep** (background for the day; not on the slide)
+
+*Why the Tautology test.* Naik et al. (2018) built "stress tests" for NLI; the word-overlap test appends "and true is true" because many SNLI models learned that low overlap between premise and hypothesis means neutral or contradiction. Adding words that are trivially true lowers overlap without changing meaning. We chose it over HANS because HANS has two Labels (entailment / non-entailment), which complicates comparison with our three-way Systems. (Paper not in `papers/`; cite from the course reading list.)
+
+*Why prompted Qwen and P2 fail, and LoRA does not.* The prompt asks whether the hypothesis is true given the photo; "and true is true" is not in the photo, so a model reasoning on surface content answers "Maybe". P2 learned the same overlap shortcut from SNLI. LoRA was trained on 50k SNLI Pairs as well, so it is not obvious why it ignores the clause; likely the pretrained model recognises a tautology and LoRA leaves that intact. That is our interpretation, not tested.
+
+*Why Abstention is a feasible mitigation.* It needs no new data: the Top Label decoder already gives three probabilities per Pair, and the rule is one comparison. It is expected to work if the model is less confident on Pairs it gets wrong, which is what we see: on every Test set the answered Pairs are more accurate than the full set. The cost is Coverage: someone has to handle the rest.
+
+*Why renormalise.* The three Label tokens do not hold all the probability (a little goes to other tokens), so we divide by their sum to get a distribution over the three Labels before thresholding.
+
+**Likely follow-ups**
+
+- *Is LoRA overconfident?* Partly: on telephone it answers 51% at .916, below its snli-dev .952 at the same threshold, so the same confidence means a bit less under shift. A calibration plot per Test set would quantify this (ticket 13).
+- *Why not just choose the threshold on each Test set?* That uses the Test set's Labels, which a deployed System would not have; the threshold must come from in-domain data.
+- *Other mitigations?* Train on Pairs with the clause added (excluded by the task), or ensemble the two LoRA seeds and abstain when they disagree.
+
+## Slide 6: Llama LoRA beats P2 on SNLI test ([ ] vs .814) and loses a third as much under shift, for less training time
+
+**Bullets**
+
+- Best System, chosen before testing (Llama LoRA: highest on the Samples and snli-dev), scored once on the 9,824 SNLI test Pairs: [ ], against .814 for the P2 ensemble and .776 for the P1 BoW ensemble.
+- The larger difference is robustness. On MNLI, LoRA drops 7–9 points on average where every P2 System drops 23–27; on the Tautology test LoRA drops 1 point, P2 ensemble 9. In absolute terms, Llama LoRA is .80–.83 on MNLI against .56–.58 for the P2 ensemble.
+- Training cost is not the problem: a LoRA adapter trains in 7–10 GPU-minutes on 50k Pairs, less than one P2 GRU (17–20 minutes on all 550k). The cost is elsewhere: every prediction runs a 0.5–1.2B-parameter model, and the pretraining (not ours) is many orders of magnitude larger than anything trained in P1–P2.
+- Prompting alone is not worth it: prompted Qwen (.770 on the Samples) is below the P2 ensemble in domain and still drops 12–14 points under shift; fine-tuning is what makes the LLM useful here.
+- Uncertainty: Test sets of 600 Pairs give ±.03–.04 intervals, so we compare Systems with paired bootstrap on the same Pairs; adapters have only 2 seeds; SNLI and MNLI are public, so pretraining contamination cannot be ruled out.
+
+**On slide (short)**
+
+- Best System chosen beforehand: Llama LoRA, [ ] on SNLI test (P2 ensemble .814, P1 .776)
+- Bigger win is robustness: MNLI drop 7–9 points vs 23–27 for P2
+- Training is cheap (7–10 GPU-min); every prediction runs a 0.5–1.2B model
+- Prompting alone is below P2 in domain and fragile under shift
+- Caveats: 600-Pair Test sets, 2 seeds, possible pretraining contamination
+
+**Table: every System, accuracy and cost**
+
+| System | snli-dev | SNLI test | MNLI drop | Tautology drop | Trained params | Train GPU time |
+|---|---|---|---|---|---|---|
+| P1 BoW MLP ensemble | — | .776 | — | — | [ ] | [ ] |
+| P2 GloVe GRU | .783 | .785 | −.263 | −.084 | [ ] | 18 min / seed |
+| P2 ensemble (GRU + max + BERT) | .810 | .814 | −.241 | −.092 | [ ] | ~60 min (6 models) |
+| Qwen prompt | .813 | — | −.129 | −.180 | 0 | 0 |
+| Qwen LoRA | .876 | — | −.074 | −.009 | 8.8M | 6.6 min |
+| Llama LoRA | .906 | [ ] | −.091 | −.008 | 11.3M | 9.9 min |
+
+*Caption:* MNLI drop is the mean over fiction and telephone. SNLI test is scored once, only for the System chosen beforehand.
+
+**Sources**
+
+- snli-dev, drops: slides 4–5 (`testsets_summary.py`). P1 test .776: `results/slides/project1.pdf` (10 fold models ensembled). P2 test .785 / .814: `results/<GRU eid>/final/scores.csv`, `results/ens-gru+max+bert_match-94865d8c/final.csv`.
+- P2 training time: sum of `secs` in `results/<eid>/final/history.csv` per seed: GRU 1,204 / 1,005 s, max-pool 589 / 621 s, BERT matching 105 / 117 s (total ~61 min for the ensemble's 6 models).
+- LoRA training time and params: slide 3 (`meta.json`). Frozen base: 494M (Qwen), 1.24B (Llama).
+- SNLI test (ticket 13, choice recorded before the job): jobs 30206264–65, `dario/predictions/snli-test/llama-1b-instruct-lora-*`. [ ]
+- Learning curve (LoRA at 137k and 544k Pairs vs P2's training fractions): jobs 30205649–63. [ ]
+
+**Oral prep** (background for the day; not on the slide)
+
+*Why the choice was made beforehand.* Picking the System after seeing test scores would make the test score optimistic (it becomes another validation set). We wrote the choice and its reasons into ticket 13 before submitting the job.
+
+*What an LLM achieves that P1–P2 did not.* Not mainly accuracy in domain (a few points): robustness to new genres and to an irrelevant clause, and useful confidence (slide 5). That is the case the tutorial asks for: the extra cost must buy something earlier approaches could not do.
+
+*Resource view.* Training: LoRA is cheap because only 1–2% of weights are trained. Inference: P2's GRU has a few million parameters; Llama-1B runs 1.24B per Pair, so per-prediction compute is hundreds of times higher. Storage: an adapter is ~35–45 MB, but serving needs the base model too.
+
+**Likely follow-ups**
+
+- *Is the comparison fair to P2?* P2 used all 550k training Pairs, LoRA 50k; the learning curve (137k, 544k) answers whether LoRA keeps improving with data.
+- *Would a larger P2 model close the robustness gap?* Not tested; P2's BERT (pretrained) dropped as much as the GloVe models, which suggests pretraining scale matters.
