@@ -140,6 +140,7 @@ def main():
     ap.add_argument("--input_path", default="data/snli_cv_sets.pkl")
     ap.add_argument("--output_path", default="predictions/snli")
     ap.add_argument("--adapter_path", default=None, help="LoRA adapter directory from finetune_nli.py")
+    ap.add_argument("--fp32", action="store_true", help="full precision: no bf16 ties between label logits")
     ap.add_argument("--tag", default=None, help="added to the run name, e.g. the adapter's name")
     a = ap.parse_args()
 
@@ -161,7 +162,8 @@ def main():
         os.remove(os.path.join(run_dir, "summary.csv"))
     print(f"Run: {name}")
 
-    gen = NLIGeneration(a.model_name, device=a.device, max_new_tokens=max_new, adapter_path=a.adapter_path)
+    gen = NLIGeneration(a.model_name, device=a.device, max_new_tokens=max_new, adapter_path=a.adapter_path,
+                        use_bf16=not a.fp32)
     token_groups = gen.answer_token_ids(a.framing) if a.decoding == "score" else None
 
     for fold in folds:

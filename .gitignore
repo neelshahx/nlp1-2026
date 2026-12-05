@@ -19,3 +19,6 @@ slurm-*.out
 local-runs/
 prompting/data/
 slurm-*.out
+prompting/lora/*/adapter/
+prompting/lora/*/checkpoints/
+prompting/wandb/
