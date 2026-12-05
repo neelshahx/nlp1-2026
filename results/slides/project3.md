@@ -449,9 +449,9 @@ Qwen:   Answer: Maybe
 
 | System | snli-dev | SNLI test | MNLI drop | Tautology drop | Params | Train time |
 |---|---|---|---|---|---|---|
-| P1 BoW MLP ensemble | — | .776 | — | — | [ ] | [ ] |
-| P2 GloVe GRU | .783 | .785 | −.263 | −.084 | [ ] | 18 min |
-| P2 ensemble | .810 | .814 | −.241 | −.092 | [ ] | 61 min |
+| P1 BoW MLP ensemble | — | .776 | — | — | 20.5M | not logged |
+| P2 GloVe GRU | .783 | .785 | −.263 | −.084 | 11.2M | 18 min |
+| P2 ensemble | .810 | .814 | −.241 | −.092 | 45.2M | 61 min |
 | Qwen prompt | .813 | — | −.129 | −.180 | 0 | 0 |
 | Qwen LoRA | .876 | — | −.074 | −.009 | 8.8M | 6.6 min |
 | Llama LoRA | .906 | .908 | −.091 | −.008 | 11.3M | 9.9 min |
@@ -463,6 +463,8 @@ Qwen:   Answer: Maybe
 - snli-dev, drops: slides 4–5 (`testsets_summary.py`). P1 test .776: `results/slides/project1.pdf` (10 fold models ensembled). P2 test .785 / .814: `results/<GRU eid>/final/scores.csv`, `results/ens-gru+max+bert_match-94865d8c/final.csv`.
 - P2 training time: sum of `secs` in `results/<eid>/final/history.csv` per seed: GRU 1,204 / 1,005 s, max-pool 589 / 621 s, BERT matching 105 / 117 s (total ~61 min for the ensemble's 6 models).
 - LoRA training time and params: slide 3 (`meta.json`). Frozen base: 494M (Qwen), 1.24B (Llama).
+- P1/P2 trained parameters (2026-12-05, counted by loading every saved `models/<id>/*.pt` on Snellius with `MODELS[kind].load()` and summing `numel`; all parameters trainable): P2 GloVe GRU 11,223,103 (embedding 37,704 × 300 = 11.0M, 98%); GloVe max-pool 11,162,503; BERT matching 238,103 (on top of a frozen bert-base, ~110M, used to precompute sentence vectors, not counted); P2 ensemble = 2 seeds × (11.22 + 11.16 + 0.24)M = 45.2M. P1 BoW MLP (`snli-bow-mlp-hidden_dim=128-n_blocks=0-f8c85fe5`): 2,048,515 per fold model (BPE bag of words, 8k vocab × 2 sentences → 128 → 3), 10 fold models = 20.5M. P1 training time was not logged (only `folds.csv`).
+- Like for like on parameters: LoRA's 8.8–11.3M trained parameters sit on a frozen 0.5–1.2B model that runs at every prediction; P2's 11M are almost all a word-embedding table.
 - SNLI test (ticket 13, choice recorded before the job): jobs 30206264–65, `dario/predictions/snli-test/llama-1b-instruct-lora-*`: seed 0 .9064, seed 1 .9099, mean .908; bootstrap over Pairs [.903, .914]. P2 ensemble recomputed on the same 9,824 Pairs: .8142 (matches P2's .814); members GRU .784 / .785, max-pool .775 / .778, BERT .765 / .756. Paired gap +.094 [.087, .101], 2,000 resamples, 100% of resamples above +1 pt.
 - Learning curve (LoRA at 137k and 544k Pairs vs P2's training fractions): jobs 30205649–63. [ ]
 
