@@ -73,7 +73,8 @@ def parse(block: str) -> dict:
     if cur:
         arts.append(("table", cur))
     caps = [tbd(clean(m)) for m in re.findall(r"\*Caption:\*\s*(.+)", visible)]
-    return dict(title=title, bullets=bullets or ["TBD"], arts=arts, caps=caps)
+    tag = re.search(r"\*\*Tag:\*\*\s*(.+)", block)
+    return dict(title=title, bullets=bullets or ["TBD"], arts=arts, caps=caps, tag=tag.group(1).strip() if tag else "")
 
 
 slides = [parse(b) for b in MD.split("\n## Slide ")[1:]]
@@ -171,8 +172,9 @@ L = [
 for sd in slides:
     L += slide_cmds(sd)
 L += ["tell slide 1"] + text_item(80, 1000, 1200, FOOTER, size=18) + ["end tell"]
-for n in range(len(slides)):  # slide numbers on content slides only
-    L += [f"tell slide {n + 2}"] + text_item(1740, 1010, 120, f"{n + 1}/{len(slides)}", size=16) + ["end tell"]
+for n, sd in enumerate(slides):  # slide number bottom right, assignment-part tag bottom left; content slides only
+    L += [f"tell slide {n + 2}"] + text_item(1740, 1010, 120, f"{n + 1}/{len(slides)}", size=16)
+    L += text_item(X0, 1010, 400, sd["tag"], size=16) + ["end tell"]
 L += [
     "repeat with i from 1 to count of slides",
     'tell slide i to delete (every text item whose object text is "")',

@@ -3,11 +3,14 @@
 Deck is generated from this file; edit here, never in Keynote. Missing values are `[ ]` (render as TBD). Ledger: `project3-ledger.md`.
 
 Audience: course examiners and TAs; they know NLI, SNLI, the tutorial and our P1/P2 decks.
+Each slide's **Tag:** (2 words, bottom left) names the part of the assignment it answers.
 Budget: at most 5 bullets and 2 tables/figures (or an example prompt/response) per slide.
 
 Title slide: **LLMs for SNLI** · Project 3 · Dario, Emil, Neel · NLP1 2026 · Code: https://github.com/neelshahx/nlp1-2026/tree/main/prompting
 
 ## Slide 1: Prompt wording mostly shifts which label the LLM prefers
+
+**Tag:** LLM prompting
 
 **Bullets**
 
@@ -115,6 +118,8 @@ The user turn is always "Premise: … / Hypothesis: … / (words only: Is the hy
 
 ## Slide 2: Extras mainly moved Label preference: they hurt balanced Qwen and helped lopsided Llama
 
+**Tag:** LLM prompting
+
 **Bullets**
 
 - Starting from the best zero-shot prompt (.770 Qwen, .480 Llama), we varied the three things the tutorial lists: demonstrations (number, order, choice), the decoder (Top Label, temperature, majority vote over samples) and chain of thought. For Qwen nothing beat the baseline; for Llama, demonstrations and the Top Label decoder did. In both models the changes mostly moved the Answer shares.
@@ -203,6 +208,8 @@ Qwen:   Answer: Maybe
 
 ## Slide 3: LoRA lifts accuracy from .770 to .872; more data helps, more rank does not
 
+**Tag:** LoRA fine-tuning
+
 **Bullets**
 
 - LoRA freezes every pretrained weight matrix W and learns a small correction next to it, ΔW = B·A, where A and B are thin matrices of rank r (we try r = 4, 16, 64). Only A and B are trained: 8.8M parameters for Qwen at r = 16, 1.8% of the model. Gradients and optimiser state exist only for those, which is what makes fine-tuning fit on one GPU slice.
@@ -278,6 +285,8 @@ Qwen:   Answer: Maybe
 
 ## Slide 4: Under domain shift LoRA loses 5–11 points where P2 loses 23–26; paraphrases cost everyone
 
+**Tag:** Robustness testing
+
 **Bullets**
 
 - Domain shift: MNLI fiction and telephone (600 class-balanced Pairs each, from MNLI dev-matched). MNLI reused SNLI's collection protocol (crowdworkers write an entailed, a neutral and a contradicting hypothesis for each premise), so the change is the genre of the premises: written narrative and transcribed speech instead of photo captions. No System here was trained on MNLI. Reference: snli-dev, 600 Pairs from SNLI dev.
@@ -347,6 +356,8 @@ Qwen:   Answer: Maybe
 
 ## Slide 5: LoRA ignores the tautology; abstaining keeps it above .91 accuracy under shift
 
+**Tag:** Robustness testing
+
 **Bullets**
 
 - Tautology test (Naik et al., 2018, "word overlap" stress test): append "and true is true" to every hypothesis. Logically the Label cannot change, so any drop is a model reacting to irrelevant words. It targets the known SNLI shortcut that extra words not in the premise mean "neutral".
@@ -411,6 +422,8 @@ Qwen:   Answer: Maybe
 - *Other mitigations?* Train on Pairs with the clause added (excluded by the task), or ensemble the two LoRA seeds and abstain when they disagree.
 
 ## Slide 6: Llama LoRA beats P2 on SNLI test ([ ] vs .814) and loses a third as much under shift, for less training time
+
+**Tag:** Baseline comparison
 
 **Bullets**
 
