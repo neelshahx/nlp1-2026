@@ -209,7 +209,7 @@ Qwen:   Answer: Maybe
 - *Is Top Label pointless then?* For accuracy, yes (98% same answers). Its value is the per-label probability, which makes abstention possible (slide 5).
 - *Why not force reasoning before the answer?* We could reorder the output format ("Reasoning: … Answer: …"), but a 0.5B model's explanations already contradict themselves; we did not expect a gain worth the 60× longer outputs.
 
-## Slide 3: LoRA lifts accuracy from .770 to .872; more data helps, more rank does not
+## Slide 3: LoRA lifts accuracy from .770 to .871; more data helps, more rank does not
 
 **Tag:** LoRA fine-tuning
 
@@ -217,25 +217,25 @@ Qwen:   Answer: Maybe
 
 - LoRA freezes every pretrained weight matrix W and learns a small correction next to it, ΔW = B·A, where A and B are thin matrices of rank r (we try r = 4, 16, 64). Only A and B are trained: 8.8M parameters for Qwen at r = 16, 1.8% of the model. Gradients and optimiser state exist only for those, which is what makes fine-tuning fit on one GPU slice.
 - We fine-tune on the exact question the prompted model was asked (Yes / No / Maybe, expert instruction), on class-balanced SNLI train pairs that never include the 3,000 evaluation pairs, with the loss on the answer word only. Scored on the same 5 samples × 600 as slides 1–2, with the Top Label decoder (compare the probabilities of Yes / Maybe / No).
-- Result: .872 ± .020 with 50k training pairs at r = 16 (.855 with 10k), against .770 for the best prompt; Llama-1B reaches .888 ± .014 (from .480 prompted). The Label preference is gone: Answer shares are 35 / 34 / 32%, and neutral F1 rises from .69 to .81 (10k anchor). Generating the answer instead of scoring the three words gives .871 with no unparseable answers and the same Label on 99.1% of Pairs, so Top Label hides nothing.
-- More data matters more than rank: going from 1k to 50k pairs adds 4–6 points, while going from r = 4 to 64 changes accuracy by at most 1 point at 10k and 50k pairs. Training time grows with pairs (0.3 / 1.4 / 6.6 minutes), not with rank; peak memory is 19–24 GB at every rank, because it is set by batch size × vocabulary, not by the adapter. Attention-only adapters (2.2M parameters) reach .864 against .872 for all layers, a tie within the spread.
+- Result: .871 ± .018 with 50k training pairs at r = 16 (.855 with 10k), against .770 for the best prompt; Llama-1B reaches .888 ± .014 (from .480 prompted). The Label preference is gone: Answer shares are 35 / 34 / 32%, and neutral F1 rises from .69 to .81 (10k anchor). Generating the answer instead of scoring the three words gives .871 with no unparseable answers and the same Label on 99.1% of Pairs, so Top Label hides nothing.
+- More data matters more than rank: going from 1k to 50k pairs adds 4–6 points, while going from r = 4 to 64 changes accuracy by at most 0.5 points at 10k and 50k pairs; with 3 seeds, the posterior puts 84–99% of the difference inside ±1 point (ROPE, Bayesian correlated t-test as in P1–P2), against 15% for 10k vs 50k pairs (+1.5 points, 85% that 50k is better). Training time grows with pairs (0.3 / 1.4 / 6.6 minutes), not with rank; peak memory is 19–24 GB at every rank, because it is set by batch size × vocabulary, not by the adapter. Attention-only adapters (2.2M parameters) reach .865 against .871 for all layers, a practical tie (82% inside ±1 point).
 - Trade-off we settled on: r = 16 on all linear layers with 50k pairs (6.6 minutes, 14 SBU), because data is where the gains are and rank costs nothing in time or memory; r = 4 would do almost as well with a quarter of the parameters. Held-out loss keeps falling with training loss (0.27 → 0.18 over 313 steps at 10k), so 1 epoch does not overfit. One failure: r = 64 with 1k pairs collapsed on one seed (never answers "Maybe", .39); its held-out loss flagged it (.57 vs .26).
 
 **On slide (short)**
 
 - LoRA trains a rank-r correction B·A beside each frozen weight: 1.8% of weights
 - Same question as the prompt; answer-only loss; never trains on the test pairs
-- .770 → .872 (Qwen), .480 → .888 (Llama); Answer shares back to 35 / 34 / 32%
-- Data beats rank: 1k → 50k pairs +4–6 points; r 4 → 64 ≤ 1 point
+- .770 → .871 (Qwen), .480 → .888 (Llama); Answer shares back to 35 / 34 / 32%
+- Data beats rank: 1k → 50k pairs +4–6 points; r 4 → 64 inside ±1 point (84–99%)
 - Chosen: r = 16, all layers, 50k pairs; cost grows with data, not rank
 
-**Table: accuracy on the 5 samples (Qwen, LoRA on all linear layers, mean ± std over 2 seeds × 5 samples)**
+**Table: accuracy on the 5 samples (Qwen, LoRA on all linear layers, mean ± std over seeds × 5 samples; 3 seeds at 10k and 50k, 2 at 1k)**
 
 | Rank r | 1k pairs | 10k pairs | 50k pairs |
 |---|---|---|---|
-| 4 | .809 ± .013 | .854 ± .016 | .864 ± .014 |
-| 16 | .826 ± .016 | .855 ± .014 | .872 ± .020 |
-| 64 | .591 ± .213 | .848 ± .017 | .870 ± .023 |
+| 4 | .809 ± .013 | .854 ± .015 | .865 ± .015 |
+| 16 | .826 ± .016 | .855 ± .014 | .871 ± .018 |
+| 64 | .591 ± .213 | .851 ± .018 | .869 ± .019 |
 
 *Caption:* 1k → 50k pairs adds 4–6 points; rank 4 → 64 adds nothing. Rank 64 with 1k pairs collapsed on one of two seeds.
 
@@ -244,10 +244,10 @@ Qwen:   Answer: Maybe
 | System (50k pairs) | Trained params | Peak GPU memory | Train time | Accuracy |
 |---|---|---|---|---|
 | Qwen, prompt | 0 | — | 0 | .770 |
-| Qwen r4, all layers | 2.2M (0.4%) | 23.1 GB | 6.7 min | .864 |
-| Qwen r16, attention | 2.2M (0.4%) | 20.2 GB | 5.2 min | .864 |
-| Qwen r16, all layers | 8.8M (1.8%) | 23.2 GB | 6.6 min | .872 |
-| Qwen r64, all layers | 35.2M (7.1%) | 23.7 GB | 6.6 min | .870 |
+| Qwen r4, all layers | 2.2M (0.4%) | 23.5 GB | 6.7 min | .865 |
+| Qwen r16, attention | 2.2M (0.4%) | 20.5 GB | 5.2 min | .865 |
+| Qwen r16, all layers | 8.8M (1.8%) | 23.6 GB | 6.6 min | .871 |
+| Qwen r64, all layers | 35.2M (7.1%) | 24.1 GB | 6.7 min | .869 |
 | Llama r16, all layers | 11.3M (0.9%) | 28.8 GB | 9.9 min | .888 |
 
 *Caption:* Quadrupling the trained parameters changes neither time nor memory; both are set by the data and batch, not the adapter.
@@ -257,7 +257,7 @@ Qwen:   Answer: Maybe
 - LoRA runs: `prompting/lora/<run>/meta.json` (params, memory, time), `log_history.json` (losses); predictions `prompting/predictions/snli/<model>-lora-<run>_yesno_expert_k0_score_seed0/`.
 - Anchor (job 30187598, 3:01 elapsed): `lora/qwen-0.5b-instruct_r16_a32_all_n10000_lr0.0002_e1.0_seed0/meta.json`: 8,798,208 trainable of 502,830,976 incl. LoRA (1.78% of the 494M base); 9,999 pairs, 1.15M tokens, 313 steps, 83.9 s, peak 20.93 GB; per Sample .875 / .833 / .848 / .860 / .860. Confusion over 5 folds (rows gold E/N/C): E 891/92/17 · N 122/809/69 · C 26/108/866; F1 E .874, N .805, C .887.
 - Loss (`log_history.json`): held out .270 (step 50) → .214 → .187 → .193 → .182 → .179 → .177 (313); training ≈ .19 at the end.
-- Sweep (jobs 30188560–84, 17 runs; attention 30190022–26; greedy check 30190027): `python -m dario.lora_results` prints the grid and cost table from `prompting/lora/*/meta.json` and the predictions. Accuracy is mean ± std over 2 seeds × 5 Samples; memory and time are means over seeds. Percentages of trained parameters are of the 494M base.
+- Sweep (jobs 30188560–84, 17 runs; attention 30190022–26; greedy check 30190027): `python -m dario.lora_results` prints the grid and cost table from `prompting/lora/*/meta.json` and the predictions. Accuracy is mean ± std over seeds × 5 Samples; memory and time are means over seeds. Seed 2 (jobs 30206516–23, 2026-12-05) for r4 / r16 / r64 at 10k and 50k and attention at 10k and 50k. ROPE table (`rope_table`, compared on the seeds both have): r4 vs r16 1k −1.8 pt (.00 / .15 / .85; 2 seeds); r64 vs r16 1k −23.6 (.04 / .01 / .94); r4 vs r16 10k −0.1 (.00 / .99 / .01); r64 vs r16 10k −0.4 (.01 / .84 / .15); r4 vs r16 50k −0.5 (.00 / .86 / .14); r64 vs r16 50k −0.2 (.01 / .92 / .06); attention vs all 50k −0.6 (.00 / .82 / .18); 50k vs 10k +1.5 (.85 / .15 / .00); shares are P(A better) / P(inside ±1 pt) / P(B better). Percentages of trained parameters are of the 494M base.
 - r = 64, 1k, seed 1: training loss 2.04 → .59, held-out .568; answers 58% Yes, 42% No, 0% Maybe; per-Sample .36–.41. Seed 0: held-out .262, .79.
 - Greedy check: `qwen-0.5b-instruct-lora-r16_a32_all_n50000_lr0.0002_e1.0_seed0_yesno_expert_k0_greedy_seed0`, .871, 0 unparseable, outputs "Yes" 1,072 / "No" 988 / "Maybe" 940; 99.1% same Label as Top Label.
 - Llama (jobs 30190540–41): `lora/llama-1b-instruct_r16_a32_all_n50000_lr0.0002_e1.0_seed{0,1}/meta.json`, 11.27M trainable (0.90% of 1.24B), 28.8 GB peak, 9.9 min train; .888 ± .014 over 2 seeds × 5 Samples.
@@ -286,58 +286,65 @@ Qwen:   Answer: Maybe
 - *Why 1 epoch?* Held-out loss is still falling slowly at the end of one pass, so a second epoch might add a little; but 1k → 50k pairs added more than any other knob, and new pairs are free in SNLI, so more data beats more passes.
 - *Does the fine-tuned model still need the instruction?* Not tested; it was trained with it, so we keep it for a like-for-like comparison.
 
-## Slide 4: LoRA withstands new genres (−5 to −11 vs −23 to −26 for P2), but not SICK's rule-built Pairs
+## Slide 4: LoRA withstands new genres (−9 to −12 vs −24 to −25 for P2), but not SICK's rule-built Pairs
 
 **Tag:** Robustness testing
 
 **Bullets**
 
-- Domain shift: MNLI fiction and telephone (600 class-balanced Pairs each, from MNLI dev-matched). MNLI reused SNLI's collection protocol (crowdworkers write an entailed, a neutral and a contradicting hypothesis for each premise), so the change is the genre of the premises: written narrative and transcribed speech instead of photo captions. No System here was trained on MNLI. Reference: snli-dev, 600 Pairs from SNLI dev.
-- LoRA holds up: Qwen LoRA −.049 / −.098 and Llama LoRA −.073 / −.108 (fiction / telephone), against −.227 / −.255 for the P2 ensemble. The paired difference in drops (Qwen LoRA vs P2 ensemble) is +.177 [.127, .227] on fiction and +.158 [.107, .209] on telephone, so the gap is not noise. On MNLI the LoRA models are 24–27 points more accurate than the P2 ensemble.
-- Construction shift: SICK (600 balanced Pairs from its test split) keeps caption-like sentences but builds hypotheses by rule-based rewrites. Here the advantage disappears: every System drops 13–21 points (Qwen LoRA −.185, Llama LoRA −.170, prompted Qwen −.187, P2 ensemble −.213); LoRA vs P2 ensemble gap +.029 [−.016, .073] (Qwen) and +.044 [−.002, .090] (Llama). Both lose SICK neutrals (LoRA neutral recall .36–.37, ~48% called contradiction; P2 .30); P2 also calls 34% of contradictions entailment, LoRA 4%.
-- Fine-tuning helps beyond pretraining: prompted Qwen drops −.135 / −.122. LoRA's smaller drop is significant on fiction (+.088 [.039, .135]) but not on telephone (+.021 [−.023, .071]).
-- Paraphrase: a T5 paraphraser rewrites only the hypothesis (median 30% of words changed, 6.7% unchanged). Neel hand-checked 50: 43 keep the Label (86%, 95% interval 74–93%); the 7 others changed the meaning (e.g. "The child is secretly a 50 year old man" → "A 50-year-old man is keeping a secret from the child").
-- Every System loses 5–12 points on Paraphrases; LoRA's drop (−.055) is not significantly smaller than the P2 ensemble's (−.078; gap +.023 [−.022, .068]). With ~14% of Paraphrases changing meaning, label noise alone could explain drops of this size. LoRA gives the same answer on the Paraphrase and the original most often (86–88% vs 83% for the P2 ensemble and 79% for the prompt).
+- Domain shift: MNLI fiction and telephone (every Pair of each genre in MNLI dev-matched: 1,973 and 1,966). MNLI reused SNLI's collection protocol (crowdworkers write an entailed, a neutral and a contradicting hypothesis for each premise), so the change is the genre of the premises: written narrative and transcribed speech instead of photo captions. No System here was trained on MNLI. Reference: all 9,838 Pairs of SNLI dev.
+- LoRA holds up: Qwen LoRA −.089 / −.099 and Llama LoRA −.097 / −.116 (fiction / telephone), against −.237 / −.254 for the P2 ensemble. The paired difference in drops is +.14 to +.16 for both adapters on both genres (Qwen LoRA vs P2 ensemble: +.148 [.124, .173] fiction, +.156 [.132, .181] telephone), entirely outside the ±1 pt ROPE. On MNLI the LoRA models are 23–24 points more accurate than the P2 ensemble.
+- Why, in SNLI's own terms: on the 3,107 SNLI dev Pairs that P2's hypothesis-only model gets wrong (where the hypothesis alone does not give the Label away), LoRA keeps .77–.81 while P2 falls to .52–.55. LoRA loses 16–18 points from easy to hard Pairs, P2 38–39. P2 leans on hypothesis shortcuts, which do not travel to new genres; LoRA much less so.
+- Construction shift: SICK (600 balanced Pairs from its test split) keeps caption-like sentences but builds hypotheses by rule-based rewrites. Here the advantage disappears: Qwen LoRA −.204, Llama LoRA −.179, prompted Qwen −.179, P2 ensemble −.215; LoRA vs P2 ensemble gap +.011 [−.025, .046] (Qwen) and +.036 [−.000, .072] (Llama). Both lose SICK neutrals (LoRA neutral recall .36–.37, ~48% called contradiction; P2 .30); P2 also calls 34% of contradictions entailment, LoRA 4%.
+- Fine-tuning helps beyond pretraining on fiction: prompted Qwen (Top Label) drops −.154 / −.105, so LoRA's drop is smaller by +.065 [.044, .087] on fiction, but on telephone the two tie (+.007 [−.015, .026]).
+- Paraphrase: a T5 paraphraser rewrites only the hypothesis (median 30% of words changed, 6.7% unchanged). Neel hand-checked 50: 43 keep the Label (86%, 95% interval 74–93%); the 7 others changed the meaning (e.g. "The child is secretly a 50 year old man" → "A 50-year-old man is keeping a secret from the child"). Every System loses 8–11 points; LoRA (−.075 / −.078) only 1 point less than the P2 ensemble (−.089; gap +.011 to +.014), which ~14% Label noise could explain. LoRA gives the same answer on Paraphrase and original most often (86–88% vs 81% for the P2 ensemble, 78% for the prompt).
 
 **On slide (short)**
 
 - MNLI: SNLI's protocol, new genres; SICK: captions, rule-built hypotheses
-- MNLI: LoRA drops 5–11 points; P2 ensemble 23–26 (paired gap +.15–.18)
-- SICK: everyone drops 17–21; about half of SICK neutrals become contradiction
-- Paraphrases (T5, hypothesis only): 43 / 50 hand-checked keep the Label
-- Every System loses 5–12 points on Paraphrases; ~14% Label noise can explain that
+- MNLI: LoRA drops 9–12 points; P2 ensemble 24–25 (paired gap +.14–.16)
+- Hard Pairs (hypothesis alone misleads): LoRA .77–.81, P2 .52–.55
+- SICK: everyone drops 18–22; about half of SICK neutrals become contradiction
+- Paraphrases (43 / 50 keep the Label): everyone drops 8–11 points
 
-**Table: accuracy on each Test set (drop from snli-dev), 600 Pairs each**
+**Table: accuracy on each Test set (drop from snli-dev)**
 
 | System | snli-dev | MNLI fiction | MNLI telephone | SICK | Paraphrase |
 |---|---|---|---|---|---|
-| Qwen prompt | .813 | .678 (−.135) | .692 (−.122) | .627 (−.187) | .707 (−.107) |
-| Qwen LoRA | .876 | .827 (−.049) | .778 (−.098) | .691 (−.185) | .821 (−.055) |
-| Llama LoRA | .906 | .833 (−.073) | .798 (−.108) | .736 (−.170) | .844 (−.062) |
-| P2 GloVe GRU | .783 | .525 (−.258) | .517 (−.267) | .576 (−.207) | .688 (−.096) |
-| P2 GloVe max-pool | .772 | .544 (−.227) | .506 (−.266) | .572 (−.200) | .695 (−.077) |
-| P2 ensemble | .810 | .583 (−.227) | .555 (−.255) | .597 (−.213) | .732 (−.078) |
+| Qwen prompt | .806 | .650 (−.156) | .698 (−.107) | .627 (−.179) | .703 (−.103) |
+| Qwen LoRA | .895 | .806 (−.089) | .796 (−.099) | .691 (−.204) | .817 (−.078) |
+| Llama LoRA | .915 | .818 (−.097) | .799 (−.116) | .736 (−.179) | .840 (−.075) |
+| P2 GloVe GRU | .784 | .520 (−.265) | .504 (−.281) | .576 (−.209) | .679 (−.105) |
+| P2 GloVe max-pool | .776 | .525 (−.250) | .498 (−.278) | .572 (−.204) | .686 (−.089) |
+| P2 ensemble | .811 | .575 (−.237) | .557 (−.254) | .597 (−.215) | .722 (−.089) |
 
-*Caption:* 95% intervals are ±.03–.04 on every cell. LoRA drops 5–11 points on MNLI where P2 drops 23–27; on SICK everyone drops 17–21.
+*Caption:* 95% intervals: ±.01 on snli-dev and Paraphrase (9.8k Pairs), ±.02 on MNLI (2k), ±.04 on SICK (600). LoRA drops 9–12 points on MNLI where P2 drops 24–28; on SICK everyone drops 18–22.
 
-**Table: same answer on Paraphrase and original**
+**Table: accuracy on easy vs hard SNLI dev Pairs (hard = P2's hypothesis-only model is wrong)**
 
-| Qwen prompt | Qwen LoRA | Llama LoRA | P2 ensemble |
+| System | Easy (6,731) | Hard (3,107) | Gap |
 |---|---|---|---|
-| 79% | 86% | 88% | 83% |
+| Qwen prompt | .852 | .706 | .146 |
+| Qwen LoRA | .951 | .772 | .180 |
+| Llama LoRA | .965 | .807 | .157 |
+| P2 GloVe GRU | .905 | .523 | .382 |
+| P2 ensemble | .934 | .547 | .387 |
 
-*Caption:* Share of Pairs with the same answer on the Paraphrase as on the original. Not accuracy: always wrong the same way is 100%.
+*Caption:* Where the hypothesis alone points to the wrong Label, P2 drops to near .5 and LoRA stays near .8. Gap intervals are ±.02.
 
 **Sources**
 
-- `PYTHONPATH=. uv run python results/slides/testsets_summary.py --compare "Qwen LoRA" "P2 ensemble" --compare "Llama LoRA" "P2 ensemble" --compare "Qwen prompt, Top Label" "Qwen LoRA"` prints both tables, intervals (bootstrap over Pairs, 2,000 resamples) and paired drop comparisons.
-- Test sets: `dario/robustness_sets/{snli-dev,mnli-fiction,mnli-telephone,snli-paraphrase}.csv` (`dario/make_robustness_sets.py`, `dario/make_perturbation_sets.py`). LLM predictions `dario/predictions/<testset>/<run>/`; P2 `results/<eid>/final/predictions/seed-<s>-<testset>.csv`.
-- LoRA rows: r16 all layers, 50k Pairs, 2 seeds (2 replicates). Prompt: yesno + expert, Top token (greedy), 1 replicate. P2: final refits, 2 seeds each; P2 ensemble = mean Label probability over the 3 models × 2 seeds (as in P2; .810 here vs .811 on full SNLI dev).
-- Full intervals: Qwen LoRA fiction .827 [.797, .853], telephone .778 [.748, .808], paraphrase .821 [.791, .850]; P2 ensemble fiction .583 [.545, .622], telephone .555 [.517, .593], paraphrase .732 [.697, .765].
-- Paired gaps vs P2 ensemble: Llama LoRA fiction +.153 [.101, .203], telephone +.148 [.095, .198], paraphrase +.017 [−.027, .062].
-- Not on the slide: Llama prompted (.487 on snli-dev; it mostly answers "No", so its small drops mean little); P2 BERT matching (.760; −.199 / −.198 / −.087).
-- Hand check: `dario/robustness_sets/snli-paraphrase-handcheck.csv` (verdict column, Neel, 2026-12-05): 43 ok, 7 changed, 0 bad; Wilson 95% interval .738–.930. Changed: snli-dev-2361, 4689, 339, 355, 5768, 9748, 8632. Words changed (bag-of-words, hypothesis): mean .335, median .300, unchanged 6.7%. Paraphraser `humarin/chatgpt_paraphraser_on_T5_base`, 5 beams, best beam that differs from the input; build job 30191559 (29 s).
-- Consistency: `rb.consistency`, matched within replicate; Qwen prompt (Top Label) 78.7%, Llama prompt 82.3%, P2 GRU 75.3%, max-pool 76.8%, BERT 78.1%.
+- `PYTHONPATH=. uv run python results/slides/testsets_summary.py --full --compare "Qwen LoRA" "P2 ensemble" --compare "Llama LoRA" "P2 ensemble" --compare "Qwen prompt, Top Label" "Qwen LoRA"` prints the accuracy table, intervals (bootstrap over Pairs, 2,000 resamples), paired drop comparisons and consistency. SICK has no full version, so `--full` uses its 600 Pairs, with drops from snli-dev-full.
+- Test sets (jobs 30206497–523 and rebuild 30207012–22, 2026-12-05): `dario/robustness_sets/{snli-dev,mnli-fiction,mnli-telephone,snli-paraphrase}-full.csv` (9,838 / 1,973 / 1,966 / 9,834 Pairs; the Paraphrase set drops 4 Pairs whose Paraphrases collide with another Pair) and `sick.csv` (600). LLM predictions `dario/predictions/<testset>/<run>/`; P2 `results/<eid>/final/predictions/seed-<s>-<testset>.csv`.
+- LoRA rows: r16 all layers, 50k Pairs, 2 seeds (2 replicates). Prompt: yesno + expert, Top token (greedy), 1 replicate. P2: final refits, 2 seeds each; P2 ensemble = mean Label probability over the 3 models × 2 seeds (as in P2; .811 on SNLI dev, as in P2).
+- Intervals: Qwen LoRA snli-dev .895 [.889, .900], fiction .806 [.791, .822], telephone .796 [.780, .812], SICK .691 [.657, .725], Paraphrase .817 [.809, .824]; Llama LoRA .915 [.910, .920], .818 [.804, .834], .799 [.783, .815], .736 [.702, .768], .840 [.834, .847]; P2 ensemble .811 [.804, .819], .575 [.553, .598], .557 [.536, .578], .597 [.558, .635], .722 [.714, .731].
+- Paired drop gaps vs P2 ensemble (ROPE shares LoRA more robust / equivalent / less): Qwen LoRA fiction +.148 [.124, .173] (1.00 / 0 / 0), telephone +.156 [.132, .181] (1.00), SICK +.011 [−.025, .046] (.53 / .35 / .12), Paraphrase +.011 [−.000, .022] (.56 / .44 / 0); Llama LoRA fiction +.140 [.115, .164], telephone +.138 [.114, .164], SICK +.036 [−.000, .072] (.93 / .07 / .01), Paraphrase +.014 [.003, .026] (.76 / .24 / 0). Qwen LoRA vs Qwen prompt (Top Label): fiction +.065 [.044, .087], telephone +.007 [−.015, .026] (ROPE .39 / .55 / .07), SICK +.022 [−.016, .057], Paraphrase +.029 [.018, .040].
+- Not on the slide: Llama prompted (.485 on snli-dev; it mostly answers "No", so its small drops mean little); P2 BERT matching (.756; −.200 / −.233 / −.128 SICK / −.080 Paraphrase).
+- Hand check: `dario/robustness_sets/snli-paraphrase-handcheck.csv` (verdict column, Neel, 2026-12-05) on the 600-Pair Paraphrase set (same paraphraser and settings as the full set): 43 ok, 7 changed, 0 bad; Wilson 95% interval .738–.930. Changed: snli-dev-2361, 4689, 339, 355, 5768, 9748, 8632. Words changed (bag-of-words, hypothesis, 600 set): mean .335, median .300, unchanged 6.7%. Paraphraser `humarin/chatgpt_paraphraser_on_T5_base`, 5 beams, best beam that differs from the input.
+- Consistency (same prediction on Paraphrase and original, `rb.consistency`, matched within replicate, full set): Qwen prompt 78.2% (Top Label 78.1%), Qwen LoRA 86.2%, Llama LoRA 87.8%, P2 ensemble 80.9%, GRU 75.5%, max-pool 77.6%, BERT 76.5%, Llama prompt 81.6%.
+- Hard Pairs: `PYTHONPATH=. uv run python results/slides/p3_shortcuts.py --full`. Hypothesis-only model = P2's GloVe LSTM with `combiner=hypothesis_only` (`results/snli-glove-bowman-lstm-combiner=hypothesis_only-865f2705`), mean probability over its fold models, on all SNLI dev: 3,109 hard ids, 3,107 of them in snli-dev-full. Gap intervals (bootstrap over Pairs): Qwen prompt .146 [.128, .165], Qwen LoRA .180 [.166, .194], Llama LoRA .157 [.143, .171], P2 GRU .382 [.365, .398], P2 ensemble .387 [.368, .405].
+- BDA: `PYTHONPATH=. uv run python results/slides/p3_shortcuts.py --full --bda` (output kept in the ledger, 2026-12-05); Systems Qwen prompt, Qwen LoRA, Llama LoRA, P2 GRU, P2 ensemble; LoRA replicates = 2 seeds.
+- 600-Pair versions (earlier draft of this slide): Qwen LoRA −.049 / −.098, Llama LoRA −.073 / −.108, P2 ensemble −.227 / −.255; same conclusions.
 
 **Oral prep** (background for the day; not on the slide)
 
@@ -349,65 +356,76 @@ Qwen:   Answer: Maybe
 
 *Why a hand check, and what it means.* An automatic paraphraser can change the meaning; then the gold Label is wrong and a "drop" is not the model's fault. 7 of 50 changed meaning (a passive that swapped roles, "playing" → "listening", "shots" → "pictures", "on duty" → "engaged in combat"). With 50 items the true rate is somewhere around 7–26%, so drops of 5–12 points cannot be separated from label noise.
 
+*Hard Pairs* (Gururangan et al., 2018, `papers/10`; same idea as P2's analysis). Train a model that sees only the hypothesis; where it is right, the hypothesis alone gives the Label away (e.g. "nobody", "sleeping" → contradiction; "tall", "sad" → neutral). Pairs it gets wrong are "hard": solving them needs the premise. A System that relies on such cues loses most on the hard Pairs. Caveat: the hypothesis-only model is a P2-style GloVe model trained on the same SNLI train, so P2's errors are partly correlated with it by construction; that inflates P2's gap somewhat. Even so, P2 at .52–.55 on hard Pairs is far below LoRA's .77–.81, and the 600-Pair and full versions agree. Fine-tuning raises the gap slightly over the prompt (.146 → .157–.180), so LoRA does pick up some SNLI cues, but far fewer than P2.
+
+*Bayesian data analysis, as in P2* (`p3_shortcuts.py --full --bda`; P2's `nli.analysis.fit_bda`). Model: correctness of each prediction ~ System intercept + per-System weights on gold Label, hypothesis and premise length, word overlap, negation, and SNLI cue words pointing to the gold Label (`cue_gold`) or to another Label (`cue_misleading`); cue words come from SNLI train (top 15 per Label). A positive weight means the System is more often right when the feature is high. We compare weights between Systems (posterior of the difference, logit scale, standardised features).
+- On P2's 898 SNLI dev analysis items: no weight differs clearly between LoRA and P2 (every 95% interval crosses 0). Too few items, and in domain the cues are mostly right.
+- On MNLI (1,973 / 1,966 Pairs), the pattern is the hard-Pairs result again. Llama LoRA − P2 ensemble: `cue_gold` −.30 [−.45, −.14] fiction, −.20 [−.35, −.07] telephone; negation −.31 [−.44, −.16], −.28 [−.41, −.14]; `cue_misleading` +.23 [.09, .36] fiction, +.12 [−.01, .24] telephone. In words: SNLI cue words and negation help P2 more when they point the right way, and hurt it more when they mislead. LoRA's correctness depends less on them. Qwen LoRA vs P2 GRU: same signs (negation −.16 / −.26, `cue_gold` −.14 / −.13).
+- LoRA vs prompted Qwen: LoRA's `cue_gold` weight is higher (+.44 [.09, .83] SNLI dev, +.18 [.05, .32] fiction), so fine-tuning does pick up some SNLI cues (also seen as a slightly larger hard-Pairs gap), but far less than P2 relies on them.
+- Diagnostics: max r_hat ≤ 1.005, 0 divergences on all three fits (2 chains).
+
+*Why full Test sets.* The first version used 600 balanced Pairs per Test set (±.03–.04 intervals). We rescored on every Pair of SNLI dev and of each MNLI genre (±.01–.02); conclusions are the same, intervals are tighter, and the full sets keep SNLI's and MNLI's natural Label mix (close to balanced anyway).
+
 *How to read the paired comparison.* For each bootstrap resample of Pairs, we compute both Systems' drops on the same Pairs and take the difference; the interval is the 2.5–97.5 percentiles. Pairing removes the noise of which Pairs happened to be sampled.
 
 **Likely follow-ups**
 
 - *Is MNLI really out of domain for an LLM?* Not for pretraining: MNLI text is public and may be in Qwen's or Llama's pretraining data, and the genres are ordinary English. It is out of domain for our fine-tuning (SNLI only), which is what the drop measures.
 - *Why is telephone harder than fiction for LoRA?* Speech transcripts break sentence structure; we did not analyse this further. P2 drops about the same on both.
-- *Why add SICK?* MNLI keeps SNLI's protocol and changes the genre. SICK (Marelli et al., 2014) keeps caption-like sentences but builds hypotheses by systematic rewrites (negation, role swaps, active ↔ passive) instead of crowdworker writing. SNLI's protocol leaves shortcuts such as negation words signalling contradiction (Gururangan et al., 2018, `papers/10`), so SICK tests whether a System learned NLI or SNLI's way of building Pairs. Caveats: SICK's Label guidelines differ slightly; read from a CSV mirror (`yangwang825/sick`, counts match the official 4,906-Pair test split). Results (600 balanced Pairs): SICK is the hardest shift for LoRA: Qwen LoRA .691 (−.185), Llama LoRA .736 (−.170), as large as prompted Qwen's −.187 (.627). The loss is almost all neutrals: LoRA's neutral recall falls .82–.85 → .36–.37 and about 48% of SICK neutrals are called contradiction (entailment and contradiction recall stay .80–.94). Likely cause: many SICK neutrals pair unrelated sentences, which SNLI's same-photo convention teaches to call contradiction (speculative, not checked item by item). P2 on SICK (job 30206266): ensemble .597 (−.213), GRU .576 (−.207), max-pool .572 (−.200), BERT .627 (−.133). Paired drop gaps: Qwen LoRA vs P2 ensemble +.029 [−.016, .073] (ROPE shares .81 / .14 / .05), Llama LoRA vs P2 ensemble +.044 [−.002, .090] (.92 / .06 / .01), Qwen prompt vs Qwen LoRA −.002 [−.049, .046]. Confusion (rows gold E/N/C → share predicted E/N/C): Llama LoRA N .16/.36/.48, C .04/.05/.91; P2 ensemble N .26/.30/.44, C .34/.08/.58. So both stumble on neutrals; P2 additionally calls high-overlap contradictions (SICK's "not" / antonym rewrites) entailment, LoRA does not.
+- *Why add SICK?* MNLI keeps SNLI's protocol and changes the genre. SICK (Marelli et al., 2014) keeps caption-like sentences but builds hypotheses by systematic rewrites (negation, role swaps, active ↔ passive) instead of crowdworker writing. SNLI's protocol leaves shortcuts such as negation words signalling contradiction (Gururangan et al., 2018, `papers/10`), so SICK tests whether a System learned NLI or SNLI's way of building Pairs. Caveats: SICK's Label guidelines differ slightly; read from a CSV mirror (`yangwang825/sick`, counts match the official 4,906-Pair test split). Results (600 balanced Pairs; drops from all of SNLI dev): SICK is the hardest shift for LoRA: Qwen LoRA .691 (−.204), Llama LoRA .736 (−.179), as large as prompted Qwen's −.179 (.627). The loss is almost all neutrals: LoRA's neutral recall falls .82–.85 → .36–.37 and about 48% of SICK neutrals are called contradiction (entailment and contradiction recall stay .80–.94). Likely cause: many SICK neutrals pair unrelated sentences, which SNLI's same-photo convention teaches to call contradiction (speculative, not checked item by item). P2 on SICK (job 30206266): ensemble .597 (−.215), GRU .576 (−.209), max-pool .572 (−.204), BERT .627 (−.128). Paired drop gaps: Qwen LoRA vs P2 ensemble +.011 [−.025, .046] (ROPE shares .53 / .35 / .12), Llama LoRA vs P2 ensemble +.036 [−.000, .072] (.93 / .07 / .01), Qwen LoRA vs Qwen prompt (Top Label) +.022 [−.016, .057]. Confusion (rows gold E/N/C → share predicted E/N/C): Llama LoRA N .16/.36/.48, C .04/.05/.91; P2 ensemble N .26/.30/.44, C .34/.08/.58. So both stumble on neutrals; P2 additionally calls high-overlap contradictions (SICK's "not" / antonym rewrites) entailment, LoRA does not.
 - *Why not a better paraphraser?* An LLM paraphraser (e.g. DIPPER, `papers/15`) would likely change fewer meanings but costs GPU time and may share the tested model's biases; for 600 hypotheses the hand check is the cheaper quality control.
 
-## Slide 5: LoRA ignores the tautology; abstaining keeps it above .91 accuracy under shift
+## Slide 5: LoRA ignores the tautology; abstaining keeps it above .93 on new genres, but not on SICK
 
 **Tag:** Robustness testing
 
 **Bullets**
 
-- Tautology test (Naik et al., 2018, "word overlap" stress test): append "and true is true" to every hypothesis. Logically the Label cannot change, so any drop is a model reacting to irrelevant words. It targets the known SNLI shortcut that extra words not in the premise mean "neutral".
-- LoRA ignores it: −.009 (Qwen) and −.008 (Llama), with Answer shares unchanged. Prompted Qwen falls −.210 and the P2 ensemble −.092; both move toward neutral (Maybe share 37% → 69% for the prompt, 31% → 57% for the P2 ensemble).
+- Tautology test (Naik et al., 2018, "word overlap" stress test): append "and true is true" to every hypothesis of SNLI dev. Logically the Label cannot change, so any drop is a model reacting to irrelevant words. It targets the known SNLI shortcut that extra words not in the premise mean "neutral".
+- LoRA ignores it: −.004 (Qwen) and −.005 (Llama), with Answer shares unchanged. Prompted Qwen falls −.227 (Top Label; −.194 Top token) and the P2 ensemble −.110; both move toward neutral (Maybe share 39% → 71% for the prompt, 31% → 56% for the P2 ensemble). Paired gap LoRA vs P2 ensemble +.105 [.094, .117] for both adapters.
 - Mitigation without new training data: abstain. Using the Top Label probabilities (renormalised over the three Labels), answer only when the top Label is at least 0.8, and pass the rest to a person.
-- Confidence stays informative under shift: at 0.8, Qwen LoRA answers 79% of snli-dev at .952, and on MNLI it answers only 51–53% but those answers are .92–.95 correct. Falling Coverage is itself a warning that the input is unusual.
-- The same 0.8 makes the P2 ensemble answer only 9–10% of MNLI (averaging six models flattens its probabilities), and prompted Qwen only 21% of Tautology Pairs. The threshold has to be chosen per System on the Samples, never on the Test sets.
+- Confidence stays informative under genre shift: at 0.8, Qwen LoRA answers 80% of snli-dev at .959, and on MNLI it answers only 51–52% but those answers are .93–.94 correct. Falling Coverage is itself a warning that the input is unusual. SICK is the exception: LoRA still answers 69–75% but only .76–.79 of those are right; 70–79% of its confident errors are SICK neutrals called contradiction. Abstention catches unfamiliar text, not a systematic misreading.
+- The same 0.8 makes the P2 ensemble answer only 8–9% of MNLI (averaging six models flattens its probabilities), and prompted Qwen only 21% of Tautology Pairs. The threshold has to be chosen per System on the Samples, never on the Test sets.
 
 **On slide (short)**
 
 - Tautology: append "and true is true"; the Label cannot change
-- LoRA −.01; prompted Qwen −.21 and P2 ensemble −.09, both pushed to neutral
+- LoRA −.005; prompted Qwen −.23 and P2 ensemble −.11, both pushed to neutral
 - Mitigation: abstain when the top Label probability is below 0.8
-- At 0.8, LoRA's answered Pairs stay .92–.97 correct on every Test set
-- LoRA's Coverage falls 79% → 51–53% on MNLI: falling Coverage flags unusual input
+- MNLI: LoRA answers half, .93–.95 correct; Coverage drop flags unusual input
+- SICK: LoRA answers 69–75% at only .76–.79: confident neutral → contradiction errors
 
-**Table: Tautology test, accuracy (drop) and share of neutral answers**
+**Table: Tautology test, accuracy (drop) and share of neutral answers (all 9,838 SNLI dev Pairs)**
 
 | System | snli-dev | Tautology | Neutral share |
 |---|---|---|---|
-| Qwen prompt (Top Label) | .812 | .602 (−.210) | 37% → 69% |
-| Qwen LoRA | .876 | .867 (−.009) | 32% → 34% |
-| Llama LoRA | .906 | .898 (−.008) | 32% → 33% |
-| P2 ensemble | .810 | .718 (−.092) | 31% → 57% |
+| Qwen prompt (Top Label) | .803 | .576 (−.227) | 39% → 71% |
+| Qwen LoRA | .895 | .890 (−.004) | 33% → 34% |
+| Llama LoRA | .915 | .910 (−.005) | 32% → 33% |
+| P2 ensemble | .811 | .701 (−.110) | 31% → 56% |
 
 *Caption:* "and true is true" changes nothing logically; the prompt and P2 read it as new information.
 
 **Table: Abstention at 0.8, Coverage / accuracy on answered Pairs**
 
-| System | snli-dev | MNLI fiction | MNLI telephone | Tautology |
-|---|---|---|---|---|
-| Qwen prompt (Top Label) | 52% / .917 | 43% / .810 | 43% / .842 | 21% / .815 |
-| Qwen LoRA | 79% / .952 | 53% / .948 | 51% / .916 | 68% / .959 |
-| Llama LoRA | 85% / .951 | 56% / .967 | 52% / .917 | 71% / .964 |
-| P2 ensemble | 49% / .955 | 10% / .864 | 9% / .846 | 31% / .919 |
+| System | snli-dev | MNLI fiction | MNLI telephone | SICK | Tautology |
+|---|---|---|---|---|---|
+| Qwen prompt (Top Label) | 51% / .909 | 44% / .787 | 45% / .851 | 46% / .815 | 21% / .776 |
+| Qwen LoRA | 80% / .959 | 52% / .938 | 51% / .932 | 69% / .758 | 67% / .963 |
+| Llama LoRA | 83% / .966 | 54% / .950 | 51% / .931 | 75% / .793 | 71% / .974 |
+| P2 ensemble | 47% / .955 | 9% / .878 | 8% / .838 | 30% / .765 | 28% / .925 |
 
-*Caption:* Coverage / accuracy when answering only if the top Label probability ≥ 0.8. Without abstaining, LoRA is .78–.91.
+*Caption:* Coverage / accuracy when answering only if the top Label probability ≥ 0.8. Without abstaining, LoRA is .69–.92. On SICK, LoRA is confidently wrong.
 
 **Sources**
 
-- Tautology numbers: same command as slide 4 (`testsets_summary.py`); `dario/robustness_sets/snli-tautology.csv` built by `dario/perturbations.py` (`TAUTOLOGY = "and true is true"`, final punctuation kept at the end).
-- Neutral shares (predictions, all replicates): Qwen prompt Top Label 222 → 413 of 600; Qwen LoRA 388 → 408 of 1,200; Llama LoRA 378 → 390 of 1,200; P2 ensemble 183 → 340 of 600. Qwen prompt Top token: .633 (−.180). P2 single models: GRU .699 (−.084), max-pool .748 (−.023), BERT .539 (−.221).
-- Paired gaps on Tautology: Qwen LoRA vs P2 ensemble +.083 [.036, .130]; Llama LoRA vs P2 ensemble +.084 [.038, .131]; Qwen LoRA vs Qwen prompt (Top Label) +.201 [.147, .254].
-- Abstention: `rb.selective_summary(preds, 0.8)` on the `testsets_summary.collect` predictions; mean over replicates. At 0.9: Qwen LoRA 67% / .969 on snli-dev, 29–32% / .95–.98 on MNLI; Llama LoRA 73% / .975, 29–34% / .96–.99.
-- Threshold 0.8: from Abstention on the Samples (prompted Qwen Top Label: 49% Coverage / .888 at 0.8). Same value for every System here; not tuned per System yet (ticket 13).
-- Most-confident half of each Test set (descriptive, not a fixed threshold): Qwen LoRA .957 / .922 on fiction / telephone; P2 ensemble .697 / .697; Qwen prompt .793 / .830.
+- Tautology numbers: same command as slide 4 (`testsets_summary.py --full`); `dario/robustness_sets/snli-tautology-full.csv` built by `dario/perturbations.py` (`TAUTOLOGY = "and true is true"`, final punctuation kept at the end).
+- Neutral shares (predictions, all replicates): Qwen prompt Top Label 3,877 → 6,970 of 9,838; Qwen LoRA 6,438 → 6,706 of 19,676; Llama LoRA 6,362 → 6,515 of 19,676; P2 ensemble 3,061 → 5,551 of 9,838. P2 single models: GRU .687 (−.098), max-pool .747 (−.029), BERT .499 (−.256).
+- Paired gaps on Tautology: Qwen LoRA vs P2 ensemble +.105 [.094, .117]; Llama LoRA vs P2 ensemble +.105 [.094, .116]; Qwen LoRA vs Qwen prompt (Top Label) +.223 [.210, .235].
+- Abstention: `rb.selective_summary(preds, 0.8)` on the `testsets_summary.collect` predictions (full sets + SICK); mean over replicates. At 0.9: Qwen LoRA 66% / .977 on snli-dev, 29–31% / .97 on MNLI, 52% / .798 on SICK; Llama LoRA 71% / .979, 28–33% / .97, 62% / .804 on SICK.
+- Confident SICK errors (top Label ≥ 0.8, both seeds pooled): Qwen LoRA 201 of 831 answered, 140 gold neutral → contradiction; Llama LoRA 187 of 902, 148 neutral → contradiction; P2 ensemble 42 of 179, 35 neutral → contradiction.
+- Threshold 0.8: from Abstention on the Samples (prompted Qwen Top Label: 49% Coverage / .888 at 0.8). Same value for every System here; not tuned per System.
+- 600-Pair versions (earlier draft): tautology drops Qwen LoRA −.009, Llama LoRA −.008, prompt −.210, P2 ensemble −.092; abstention at 0.8 Qwen LoRA 79% / .952 snli-dev, 51–53% / .92–.95 MNLI.
 
 **Oral prep** (background for the day; not on the slide)
 
@@ -421,46 +439,46 @@ Qwen:   Answer: Maybe
 
 **Likely follow-ups**
 
-- *Is LoRA overconfident?* Partly: on telephone it answers 51% at .916, below its snli-dev .952 at the same threshold, so the same confidence means a bit less under shift. A calibration plot per Test set would quantify this (ticket 13).
+- *Is LoRA overconfident?* On MNLI only slightly: at 0.8 it is .93–.95 right vs .96–.97 on snli-dev. On SICK, clearly: .76–.79 at the same threshold, because SICK's unrelated-sentence neutrals look like confident contradictions to a model trained on SNLI. A calibration plot per Test set would quantify this; a second check (disagreement between the two LoRA seeds) might catch some SICK errors, untested.
 - *Why not just choose the threshold on each Test set?* That uses the Test set's Labels, which a deployed System would not have; the threshold must come from in-domain data.
 - *Other mitigations?* Train on Pairs with the clause added (excluded by the task), or ensemble the two LoRA seeds and abstain when they disagree.
 
-## Slide 6: Llama LoRA: .908 on SNLI test vs .814 for P2, and a third of P2's drop on new genres
+## Slide 6: Llama LoRA: .908 on SNLI test vs .814 for P2, and under half of P2's drop on new genres
 
 **Tag:** Baseline comparison
 
 **Bullets**
 
 - Best System, chosen before testing (Llama LoRA: highest on the Samples and snli-dev), scored once on the 9,824 SNLI test Pairs: .908 [.903, .914] (seeds .906 / .910), against .814 for the P2 ensemble and .776 for the P1 BoW ensemble; paired gap to the P2 ensemble +.094 [.087, .101], entirely above the ±1 pt ROPE.
-- The larger difference is robustness. On MNLI, LoRA drops 7–9 points on average where every P2 System drops 23–27; on the Tautology test LoRA drops 1 point, P2 ensemble 9. In absolute terms, Llama LoRA is .80–.83 on MNLI against .56–.58 for the P2 ensemble. The exception is SICK's rule-built Pairs, where LoRA drops as much as P2 (−.17 to −.19 vs −.21).
+- The larger difference is robustness. On MNLI, LoRA drops 9–11 points on average where every P2 System drops 22–27; on the Tautology test LoRA drops under 1 point, the P2 ensemble 11. In absolute terms, Llama LoRA is .80–.82 on MNLI against .56–.58 for the P2 ensemble. The exception is SICK's rule-built Pairs, where LoRA drops about as much as P2 (−.18 to −.20 vs −.22).
 - Training cost is not the problem: a LoRA adapter trains in 7–10 GPU-minutes on 50k Pairs, less than one P2 GRU (17–20 minutes on all 550k). The cost is elsewhere: every prediction runs a 0.5–1.2B-parameter model, and the pretraining (not ours) is many orders of magnitude larger than anything trained in P1–P2.
-- Prompting alone is not worth it: prompted Qwen (.770 on the Samples) is below the P2 ensemble in domain and still drops 12–14 points under shift; fine-tuning is what makes the LLM useful here.
-- Uncertainty: Test sets of 600 Pairs give ±.03–.04 intervals, so we compare Systems with paired bootstrap on the same Pairs; adapters have only 2 seeds; SNLI and MNLI are public, so pretraining contamination cannot be ruled out.
+- Prompting alone is not worth it: prompted Qwen only ties the P2 ensemble on SNLI dev (.806 vs .811), drops 11–16 points on MNLI and 19 on the Tautology test; fine-tuning is what makes the LLM useful here.
+- Uncertainty: full Test sets give ±.01–.02 intervals (SICK, 600 Pairs, ±.04); we compare Systems with a paired bootstrap on the same Pairs and a ±1 pt ROPE; adapters have only 2 seeds; SNLI and MNLI are public, so pretraining contamination cannot be ruled out.
 
 **On slide (short)**
 
 - Chosen beforehand: Llama LoRA .908 on SNLI test (P2 ensemble .814, P1 .776)
-- Bigger win is robustness: MNLI drop 7–9 points vs 23–27; SICK equal
+- Bigger win is robustness: MNLI drop 9–11 points vs 22–27; SICK equal
 - Training is cheap (7–10 GPU-min); every prediction runs a 0.5–1.2B model
-- Prompting alone is below P2 in domain and fragile under shift
-- Caveats: 600-Pair Test sets, 2 seeds, possible pretraining contamination
+- Prompting alone only ties P2 in domain and is fragile under shift
+- Caveats: 2 seeds per adapter, possible pretraining contamination
 
 **Table: every System, accuracy and cost**
 
 | System | snli-dev | SNLI test | MNLI drop | Tautology drop | Params | Train time |
 |---|---|---|---|---|---|---|
 | P1 BoW MLP ensemble | — | .776 | — | — | 20.5M | not logged |
-| P2 GloVe GRU | .783 | .785 | −.263 | −.084 | 11.2M | 18 min |
-| P2 ensemble | .810 | .814 | −.241 | −.092 | 45.2M | 61 min |
-| Qwen prompt | .813 | — | −.129 | −.180 | 0 | 0 |
-| Qwen LoRA | .876 | — | −.074 | −.009 | 8.8M | 6.6 min |
-| Llama LoRA | .906 | .908 | −.091 | −.008 | 11.3M | 9.9 min |
+| P2 GloVe GRU | .784 | .785 | −.273 | −.098 | 11.2M | 18 min |
+| P2 ensemble | .811 | .814 | −.245 | −.110 | 45.2M | 61 min |
+| Qwen prompt | .806 | — | −.132 | −.194 | 0 | 0 |
+| Qwen LoRA | .895 | — | −.094 | −.004 | 8.8M | 6.6 min |
+| Llama LoRA | .915 | .908 | −.107 | −.005 | 11.3M | 9.9 min |
 
 *Caption:* LoRA is best in domain and under genre shift. MNLI drop = mean of fiction and telephone; P2 ensemble = GRU + max-pool + BERT × 2 seeds.
 
 **Sources**
 
-- snli-dev, drops: slides 4–5 (`testsets_summary.py`). P1 test .776: `results/slides/project1.pdf` (10 fold models ensembled). P2 test .785 / .814: `results/<GRU eid>/final/scores.csv`, `results/ens-gru+max+bert_match-94865d8c/final.csv`.
+- snli-dev (all 9,838 Pairs), drops: slides 4–5 (`testsets_summary.py --full`); mean MNLI drop over fiction and telephone: Qwen prompt .132, Qwen LoRA .094, Llama LoRA .106, P2 GRU .273, max-pool .264, BERT .216, ensemble .245. P1 test .776: `results/slides/project1.pdf` (10 fold models ensembled). P2 test .785 / .814: `results/<GRU eid>/final/scores.csv`, `results/ens-gru+max+bert_match-94865d8c/final.csv`.
 - P2 training time: sum of `secs` in `results/<eid>/final/history.csv` per seed: GRU 1,204 / 1,005 s, max-pool 589 / 621 s, BERT matching 105 / 117 s (total ~61 min for the ensemble's 6 models).
 - LoRA training time and params: slide 3 (`meta.json`). Frozen base: 494M (Qwen), 1.24B (Llama).
 - P1/P2 trained parameters (2026-12-05, counted by loading every saved `models/<id>/*.pt` on Snellius with `MODELS[kind].load()` and summing `numel`; all parameters trainable): P2 GloVe GRU 11,223,103 (embedding 37,704 × 300 = 11.0M, 98%); GloVe max-pool 11,162,503; BERT matching 238,103 (on top of a frozen bert-base, ~110M, used to precompute sentence vectors, not counted); P2 ensemble = 2 seeds × (11.22 + 11.16 + 0.24)M = 45.2M. P1 BoW MLP (`snli-bow-mlp-hidden_dim=128-n_blocks=0-f8c85fe5`): 2,048,515 per fold model (BPE bag of words, 8k vocab × 2 sentences → 128 → 3), 10 fold models = 20.5M. P1 training time was not logged (only `folds.csv`).

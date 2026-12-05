@@ -1,0 +1,2 @@
+run,model,framing,instruction,k,order,decoding,temperature,top_p,num_samples,cot,seed,fold,n,accuracy,macro_f1,invalid_rate,invalid_before_retries
+llama-1b-instruct_yesno_expert_k0_greedy_seed0,llama-1b-instruct,yesno,expert,0,,greedy,,,,False,0,0,1973,0.4116,0.3728,0.0000,0.0000

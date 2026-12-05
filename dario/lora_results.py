@@ -117,10 +117,15 @@ def rope_table(predictions: pd.DataFrame, adapters: pd.DataFrame) -> str:
     rows = []
     for label, a, b in pairs:
         if a and b:
-            c = rope_compare(predictions, a, b)
-            rows.append([label, f"{c['diff'] * 100:+.1f}", *(f"{c[k]:.2f}" for k in ("p_a_better", "p_rope", "p_b_better"))])
-    return markdown(["Comparison (A vs B)", "A − B (points)", "P(A better)", f"P(inside ±{ROPE * 100:g} pt)",
-                     "P(B better)"], rows)
+            # compare on the seeds both Systems have (replicate = 100 * seed + Sample)
+            reps = [set(predictions.loc[predictions["system"] == s, "replicate"]) for s in (a, b)]
+            shared = reps[0] & reps[1]
+            seeds = len({r // 100 for r in shared})
+            c = rope_compare(predictions[predictions["replicate"].isin(shared)], a, b, runs=seeds)
+            rows.append([label, str(seeds), f"{c['diff'] * 100:+.1f}",
+                         *(f"{c[k]:.2f}" for k in ("p_a_better", "p_rope", "p_b_better"))])
+    return markdown(["Comparison (A vs B)", "Seeds", "A − B (points)", "P(A better)",
+                     f"P(inside ±{ROPE * 100:g} pt)", "P(B better)"], rows)
 
 
 def main(argv: list[str] | None = None) -> None:

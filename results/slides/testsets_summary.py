@@ -96,7 +96,8 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     suffix = "-full" if a.full else ""
     reference = rb.REFERENCE + suffix
-    testsets = load_testsets([t + suffix for t in a.testsets])
+    # with --full, a Test set without a -full version (SICK) is used as is
+    testsets = load_testsets([t + suffix if (SETS / f"{t}{suffix}.csv").exists() else t for t in a.testsets])
     preds = collect(testsets)
     order = [s for s in [*PROMPTED, *ADAPTERS, *P2, P2_ENSEMBLE] if s in set(preds.system)]
     summary = rb.summarise(preds, reference).set_index("system").loc[order].reset_index()
